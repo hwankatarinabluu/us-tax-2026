@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 米国 年末節税シミュレーター（401(k)・IRA・1099） | CalcBench</title>
+  <meta name="description" content="米国駐在員・H-1B・W-2会社員・1099フリーランス向け。12月31日の締切前に401(k)・Traditional IRA・HSA・Solo 401(k)の拠出枠を活用した2026年連邦税・州税の節税見込み額をブラウザ完結で試算。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hwankatarinabluu.github.io/us-tax-2026/ja/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcBench">
+  <meta property="og:title" content="2026 米国 年末節税シミュレーター（401(k)・IRA・1099） | CalcBench">
+  <meta property="og:description" content="100%ブラウザ完結・財務データ送信なし。401(k)・IRA・HSA・Solo 401(k)による2026年米国所得税の節税見込み額を即座に試算。">
+  <meta property="og:url" content="https://hwankatarinabluu.github.io/us-tax-2026/ja/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 米国 年末節税シミュレーター（401(k)・IRA・1099） | CalcBench">
+  <meta name="twitter:description" content="100%ブラウザ完結・財務データ送信なし。401(k)・IRA・HSA・Solo 401(k)による2026年米国所得税の節税見込み額を即座に試算。">
+
+  <!-- Structured Data: WebApplication -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 米国 年末節税シミュレーター（401(k)・IRA・1099）",
+  "url": "https://hwankatarinabluu.github.io/us-tax-2026/ja/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "W-2および1099納税者向けに、2026年連邦税率・実効税率・自営業税・QBI控除および401(k)/IRA/HSAによる節税額を試算する無料ブラウザツール。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalcBench",
+    "url": "https://hwankatarinabluu.github.io/calcbench/"
+  },
+  "inLanguage": "ja"
+}
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026年税務年度の401(k)・Traditional IRA・HSAの拠出締切日はいつですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "従業員の税前401(k)給与天引き拠出は2026年12月31日以前の給与支払いで完了している必要があるため、多くのW-2会社員は1〜2給与サイクル前に人事ポータルで設定変更する必要があります。一方、Traditional IRAと直接拠出のHSAは通常2027年4月の確定申告期限（原則4月15日）まで拠出可能です（ただし給与天引きのHSAは12月31日までに完了するとFICA税も軽減できます）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1099のSolo 401(k)拠出は所得税と自営業税（SE Tax）の両方を減らしますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "税前Solo 401(k)・Traditional IRA・HSAへの拠出は連邦所得税および対象州税を軽減しますが、Schedule SEで計算される15.3%の自営業税（Social Security・Medicare税）自体は減額しません。なお、自営業者は自営業税の半額控除およびSection 199Aの20% QBI控除の対象となる場合があります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "年末までに401(k)の残り拠出枠を使い切るとどれくらい節税できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "税前拠出1ドルごとに、課税所得が最も高い連邦・州の限界税率区分から差し引かれます。たとえば連邦22%・州5%の独身納税者の場合、1,000ドル拠出するごとに約270ドル、残り枠10,000ドルを拠出すると約2,700ドルの節税になります（税率区分をまたぐ場合は段階的に計算されます）。"
+      }
+    }
+  ],
+  "inLanguage": "ja"
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand: #0f766e;
+      --brand-hover: #0d5f59;
+      --brand-soft: #ecfdf5;
+      --brand-border: #a7f3d0;
+      --emerald: #059669;
+      --navy: #1e293b;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1d4ed8;
+      --bar-before: #94a3b8;
+      --bar-after: #0f766e;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cross-Navigation Bar */
+    .top-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .top-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-link:hover {
+      text-decoration: none;
+      color: var(--brand);
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-pill.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: var(--brand-border);
+    }
+
+    /* Urgency Banner */
+    .urgency-bar {
+      background: var(--amber-bg);
+      border-bottom: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 0.85rem;
+    }
+
+    .urgency-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .urgency-pill {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    /* Hero Header */
+    .hero {
+      margin-bottom: 22px;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+      max-width: 100%;
+    }
+
+    .privacy-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3.5vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 720px;
+    }
+
+    /* Preset Bar */
+    .preset-section {
+      margin: 18px 0 22px;
+    }
+
+    .preset-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .preset-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 11px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+      min-height: 44px;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--brand);
+      background: var(--surface-subtle);
+    }
+
+    .preset-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      box-shadow: 0 0 0 1px var(--brand);
+    }
+
+    .preset-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .preset-meta {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    /* Main Workspace Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    label.field-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .segmented {
+      display: grid;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .segmented.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .segmented.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      min-height: 40px;
+      line-height: 1.2;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.94rem;
+      pointer-events: none;
+    }
+
+    .num-input {
+      width: 100%;
+      padding: 10px 12px 10px 26px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .num-input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      outline: none;
+    }
+
+    .range-slider {
+      width: 100%;
+      margin-top: 8px;
+      accent-color: var(--brand);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .two-col-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .room-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding: 9px 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+    }
+
+    .room-val {
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      margin-top: 10px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .toggle-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .toggle-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toggle-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .self-emp-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.81rem;
+      color: #1e3a8a;
+    }
+
+    .self-emp-box strong {
+      color: #1e3a8a;
+    }
+
+    .self-emp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .self-emp-metric {
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 6px;
+      padding: 7px 9px;
+    }
+
+    .self-emp-metric-label {
+      font-size: 0.71rem;
+      color: #3b558a;
+      display: block;
+    }
+
+    .self-emp-metric-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .state-ticks {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    /* Results Column */
+    .savings-hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .savings-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a7f3d0;
+      margin-bottom: 4px;
+    }
+
+    .savings-amount {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+    }
+
+    .savings-sub {
+      font-size: 0.85rem;
+      color: #d1fae5;
+      margin: 0 0 14px;
+    }
+
+    .savings-split {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .split-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .split-label {
+      font-size: 0.71rem;
+      color: #a7f3d0;
+    }
+
+    .split-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .kpi-note {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* Visual Comparison Bars */
+    .bars-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .bars-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .bar-group {
+      margin-bottom: 14px;
+    }
+
+    .bar-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-row {
+      margin-bottom: 7px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.79rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .bar-num {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.before {
+      background: var(--bar-before);
+    }
+
+    .bar-fill.after {
+      background: var(--bar-after);
+    }
+
+    .bar-fill.tax-after {
+      background: var(--emerald);
+    }
+
+    /* Breakdown Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    table.breakdown {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    table.breakdown th,
+    table.breakdown td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    table.breakdown th:first-child,
+    table.breakdown td:first-child {
+      text-align: left;
+    }
+
+    table.breakdown thead th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    table.breakdown tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.breakdown tr.total-row td {
+      background: var(--brand-soft);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    table.breakdown tr.highlight-row td {
+      font-weight: 700;
+      background: var(--surface-subtle);
+    }
+
+    .pos-save {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    /* Share Row */
+    .share-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      flex: 1 1 200px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #0f172a;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+    }
+
+    /* Secondary Sections */
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-heading {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 0 0 6px;
+    }
+
+    .section-sub {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Actionable Year-End Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .check-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-card.checked {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+    }
+
+    .deadline-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .deadline-urgent {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .deadline-spring {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .check-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .check-desc {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Affiliate Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tool-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .tool-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .tool-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .tool-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 40px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tool-cta:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "\2212";
+    }
+
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Disclosures & Footer */
+    .disclosure-box {
+      margin-top: 26px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .disclosure-box p {
+      margin: 0 0 8px;
+    }
+
+    .disclosure-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 12px 44px;
+      }
+      .card {
+        padding: 15px;
+      }
+      .preset-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-grid .kpi-card:last-child {
+        grid-column: span 2;
+      }
+      .savings-split {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .two-col-inputs {
+        grid-template-columns: 1fr;
+      }
+      .segmented.cols-3 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 4px;
+      }
+      .nav-pill {
+        padding: 5px 8px;
+        font-size: 0.77rem;
+      }
+      table.breakdown {
+        font-size: 0.77rem;
+      }
+      table.breakdown th,
+      table.breakdown td {
+        padding: 8px 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <meta property="og:locale" content="ja_JP">
+<!-- I18N_HREFLANG_START -->
+  <link rel="alternate" hreflang="en" href="https://hwankatarinabluu.github.io/us-tax-2026/">
+  <link rel="alternate" hreflang="ja" href="https://hwankatarinabluu.github.io/us-tax-2026/ja/">
+  <link rel="alternate" hreflang="es-419" href="https://hwankatarinabluu.github.io/us-tax-2026/es-419/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/">
+  <link rel="alternate" hreflang="x-default" href="https://hwankatarinabluu.github.io/us-tax-2026/">
+  <!-- I18N_HREFLANG_END -->
+<!-- I18N_STYLE_START -->
+  <style data-i18n-switcher="true">
+    .cb-lang-bar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(148,163,184,.2);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.2;position:relative;z-index:90;box-sizing:border-box;width:100%;}
+    .cb-lang-bar__label{color:#94a3b8;font-weight:600;margin-right:2px;user-select:none;}
+    .cb-lang-bar__link{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;color:#e2e8f0;text-decoration:none;border:1px solid rgba(148,163,184,.28);background:rgba(30,41,59,.65);transition:background .15s ease,border-color .15s ease,color .15s ease;white-space:nowrap;font-weight:500;}
+    .cb-lang-bar__link:hover{background:rgba(59,130,246,.22);border-color:rgba(96,165,250,.65);color:#fff;}
+    .cb-lang-bar__link[aria-current="page"]{background:#2563eb;border-color:#3b82f6;color:#fff;font-weight:700;}
+    .cb-legal-top{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:7px 14px;background:#fefce8;border-bottom:1px solid #fde68a;color:#713f12;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.45;text-align:center;box-sizing:border-box;width:100%;}
+    .cb-legal-top__badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#854d0e;color:#fff;font-weight:700;font-size:11px;white-space:nowrap;}
+    .cb-legal-footer{max-width:1120px;margin:20px auto 28px;padding:16px 18px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.55;box-sizing:border-box;}
+    .cb-legal-footer__title{margin:0 0 8px;font-size:12.5px;font-weight:700;color:#0f172a;}
+    .cb-legal-footer__list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;}
+    @media (max-width:420px){.cb-lang-bar{padding:6px 8px;gap:4px;}.cb-lang-bar__link{padding:4px 7px;font-size:11.5px;}.cb-legal-top{padding:6px 10px;font-size:11.5px;}}
+  </style>
+  <!-- I18N_STYLE_END -->
+</head>
+<body>
+<!-- I18N_SWITCHER_START -->
+<nav class="cb-lang-bar" aria-label="言語を選択"><span class="cb-lang-bar__label" aria-hidden="true">&#127760;</span><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/us-tax-2026/" hreflang="en" lang="en">EN</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/us-tax-2026/ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/us-tax-2026/es-419/" hreflang="es-419" lang="es-419">Español</a><a class="cb-lang-bar__link" href="https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+<!-- I18N_SWITCHER_END -->
+<!-- I18N_COMPLIANCE_TOP_START -->
+<div class="cb-legal-top" role="note" data-legal-lang="ja"><span class="cb-legal-top__badge">【PR・広告】</span><span>本ページはプロモーション（アフィリエイト広告）を含みます。独立した無料計算ツールであり、OpenAI・Anthropic・Google・IRS等との公式提携はありません。</span></div>
+<!-- I18N_COMPLIANCE_TOP_END -->
+<!-- Cross-Navigation Bar -->
+  <nav class="top-nav" aria-label="CalcBench tools navigation">
+    <div class="top-nav-inner">
+      <a class="brand-link" href="https://hwankatarinabluu.github.io/calcbench/ja/">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span>CalcBench</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-pill" href="https://hwankatarinabluu.github.io/calcbench/ja/">ホーム</a>
+        <a class="nav-pill" href="https://hwankatarinabluu.github.io/ai-cost-calc/ja/">AIコスト計算機</a>
+        <a class="nav-pill active" href="https://hwankatarinabluu.github.io/us-tax-2026/ja/" aria-current="page">米国節税 2026</a>
+        <a class="nav-pill" href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/ja/">日韓旅行予算</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- December 31 Urgency Banner -->
+  <div class="urgency-bar" role="region" aria-label="Year-end tax deadline notice">
+    <div class="urgency-inner">
+      <span class="urgency-pill">12/31 締切</span>
+      <span><strong>12月31日前の401(k)・HSA年末アクション：</strong> 多くの給与システムでは年末の1〜2給与サイクル前までに天引き変更が必要です。</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="privacy-badge">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <span>ブラウザ内で完結 — 財務データが外部へ送信されることはありません</span>
+      </div>
+      <h1>2026 米国 年末節税シミュレーター（401(k)・IRA・1099）</h1>
+      <p class="hero-sub">2026年の連邦限界税率・実効税率と、締切前に401(k)・Traditional IRA・Solo 401(k)・HSAの残り税前拠出枠を活用した場合の節税見込み額を試算します。</p>
+    </header>
+
+    <!-- One-Click Presets -->
+    <section class="preset-section" aria-label="Quick scenarios">
+      <div class="preset-label">クイックプリセット（ワンクリック）</div>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn active" data-preset="w2-tech">
+          <span class="preset-title">W-2 会社員・テック職（$110k）</span>
+          <span class="preset-meta">独身 · 401(k)拠出済$12k · 州税5%</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="dual-mfj">
+          <span class="preset-title">共働き世帯（$220k 夫婦合算）</span>
+          <span class="preset-meta">夫婦合算 · 合算$26k/$47k · 州税5%</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="freelancer-1099">
+          <span class="preset-title">1099 フリーランス（$95k）</span>
+          <span class="preset-meta">独身 · 自営業税 + QBI + Solo 401(k)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Calculator Grid -->
+    <div class="calc-grid">
+      <!-- Left Card: Inputs -->
+      <section class="card" aria-label="Tax calculator inputs">
+        <div class="card-header">
+          <h2 class="card-title">2026年の収入と税前拠出額</h2>
+          <span class="card-tag">2026年 参考税率</span>
+        </div>
+
+        <!-- Filing Status -->
+        <div class="field">
+          <div class="field-row">
+            <label class="field-label" id="lbl-filing">申告区分（Filing Status）</label>
+            <span class="field-hint tabular" id="std-ded-hint">標準控除：$16,100</span>
+          </div>
+          <div class="segmented cols-3" role="group" aria-labelledby="lbl-filing">
+            <button type="button" class="seg-btn active" data-filing="single">独身（Single）</button>
+            <button type="button" class="seg-btn" data-filing="mfj">夫婦合算（MFJ）</button>
+            <button type="button" class="seg-btn" data-filing="hoh">世帯主（HOH）</button>
+          </div>
+        </div>
+
+        <!-- Worker Type -->
+        <div class="field">
+          <div class="field-row">
+            <label class="field-label" id="lbl-worker">所得・雇用形態</label>
+            <span class="field-hint" id="worker-hint">W-2 給与所得</span>
+          </div>
+          <div class="segmented cols-2" role="group" aria-labelledby="lbl-worker">
+            <button type="button" class="seg-btn active" data-worker="w2">W-2 会社員</button>
+            <button type="button" class="seg-btn" data-worker="1099">1099 フリーランス・自営業</button>
+          </div>
+
+          <div id="self-emp-panel" class="self-emp-box hidden" aria-live="polite">
+            <div><strong>1099 自営業試算の内訳：</strong> 15.3%自営業税（純利益の92.35%・社会保障上限まで）、自営業税の50%控除、簡易20% Section 199A QBI控除を含みます。</div>
+            <div class="self-emp-grid">
+              <div class="self-emp-metric">
+                <span class="self-emp-metric-label">推定自営業税（SE Tax）</span>
+                <span class="self-emp-metric-val tabular" id="se-tax-preview">$0</span>
+              </div>
+              <div class="self-emp-metric">
+                <span class="self-emp-metric-label">Solo 401(k) 事業主拠出上限（目安）</span>
+                <span class="self-emp-metric-val tabular" id="solo-emp-cap">$0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gross Annual Income -->
+        <div class="field">
+          <div class="field-row">
+            <label class="field-label" for="gross-income" id="gross-label">年間総収入（$）</label>
+            <span class="field-hint tabular" id="gross-display">$110,000 / 年</span>
+          </div>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="gross-income" class="num-input" min="0" max="2000000" step="1000" value="110000">
+          </div>
+          <input type="range" id="gross-slider" class="range-slider" min="20000" max="500000" step="1000" value="110000" aria-label="Gross annual income slider">
+        </div>
+
+        <!-- Pre-Tax 401(k) Contribution & Limit -->
+        <div class="field">
+          <div class="two-col-inputs">
+            <div>
+              <div class="field-row">
+                <label class="field-label" for="current-401k">現在の税前401(k)拠出額（$）</label>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input type="number" id="current-401k" class="num-input" min="0" max="100000" step="500" value="12000">
+              </div>
+            </div>
+            <div>
+              <div class="field-row">
+                <label class="field-label" for="limit-401k">401(k) 基本拠出上限（$）</label>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input type="number" id="limit-401k" class="num-input" min="0" max="100000" step="500" value="23500">
+              </div>
+            </div>
+          </div>
+
+          <div class="room-pill-row">
+            <span>適用401(k)上限： <strong class="tabular" id="effective-limit-val">$23,500</strong></span>
+            <span>残り拠出枠： <strong class="room-val tabular" id="remaining-room-val">$11,500</strong></span>
+          </div>
+
+          <label class="toggle-row" for="catchup-50">
+            <span class="toggle-text">
+              <span class="toggle-title">50歳以上キャッチアップ枠（+$7,500）</span>
+              <span class="toggle-sub">基本401(k)上限に$7,500を加算します</span>
+            </span>
+            <input type="checkbox" id="catchup-50">
+          </label>
+
+          <label class="toggle-row" for="max-remaining-401k">
+            <span class="toggle-text">
+              <span class="toggle-title">12月31日前に401(k)の残り枠を満額拠出する</span>
+              <span class="toggle-sub">残り枠（<span id="remaining-inline-val" class="tabular">$11,500</span>）を年末計画に追加します</span>
+            </span>
+            <input type="checkbox" id="max-remaining-401k" checked>
+          </label>
+        </div>
+
+        <!-- Additional Pre-Tax IRA / Solo 401(k) / HSA -->
+        <div class="field">
+          <div class="field-row">
+            <label class="field-label" for="additional-pretax">追加のTraditional IRA / Solo 401(k) / HSA（$）</label>
+            <span class="field-hint">所得控除対象の税前追加拠出</span>
+          </div>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="additional-pretax" class="num-input" min="0" max="100000" step="250" value="4300">
+          </div>
+          <div class="quick-chips" aria-label="Quick contribution amounts">
+            <button type="button" class="chip-btn" data-add-amt="0">$0</button>
+            <button type="button" class="chip-btn" data-add-amt="4300">+$4,300 HSA（単身）</button>
+            <button type="button" class="chip-btn" data-add-amt="7000">+$7,000 IRA</button>
+            <button type="button" class="chip-btn" data-add-amt="8550">+$8,550 HSA（家族）</button>
+          </div>
+        </div>
+
+        <!-- State Tax Rate Slider -->
+        <div class="field">
+          <div class="field-row">
+            <label class="field-label" for="state-rate">州所得税率（任意・%）</label>
+            <span class="field-hint tabular" id="state-rate-val">5.0%</span>
+          </div>
+          <input type="range" id="state-rate" class="range-slider" min="0" max="13.3" step="0.1" value="5.0">
+          <div class="state-ticks">
+            <span>0% (TX/FL)</span>
+            <span>5% (CO/IL)</span>
+            <span>9.3% (CA)</span>
+            <span>13.3%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Card: Live Outputs -->
+      <section class="card" aria-label="Estimated tax savings results" aria-live="polite">
+        <!-- Hero Savings Box -->
+        <div class="savings-hero">
+          <div class="savings-eyebrow">今年の節税見込み額</div>
+          <div class="savings-amount tabular" id="out-total-savings">$0</div>
+          <p class="savings-sub" id="out-savings-sub">By adding $0 in additional pre-tax contributions before deadlines.</p>
+          <div class="savings-split">
+            <div class="split-item">
+              <span class="split-label">連邦税の節税</span>
+              <span class="split-val tabular" id="out-fed-savings">$0</span>
+            </div>
+            <div class="split-item">
+              <span class="split-label">州税の節税</span>
+              <span class="split-val tabular" id="out-state-savings">$0</span>
+            </div>
+            <div class="split-item">
+              <span class="split-label">実質節税リターン率</span>
+              <span class="split-val tabular" id="out-roi">0.0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Rates Grid -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">連邦限界税率</div>
+            <div class="kpi-value tabular" id="out-marginal">22%</div>
+            <div class="kpi-note" id="out-marginal-note">現状 vs 最適化後</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">連邦実効税率</div>
+            <div class="kpi-value tabular" id="out-fed-eff">0.0%</div>
+            <div class="kpi-note" id="out-fed-eff-note">年末対策後</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">総実効税率</div>
+            <div class="kpi-value tabular" id="out-total-eff">0.0%</div>
+            <div class="kpi-note" id="out-total-eff-note">連邦 + 州（+ 自営業税）</div>
+          </div>
+        </div>
+
+        <!-- Visual Comparison Bars -->
+        <div class="bars-box">
+          <h3 class="bars-title">年末節税アクションの前後比較</h3>
+
+          <div class="bar-group">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">対策前：連邦課税所得</span>
+                <span class="bar-num tabular" id="bar-taxable-before-num">$0</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill before" id="bar-taxable-before" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">対策後：連邦課税所得</span>
+                <span class="bar-num tabular" id="bar-taxable-after-num">$0</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill after" id="bar-taxable-after" style="width: 80%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">対策前：推定総税額</span>
+                <span class="bar-num tabular" id="bar-tax-before-num">$0</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill before" id="bar-tax-before" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">対策後：推定総税額</span>
+                <span class="bar-num tabular" id="bar-tax-after-num">$0</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill tax-after" id="bar-tax-after" style="width: 75%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Comparison Table -->
+        <div class="table-wrap">
+          <table class="breakdown">
+            <thead>
+              <tr>
+                <th>税目・控除項目</th>
+                <th>現状のまま</th>
+                <th>年末対策後</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>年間総収入</td>
+                <td class="tabular" id="tbl-gross-before">$0</td>
+                <td class="tabular" id="tbl-gross-after">$0</td>
+              </tr>
+              <tr>
+                <td>税前401(k)拠出</td>
+                <td class="tabular" id="tbl-401k-before">$0</td>
+                <td class="tabular" id="tbl-401k-after">$0</td>
+              </tr>
+              <tr>
+                <td>追加IRA / Solo 401(k) / HSA</td>
+                <td class="tabular">$0</td>
+                <td class="tabular" id="tbl-add-after">$0</td>
+              </tr>
+              <tr id="row-se-ded" class="hidden">
+                <td>自営業税の半額控除</td>
+                <td class="tabular" id="tbl-seded-before">$0</td>
+                <td class="tabular" id="tbl-seded-after">$0</td>
+              </tr>
+              <tr>
+                <td>標準控除（2026年）</td>
+                <td class="tabular" id="tbl-std-before">$0</td>
+                <td class="tabular" id="tbl-std-after">$0</td>
+              </tr>
+              <tr id="row-qbi" class="hidden">
+                <td>簡易QBI控除（20%）</td>
+                <td class="tabular" id="tbl-qbi-before">$0</td>
+                <td class="tabular" id="tbl-qbi-after">$0</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>連邦課税所得</td>
+                <td class="tabular" id="tbl-taxable-before">$0</td>
+                <td class="tabular" id="tbl-taxable-after">$0</td>
+              </tr>
+              <tr>
+                <td>推定連邦所得税</td>
+                <td class="tabular" id="tbl-fed-before">$0</td>
+                <td class="tabular" id="tbl-fed-after">$0</td>
+              </tr>
+              <tr id="row-se-tax" class="hidden">
+                <td>推定自営業税</td>
+                <td class="tabular" id="tbl-setax-before">$0</td>
+                <td class="tabular" id="tbl-setax-after">$0</td>
+              </tr>
+              <tr>
+                <td>推定州所得税</td>
+                <td class="tabular" id="tbl-state-before">$0</td>
+                <td class="tabular" id="tbl-state-after">$0</td>
+              </tr>
+              <tr class="total-row">
+                <td>推定総税額</td>
+                <td class="tabular" id="tbl-total-before">$0</td>
+                <td class="tabular pos-save" id="tbl-total-after">$0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="share-row">
+          <button type="button" id="copy-share-btn" class="btn-primary">結果をコピーして共有</button>
+          <button type="button" id="reset-btn" class="btn-secondary">初期値に戻す</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Actionable Year-End Checklist -->
+    <section class="section" aria-label="年末節税アクションチェックリスト">
+      <h2 class="section-heading">年末節税アクションチェックリスト</h2>
+      <p class="section-sub">口座ごとに厳格なIRS締切日が異なります。完了したステップにチェックを入れましょう。</p>
+      <div class="checklist-grid">
+        <label class="check-card" for="chk-401k">
+          <input type="checkbox" id="chk-401k" class="year-end-chk">
+          <div>
+            <span class="deadline-tag deadline-urgent">締切：12月31日（給与天引き）</span>
+            <h3 class="check-title">401(k)給与天引き比率を早めに引き上げる</h3>
+            <p class="check-desc">従業員の401(k)拠出は12月31日以前の給与明細から天引きされる必要があります。残り枠 <strong class="tabular" id="chk-room-text">$11,500</strong> を使い切るため、1〜2給与サイクル前までにHRポータルを変更しましょう。</p>
+          </div>
+        </label>
+
+        <label class="check-card" for="chk-hsa">
+          <input type="checkbox" id="chk-hsa" class="year-end-chk">
+          <div>
+            <span class="deadline-tag deadline-urgent">給与天引き：12/31 · 直接拠出：4/15</span>
+            <h3 class="check-title">HSA拠出枠を最大化する（HDHP加入要）</h3>
+            <p class="check-desc">12月31日前の給与天引きHSAは所得税に加え7.65%のFICA税も非課税になります。銀行からの直接拠出は4月15日の申告期限まで可能です。</p>
+          </div>
+        </label>
+
+        <label class="check-card" for="chk-ira">
+          <input type="checkbox" id="chk-ira" class="year-end-chk">
+          <div>
+            <span class="deadline-tag deadline-spring">締切：2027年4月15日</span>
+            <h3 class="check-title">Traditional IRAへの拠出とMAGI上限確認</h3>
+            <p class="check-desc">2026年分のTraditional IRA拠出は連邦確定申告期限まで可能です。勤務先の退職制度に加入している場合は所得控除の段階縮小（MAGI上限）を確認してください。</p>
+          </div>
+        </label>
+
+        <label class="check-card" for="chk-1099">
+          <input type="checkbox" id="chk-1099" class="year-end-chk">
+          <div>
+            <span class="deadline-tag deadline-urgent">口座開設：12/31 · Q4予定納税：1/15</span>
+            <h3 class="check-title">1099フリーランス：Solo 401(k)とQ4予定納税</h3>
+            <p class="check-desc">従業員拠出を行う場合は12月31日前にSolo 401(k)を開設し（個人事業主は初年度にSECURE 2.0の特例あり）、1月15日締切のQ4予定納税額も確認しましょう。</p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Recommended US Tax & Finance Tools -->
+    <section class="section" aria-label="Recommended US Tax and Finance Tools">
+      <h2 class="section-heading">米国在住者におすすめの税務・金融ツール</h2>
+      <p class="section-sub">正確な確定申告、納税資金の高金利運用、国際送金、1099帳簿管理に役立つ定番ツール。</p>
+      <div class="tools-grid" id="affiliate-tools-grid">
+        <!-- Populated from window.AFFILIATE_LINKS so partners can be updated in one place -->
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="section" aria-label="よくある質問">
+      <h2 class="section-heading">よくある質問</h2>
+      <p class="section-sub">2026年連邦税率区分・拠出締切・1099自営業控除の基本ルール。</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>2026年税務年度の401(k)・Traditional IRA・HSAの拠出締切日はいつですか？</summary>
+          <p>従業員の税前401(k)給与天引き拠出は2026年12月31日以前の給与支払いで完了している必要があるため、多くのW-2会社員は1〜2給与サイクル前に人事ポータルで設定変更する必要があります。一方、Traditional IRAと直接拠出のHSAは通常2027年4月の確定申告期限（原則4月15日）まで拠出可能です（ただし給与天引きのHSAは12月31日までに完了するとFICA税も軽減できます）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>1099のSolo 401(k)拠出は所得税と自営業税（SE Tax）の両方を減らしますか？</summary>
+          <p>税前Solo 401(k)・Traditional IRA・HSAへの拠出は連邦所得税および対象州税を軽減しますが、Schedule SEで計算される15.3%の自営業税（Social Security・Medicare税）自体は減額しません。なお、自営業者は自営業税の半額控除およびSection 199Aの20% QBI控除の対象となる場合があります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>年末までに401(k)の残り拠出枠を使い切るとどれくらい節税できますか？</summary>
+          <p>税前拠出1ドルごとに、課税所得が最も高い連邦・州の限界税率区分から差し引かれます。たとえば連邦22%・州5%の独身納税者の場合、1,000ドル拠出するごとに約270ドル、残り枠10,000ドルを拠出すると約2,700ドルの節税になります（税率区分をまたぐ場合は段階的に計算されます）。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Educational Disclaimer & FTC Affiliate Disclosure -->
+    <section class="disclosure-box" aria-label="Disclosures and Disclaimer">
+      <p><strong>免責事項（教育目的）：</strong> 本シミュレーターは標準控除・連邦累進税率・選択した州税率および簡易的な自営業税・QBI控除を用いた2026年米国税務の参考試算ツールです。項目別控除、IRAのMAGI制限、NIIT、AMT、税額控除、カリフォルニア州のHSA課税等の州固有規定や日米租税条約は考慮されません。税務・法務アドバイスではないため、最終判断は米国公認会計士（CPA）またはEAへご相談ください。</p>
+      <p><strong>アフィリエイト開示事項：</strong> 本ページの一部リンクにはアフィリエイトリンクが含まれる場合があります。リンク経由で登録・利用された場合、追加費用なしでCalcBenchに紹介料が支払われることがあります。提携関係が計算ロジックや結果に影響することはありません。</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>© 2026 CalcBench · 100%ブラウザ完結の金融計算ツール</div>
+      <div class="footer-links">
+        <a href="https://hwankatarinabluu.github.io/calcbench/ja/">CalcBench ホーム</a>
+        <a href="https://hwankatarinabluu.github.io/ai-cost-calc/ja/">AIコスト計算機</a>
+        <a href="https://hwankatarinabluu.github.io/us-tax-2026/ja/">米国節税 2026</a>
+        <a href="https://hwankatarinabluu.github.io/japan-korea-trip-calc/ja/">日韓旅行予算</a>
+      </div>
+    </footer>
+<!-- I18N_COMPLIANCE_FOOTER_START -->
+<aside class="cb-legal-footer" role="note" aria-label="法令遵守・広告表記・免責事項（日本：景品表示法・税理士法）" data-legal-footer="ja"><p class="cb-legal-footer__title">法令遵守・広告表記・免責事項（日本：景品表示法・税理士法）</p><ul class="cb-legal-footer__list"><li>景品表示法（ステルスマーケティング規制）に基づく表記：【PR・広告】本ページはプロモーション（アフィリエイト広告）を含みます。紹介リンク経由の申込・予約により当サイトが報酬を得る場合がありますが、利用者の追加負担はありません。</li><li>プライバシー保護：100%ブラウザ内処理（Cookieなし・アクセス解析トラッカーなし・外部CDN／Google Fonts通信なし・データの永続保存なし）。入力内容は一時的なブラウザメモリ上でのみ処理され、タブを閉じると破棄されます。</li><li>商標・非提携表示：本サイトは独立したツールであり、OpenAI・Anthropic・Google・IRS等とは一切の公式提携・推奨関係にありません。</li><li>ご利用地域：本サービスはEU域外（米国・日本・台湾/香港・米州）の利用者向けに設計されており、EU/EEA域内での利用を想定していません。</li><li>税理士法に基づく免責：本シミュレーターは教育・試算目的の一般的な参考計算であり、税理士法上の個別の税務相談・税務代理、または米国CPAによる専門助言ではありません。実際の申告は税理士または米国公認会計士（CPA）へご相談ください。</li></ul></aside>
+<!-- I18N_COMPLIANCE_FOOTER_END -->
+</main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // Affiliate Configuration (Impact / CJ / PartnerStack ready)
+    // Swap official URLs below with your tracking links whenever ready.
+    // =========================================================================
+    window.AFFILIATE_LINKS = {
+      taxFiling: {
+        category: "Tax Filing",
+        name: "TurboTax Online",
+        description: "Guided W-2, 1099 Schedule C, and retirement deduction filing with audit support.",
+        cta: "Explore Tax Filing",
+        url: "https://turbotax.intuit.com/" /* REPLACE_WITH_AFFILIATE_LINK */
+      },
+      hysa: {
+        category: "High-Yield Savings",
+        name: "SoFi High-Yield Savings",
+        description: "Earn competitive APY on your quarterly 1099 tax reserve or emergency cash.",
+        cta: "Compare HYSA Rates",
+        url: "https://www.sofi.com/banking/" /* REPLACE_WITH_AFFILIATE_LINK */
+      },
+      wise: {
+        category: "Global Transfers",
+        name: "Wise Multi-Currency",
+        description: "Low-fee USD international wires and client invoice payments for remote workers.",
+        cta: "Check Wise Transfers",
+        url: "https://wise.com/" /* REPLACE_WITH_AFFILIATE_LINK */
+      },
+      bookkeeping: {
+        category: "1099 Bookkeeping",
+        name: "QuickBooks Solopreneur",
+        description: "Auto-track business expenses, mileage, and quarterly Schedule C tax estimates.",
+        cta: "Try Bookkeeping",
+        url: "https://quickbooks.intuit.com/" /* REPLACE_WITH_AFFILIATE_LINK */
+      }
+    };
+
+    (function () {
+      "use strict";
+
+      var CANONICAL_URL = "https://hwankatarinabluu.github.io/us-tax-2026/";
+      var CATCHUP_50_AMOUNT = 7500;
+      var SS_WAGE_BASE_2026 = 184500;
+      var SOLO_401K_TOTAL_CAP = 70000;
+
+      // 2026 Federal Standard Deductions (reference inflation-adjusted schedule)
+      var STANDARD_DEDUCTION = {
+        single: 16100,
+        mfj: 32200,
+        hoh: 24150
+      };
+
+      // 2026 Federal Income Tax Brackets (taxable income upper bounds)
+      var FEDERAL_BRACKETS = {
+        single: [
+          { upTo: 12400, rate: 0.10 },
+          { upTo: 50400, rate: 0.12 },
+          { upTo: 105700, rate: 0.22 },
+          { upTo: 201775, rate: 0.24 },
+          { upTo: 256225, rate: 0.32 },
+          { upTo: 640600, rate: 0.35 },
+          { upTo: Infinity, rate: 0.37 }
+        ],
+        mfj: [
+          { upTo: 24800, rate: 0.10 },
+          { upTo: 100800, rate: 0.12 },
+          { upTo: 211400, rate: 0.22 },
+          { upTo: 403550, rate: 0.24 },
+          { upTo: 512450, rate: 0.32 },
+          { upTo: 768700, rate: 0.35 },
+          { upTo: Infinity, rate: 0.37 }
+        ],
+        hoh: [
+          { upTo: 17700, rate: 0.10 },
+          { upTo: 67450, rate: 0.12 },
+          { upTo: 105700, rate: 0.22 },
+          { upTo: 201750, rate: 0.24 },
+          { upTo: 256200, rate: 0.32 },
+          { upTo: 640600, rate: 0.35 },
+          { upTo: Infinity, rate: 0.37 }
+        ]
+      };
+
+      var QBI_THRESHOLD = {
+        single: 201775,
+        mfj: 403550,
+        hoh: 201750
+      };
+
+      var ADDITIONAL_MEDICARE_THRESHOLD = {
+        single: 200000,
+        mfj: 250000,
+        hoh: 200000
+      };
+
+      var PRESETS = {
+        "w2-tech": {
+          filingStatus: "single",
+          workerType: "w2",
+          grossIncome: 110000,
+          current401k: 12000,
+          limit401k: 23500,
+          catchup50: false,
+          maxRemaining401k: true,
+          additionalPreTax: 4300,
+          stateRate: 5.0
+        },
+        "dual-mfj": {
+          filingStatus: "mfj",
+          workerType: "w2",
+          grossIncome: 220000,
+          current401k: 26000,
+          limit401k: 47000,
+          catchup50: false,
+          maxRemaining401k: true,
+          additionalPreTax: 8550,
+          stateRate: 5.0
+        },
+        "freelancer-1099": {
+          filingStatus: "single",
+          workerType: "1099",
+          grossIncome: 95000,
+          current401k: 8000,
+          limit401k: 23500,
+          catchup50: false,
+          maxRemaining401k: true,
+          additionalPreTax: 4300,
+          stateRate: 5.0
+        }
+      };
+
+      function clampNonNegative(val) {
+        var n = Number(val);
+        if (!Number.isFinite(n) || n < 0) return 0;
+        return n;
+      }
+
+      function calcProgressiveFederalTax(taxableIncome, filingStatus) {
+        var brackets = FEDERAL_BRACKETS[filingStatus] || FEDERAL_BRACKETS.single;
+        var income = Math.max(0, taxableIncome);
+        var tax = 0;
+        var prevCap = 0;
+        var marginalRate = brackets[0].rate;
+
+        for (var i = 0; i < brackets.length; i++) {
+          var b = brackets[i];
+          if (income > prevCap) {
+            var slice = Math.min(income, b.upTo) - prevCap;
+            tax += slice * b.rate;
+            marginalRate = b.rate;
+            prevCap = b.upTo;
+          } else {
+            break;
+          }
+        }
+        return { tax: tax, marginalRate: marginalRate };
+      }
+
+      function calcSelfEmploymentTax(netProfit, filingStatus) {
+        var profit = Math.max(0, netProfit);
+        var seEarnings = profit * 0.9235;
+        var ssTax = Math.min(seEarnings, SS_WAGE_BASE_2026) * 0.124;
+        var medicareTax = seEarnings * 0.029;
+        var addThreshold = ADDITIONAL_MEDICARE_THRESHOLD[filingStatus] || 200000;
+        var addMedicare = Math.max(0, seEarnings - addThreshold) * 0.009;
+        var totalSeTax = ssTax + medicareTax + addMedicare;
+        var deductibleHalfSe = (ssTax + medicareTax) * 0.5;
+        var employerCap = Math.min(
+          Math.max(0, (profit - deductibleHalfSe) * 0.20),
+          SOLO_401K_TOTAL_CAP
+        );
+        return {
+          seEarnings: seEarnings,
+          totalSeTax: totalSeTax,
+          deductibleHalfSe: deductibleHalfSe,
+          soloEmployerCap: employerCap
+        };
+      }
+
+      function computeScenario(params, extraPreTax, extra401kIncluded) {
+        var gross = clampNonNegative(params.grossIncome);
+        var filing = params.filingStatus in STANDARD_DEDUCTION ? params.filingStatus : "single";
+        var is1099 = params.workerType === "1099";
+        var stdDed = STANDARD_DEDUCTION[filing];
+        var stateRate = Math.min(13.3, clampNonNegative(params.stateRate)) / 100;
+
+        var seInfo = is1099
+          ? calcSelfEmploymentTax(gross, filing)
+          : { seEarnings: 0, totalSeTax: 0, deductibleHalfSe: 0, soloEmployerCap: 0 };
+
+        var maxAllowablePreTax = Math.max(0, gross - seInfo.deductibleHalfSe);
+        var total401k = Math.min(maxAllowablePreTax, clampNonNegative(params.current401k) + clampNonNegative(extra401kIncluded));
+        var remainingIncomeCap = Math.max(0, maxAllowablePreTax - total401k);
+        var totalAdditional = Math.min(remainingIncomeCap, clampNonNegative(extraPreTax));
+
+        var agi = Math.max(0, gross - seInfo.deductibleHalfSe - total401k - totalAdditional);
+        var preQbiTaxable = Math.max(0, agi - stdDed);
+
+        // Simplified Section 199A QBI deduction for 1099 filers
+        var qbiDeduction = 0;
+        if (is1099 && preQbiTaxable > 0) {
+          var qbiBase = Math.max(0, gross - seInfo.deductibleHalfSe - total401k);
+          var rawQbi = 0.20 * Math.min(qbiBase, preQbiTaxable);
+          var qbiLimit = QBI_THRESHOLD[filing] || 201775;
+          var phaseRange = filing === "mfj" ? 100000 : 50000;
+          if (preQbiTaxable <= qbiLimit) {
+            qbiDeduction = rawQbi;
+          } else if (preQbiTaxable < qbiLimit + phaseRange) {
+            var factor = 1 - (preQbiTaxable - qbiLimit) / phaseRange;
+            qbiDeduction = rawQbi * Math.max(0, factor);
+          } else {
+            qbiDeduction = 0;
+          }
+        }
+
+        var fedTaxable = Math.max(0, preQbiTaxable - qbiDeduction);
+        var fedRes = calcProgressiveFederalTax(fedTaxable, filing);
+        var stateTax = preQbiTaxable * stateRate;
+        var totalTax = fedRes.tax + seInfo.totalSeTax + stateTax;
+
+        return {
+          gross: gross,
+          total401k: total401k,
+          totalAdditional: totalAdditional,
+          deductibleHalfSe: seInfo.deductibleHalfSe,
+          seTax: seInfo.totalSeTax,
+          soloEmployerCap: seInfo.soloEmployerCap,
+          stdDeduction: stdDed,
+          qbiDeduction: qbiDeduction,
+          agi: agi,
+          preQbiTaxable: preQbiTaxable,
+          fedTaxable: fedTaxable,
+          fedTax: fedRes.tax,
+          marginalRate: fedRes.marginalRate,
+          stateTax: stateTax,
+          totalTax: totalTax,
+          fedEffectiveRate: gross > 0 ? fedRes.tax / gross : 0,
+          totalEffectiveRate: gross > 0 ? totalTax / gross : 0
+        };
+      }
+
+      function calculateTaxComparison(input) {
+        var baseLimit = clampNonNegative(input.limit401k);
+        var effectiveLimit = baseLimit + (input.catchup50 ? CATCHUP_50_AMOUNT : 0);
+        var current401k = clampNonNegative(input.current401k);
+        var remainingRoom = Math.max(0, effectiveLimit - current401k);
+        var plannedExtra401k = input.maxRemaining401k ? remainingRoom : 0;
+        var plannedAdditional = clampNonNegative(input.additionalPreTax);
+
+        var before = computeScenario(input, 0, 0);
+        var after = computeScenario(input, plannedAdditional, plannedExtra401k);
+
+        var actualAddedPreTax = (after.total401k - before.total401k) + after.totalAdditional;
+        var fedSavings = Math.max(0, before.fedTax - after.fedTax);
+        var stateSavings = Math.max(0, before.stateTax - after.stateTax);
+        var totalSavings = Math.max(0, before.totalTax - after.totalTax);
+        var savingsRoi = actualAddedPreTax > 0 ? totalSavings / actualAddedPreTax : 0;
+
+        return {
+          effectiveLimit: effectiveLimit,
+          remainingRoom: remainingRoom,
+          actualAddedPreTax: actualAddedPreTax,
+          before: before,
+          after: after,
+          fedSavings: fedSavings,
+          stateSavings: stateSavings,
+          totalSavings: totalSavings,
+          savingsRoi: savingsRoi
+        };
+      }
+
+      // Expose pure calculation engine for automated verification
+      window.TaxCalcEngine = {
+        PRESETS: PRESETS,
+        STANDARD_DEDUCTION: STANDARD_DEDUCTION,
+        FEDERAL_BRACKETS: FEDERAL_BRACKETS,
+        calculateTaxComparison: calculateTaxComparison
+      };
+
+      // Stop here if running in non-DOM verification environment
+      if (typeof document === "undefined") return;
+
+      var state = Object.assign({}, PRESETS["w2-tech"]);
+      var activePresetKey = "w2-tech";
+      var lastResult = null;
+      var toastTimer = null;
+
+      var els = {
+        filingBtns: document.querySelectorAll("[data-filing]"),
+        workerBtns: document.querySelectorAll("[data-worker]"),
+        presetBtns: document.querySelectorAll("[data-preset]"),
+        addChips: document.querySelectorAll("[data-add-amt]"),
+        stdDedHint: document.getElementById("std-ded-hint"),
+        workerHint: document.getElementById("worker-hint"),
+        selfEmpPanel: document.getElementById("self-emp-panel"),
+        seTaxPreview: document.getElementById("se-tax-preview"),
+        soloEmpCap: document.getElementById("solo-emp-cap"),
+        grossLabel: document.getElementById("gross-label"),
+        grossIncome: document.getElementById("gross-income"),
+        grossSlider: document.getElementById("gross-slider"),
+        grossDisplay: document.getElementById("gross-display"),
+        current401k: document.getElementById("current-401k"),
+        limit401k: document.getElementById("limit-401k"),
+        catchup50: document.getElementById("catchup-50"),
+        maxRemaining401k: document.getElementById("max-remaining-401k"),
+        effectiveLimitVal: document.getElementById("effective-limit-val"),
+        remainingRoomVal: document.getElementById("remaining-room-val"),
+        remainingInlineVal: document.getElementById("remaining-inline-val"),
+        additionalPreTax: document.getElementById("additional-pretax"),
+        stateRate: document.getElementById("state-rate"),
+        stateRateVal: document.getElementById("state-rate-val"),
+        outTotalSavings: document.getElementById("out-total-savings"),
+        outSavingsSub: document.getElementById("out-savings-sub"),
+        outFedSavings: document.getElementById("out-fed-savings"),
+        outStateSavings: document.getElementById("out-state-savings"),
+        outRoi: document.getElementById("out-roi"),
+        outMarginal: document.getElementById("out-marginal"),
+        outMarginalNote: document.getElementById("out-marginal-note"),
+        outFedEff: document.getElementById("out-fed-eff"),
+        outFedEffNote: document.getElementById("out-fed-eff-note"),
+        outTotalEff: document.getElementById("out-total-eff"),
+        outTotalEffNote: document.getElementById("out-total-eff-note"),
+        barTaxableBefore: document.getElementById("bar-taxable-before"),
+        barTaxableAfter: document.getElementById("bar-taxable-after"),
+        barTaxableBeforeNum: document.getElementById("bar-taxable-before-num"),
+        barTaxableAfterNum: document.getElementById("bar-taxable-after-num"),
+        barTaxBefore: document.getElementById("bar-tax-before"),
+        barTaxAfter: document.getElementById("bar-tax-after"),
+        barTaxBeforeNum: document.getElementById("bar-tax-before-num"),
+        barTaxAfterNum: document.getElementById("bar-tax-after-num"),
+        tblGrossBefore: document.getElementById("tbl-gross-before"),
+        tblGrossAfter: document.getElementById("tbl-gross-after"),
+        tbl401kBefore: document.getElementById("tbl-401k-before"),
+        tbl401kAfter: document.getElementById("tbl-401k-after"),
+        tblAddAfter: document.getElementById("tbl-add-after"),
+        rowSeDed: document.getElementById("row-se-ded"),
+        tblSeDedBefore: document.getElementById("tbl-seded-before"),
+        tblSeDedAfter: document.getElementById("tbl-seded-after"),
+        tblStdBefore: document.getElementById("tbl-std-before"),
+        tblStdAfter: document.getElementById("tbl-std-after"),
+        rowQbi: document.getElementById("row-qbi"),
+        tblQbiBefore: document.getElementById("tbl-qbi-before"),
+        tblQbiAfter: document.getElementById("tbl-qbi-after"),
+        tblTaxableBefore: document.getElementById("tbl-taxable-before"),
+        tblTaxableAfter: document.getElementById("tbl-taxable-after"),
+        tblFedBefore: document.getElementById("tbl-fed-before"),
+        tblFedAfter: document.getElementById("tbl-fed-after"),
+        rowSeTax: document.getElementById("row-se-tax"),
+        tblSeTaxBefore: document.getElementById("tbl-setax-before"),
+        tblSeTaxAfter: document.getElementById("tbl-setax-after"),
+        tblStateBefore: document.getElementById("tbl-state-before"),
+        tblStateAfter: document.getElementById("tbl-state-after"),
+        tblTotalBefore: document.getElementById("tbl-total-before"),
+        tblTotalAfter: document.getElementById("tbl-total-after"),
+        chkRoomText: document.getElementById("chk-room-text"),
+        copyShareBtn: document.getElementById("copy-share-btn"),
+        resetBtn: document.getElementById("reset-btn"),
+        toast: document.getElementById("toast"),
+        affiliateGrid: document.getElementById("affiliate-tools-grid")
+      };
+
+      function fmtCurrency(n) {
+        return "$" + Math.round(n).toLocaleString("en-US");
+      }
+
+      function fmtNegCurrency(n) {
+        var r = Math.round(n);
+        return r > 0 ? "-" + fmtCurrency(r) : "$0";
+      }
+
+      function fmtPct(ratio, digits) {
+        return (ratio * 100).toFixed(digits === undefined ? 1 : digits) + "%";
+      }
+
+      function renderAffiliateTools() {
+        var links = window.AFFILIATE_LINKS || {};
+        var keys = Object.keys(links);
+        els.affiliateGrid.innerHTML = "";
+        for (var i = 0; i < keys.length; i++) {
+          var item = links[keys[i]];
+          var card = document.createElement("article");
+          card.className = "tool-card";
+
+          var top = document.createElement("div");
+          var cat = document.createElement("div");
+          cat.className = "tool-cat";
+          cat.textContent = item.category;
+
+          var name = document.createElement("h3");
+          name.className = "tool-name";
+          name.textContent = item.name;
+
+          var desc = document.createElement("p");
+          desc.className = "tool-desc";
+          desc.textContent = item.description;
+
+          top.appendChild(cat);
+          top.appendChild(name);
+          top.appendChild(desc);
+
+          var cta = document.createElement("a");
+          cta.className = "tool-cta";
+          cta.href = item.url;
+          cta.target = "_blank";
+          cta.rel = "noopener noreferrer sponsored";
+          cta.textContent = item.cta + " \u2192";
+
+          card.appendChild(top);
+          card.appendChild(cta);
+          els.affiliateGrid.appendChild(card);
+        }
+      }
+
+      function syncInputsFromState() {
+        els.filingBtns.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-filing") === state.filingStatus);
+        });
+        els.workerBtns.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-worker") === state.workerType);
+        });
+        els.presetBtns.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-preset") === activePresetKey);
+        });
+
+        els.grossIncome.value = state.grossIncome;
+        els.grossSlider.value = Math.min(500000, Math.max(20000, state.grossIncome));
+        els.current401k.value = state.current401k;
+        els.limit401k.value = state.limit401k;
+        els.catchup50.checked = state.catchup50;
+        els.maxRemaining401k.checked = state.maxRemaining401k;
+        els.additionalPreTax.value = state.additionalPreTax;
+        els.stateRate.value = state.stateRate.toFixed(1);
+      }
+
+      function render() {
+        var res = calculateTaxComparison(state);
+        lastResult = res;
+        var is1099 = state.workerType === "1099";
+
+        els.stdDedHint.textContent = "Std. deduction: " + fmtCurrency(STANDARD_DEDUCTION[state.filingStatus]);
+        els.workerHint.textContent = is1099 ? "Schedule C net profit + SE tax" : "Payroll W-2 wages";
+        els.grossLabel.textContent = is1099 ? "Net Annual 1099 Business Profit ($)" : "Gross Annual Income ($)";
+        els.grossDisplay.textContent = fmtCurrency(state.grossIncome) + " / yr";
+
+        els.selfEmpPanel.classList.toggle("hidden", !is1099);
+        if (is1099) {
+          els.seTaxPreview.textContent = fmtCurrency(res.after.seTax);
+          els.soloEmpCap.textContent = fmtCurrency(res.after.soloEmployerCap);
+        }
+
+        els.effectiveLimitVal.textContent = fmtCurrency(res.effectiveLimit);
+        els.remainingRoomVal.textContent = fmtCurrency(res.remainingRoom);
+        els.remainingInlineVal.textContent = fmtCurrency(res.remainingRoom);
+        els.chkRoomText.textContent = fmtCurrency(res.remainingRoom);
+        els.stateRateVal.textContent = Number(state.stateRate).toFixed(1) + "%";
+
+        // Hero outputs
+        els.outTotalSavings.textContent = fmtCurrency(res.totalSavings);
+        els.outSavingsSub.textContent = res.actualAddedPreTax > 0
+          ? "By adding " + fmtCurrency(res.actualAddedPreTax) + " in pre-tax contributions before deadlines."
+          : "Increase your remaining 401(k) or IRA/HSA contribution to unlock year-end savings.";
+        els.outFedSavings.textContent = fmtCurrency(res.fedSavings);
+        els.outStateSavings.textContent = fmtCurrency(res.stateSavings);
+        els.outRoi.textContent = fmtPct(res.savingsRoi, 1);
+
+        // KPI cards
+        var beforeMargPct = Math.round(res.before.marginalRate * 100);
+        var afterMargPct = Math.round(res.after.marginalRate * 100);
+        els.outMarginal.textContent = beforeMargPct === afterMargPct
+          ? afterMargPct + "%"
+          : beforeMargPct + "% \u2192 " + afterMargPct + "%";
+        els.outMarginalNote.textContent = beforeMargPct !== afterMargPct
+          ? "Drops a full federal bracket"
+          : "Top federal tax bracket";
+
+        els.outFedEff.textContent = fmtPct(res.after.fedEffectiveRate, 1);
+        els.outFedEffNote.textContent = "Down from " + fmtPct(res.before.fedEffectiveRate, 1);
+
+        els.outTotalEff.textContent = fmtPct(res.after.totalEffectiveRate, 1);
+        els.outTotalEffNote.textContent = is1099 ? "Federal + SE + State" : "Federal + State combined";
+
+        // Bars
+        var maxTaxable = Math.max(res.before.fedTaxable, res.after.fedTaxable, 1);
+        els.barTaxableBefore.style.width = Math.max(2, (res.before.fedTaxable / maxTaxable) * 100).toFixed(1) + "%";
+        els.barTaxableAfter.style.width = Math.max(2, (res.after.fedTaxable / maxTaxable) * 100).toFixed(1) + "%";
+        els.barTaxableBeforeNum.textContent = fmtCurrency(res.before.fedTaxable);
+        els.barTaxableAfterNum.textContent = fmtCurrency(res.after.fedTaxable);
+
+        var maxTax = Math.max(res.before.totalTax, res.after.totalTax, 1);
+        els.barTaxBefore.style.width = Math.max(2, (res.before.totalTax / maxTax) * 100).toFixed(1) + "%";
+        els.barTaxAfter.style.width = Math.max(2, (res.after.totalTax / maxTax) * 100).toFixed(1) + "%";
+        els.barTaxBeforeNum.textContent = fmtCurrency(res.before.totalTax);
+        els.barTaxAfterNum.textContent = fmtCurrency(res.after.totalTax);
+
+        // Table
+        els.tblGrossBefore.textContent = fmtCurrency(res.before.gross);
+        els.tblGrossAfter.textContent = fmtCurrency(res.after.gross);
+        els.tbl401kBefore.textContent = fmtNegCurrency(res.before.total401k);
+        els.tbl401kAfter.textContent = fmtNegCurrency(res.after.total401k);
+        els.tblAddAfter.textContent = fmtNegCurrency(res.after.totalAdditional);
+
+        els.rowSeDed.classList.toggle("hidden", !is1099);
+        els.tblSeDedBefore.textContent = fmtNegCurrency(res.before.deductibleHalfSe);
+        els.tblSeDedAfter.textContent = fmtNegCurrency(res.after.deductibleHalfSe);
+
+        els.tblStdBefore.textContent = fmtNegCurrency(res.before.stdDeduction);
+        els.tblStdAfter.textContent = fmtNegCurrency(res.after.stdDeduction);
+
+        els.rowQbi.classList.toggle("hidden", !is1099);
+        els.tblQbiBefore.textContent = fmtNegCurrency(res.before.qbiDeduction);
+        els.tblQbiAfter.textContent = fmtNegCurrency(res.after.qbiDeduction);
+
+        els.tblTaxableBefore.textContent = fmtCurrency(res.before.fedTaxable);
+        els.tblTaxableAfter.textContent = fmtCurrency(res.after.fedTaxable);
+
+        els.tblFedBefore.textContent = fmtCurrency(res.before.fedTax);
+        els.tblFedAfter.textContent = fmtCurrency(res.after.fedTax);
+
+        els.rowSeTax.classList.toggle("hidden", !is1099);
+        els.tblSeTaxBefore.textContent = fmtCurrency(res.before.seTax);
+        els.tblSeTaxAfter.textContent = fmtCurrency(res.after.seTax);
+
+        els.tblStateBefore.textContent = fmtCurrency(res.before.stateTax);
+        els.tblStateAfter.textContent = fmtCurrency(res.after.stateTax);
+
+        els.tblTotalBefore.textContent = fmtCurrency(res.before.totalTax);
+        els.tblTotalAfter.textContent = fmtCurrency(res.after.totalTax);
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.remove("show");
+        }, 2600);
+      }
+
+      function clearActivePreset() {
+        activePresetKey = null;
+        els.presetBtns.forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+      }
+
+      // Wire events
+      els.presetBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-preset");
+          if (PRESETS[key]) {
+            state = Object.assign({}, PRESETS[key]);
+            activePresetKey = key;
+            syncInputsFromState();
+            render();
+          }
+        });
+      });
+
+      els.filingBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          clearActivePreset();
+          state.filingStatus = btn.getAttribute("data-filing");
+          syncInputsFromState();
+          render();
+        });
+      });
+
+      els.workerBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          clearActivePreset();
+          state.workerType = btn.getAttribute("data-worker");
+          syncInputsFromState();
+          render();
+        });
+      });
+
+      els.grossIncome.addEventListener("input", function () {
+        clearActivePreset();
+        state.grossIncome = clampNonNegative(els.grossIncome.value);
+        els.grossSlider.value = Math.min(500000, Math.max(20000, state.grossIncome));
+        render();
+      });
+
+      els.grossSlider.addEventListener("input", function () {
+        clearActivePreset();
+        state.grossIncome = clampNonNegative(els.grossSlider.value);
+        els.grossIncome.value = state.grossIncome;
+        render();
+      });
+
+      els.current401k.addEventListener("input", function () {
+        clearActivePreset();
+        state.current401k = clampNonNegative(els.current401k.value);
+        render();
+      });
+
+      els.limit401k.addEventListener("input", function () {
+        clearActivePreset();
+        state.limit401k = clampNonNegative(els.limit401k.value);
+        render();
+      });
+
+      els.catchup50.addEventListener("change", function () {
+        clearActivePreset();
+        state.catchup50 = els.catchup50.checked;
+        render();
+      });
+
+      els.maxRemaining401k.addEventListener("change", function () {
+        clearActivePreset();
+        state.maxRemaining401k = els.maxRemaining401k.checked;
+        render();
+      });
+
+      els.additionalPreTax.addEventListener("input", function () {
+        clearActivePreset();
+        state.additionalPreTax = clampNonNegative(els.additionalPreTax.value);
+        render();
+      });
+
+      els.addChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          clearActivePreset();
+          state.additionalPreTax = clampNonNegative(chip.getAttribute("data-add-amt"));
+          els.additionalPreTax.value = state.additionalPreTax;
+          render();
+        });
+      });
+
+      els.stateRate.addEventListener("input", function () {
+        clearActivePreset();
+        state.stateRate = clampNonNegative(els.stateRate.value);
+        render();
+      });
+
+      document.querySelectorAll(".year-end-chk").forEach(function (box) {
+        box.addEventListener("change", function () {
+          var card = box.closest(".check-card");
+          if (card) card.classList.toggle("checked", box.checked);
+        });
+      });
+
+      els.resetBtn.addEventListener("click", function () {
+        state = Object.assign({}, PRESETS["w2-tech"]);
+        activePresetKey = "w2-tech";
+        syncInputsFromState();
+        render();
+        showToast("Reset to W-2 Tech Worker ($110k) defaults.");
+      });
+
+      els.copyShareBtn.addEventListener("click", function () {
+        if (!lastResult) return;
+        var filingLabel = state.filingStatus === "mfj"
+          ? "Married Filing Jointly"
+          : (state.filingStatus === "hoh" ? "Head of Household" : "Single");
+        var workerLabel = state.workerType === "1099" ? "1099 Self-Employed" : "W-2 Employee";
+        var summary = [
+          "2026 US Year-End Tax Savings Estimate (CalcBench):",
+          "- Profile: " + workerLabel + " | " + filingLabel + " | " + fmtCurrency(state.grossIncome) + " gross",
+          "- Year-End Pre-Tax Moves: +" + fmtCurrency(lastResult.actualAddedPreTax) + " -> Est. Tax Savings: " + fmtCurrency(lastResult.totalSavings) + " (Fed " + fmtCurrency(lastResult.fedSavings) + " + State " + fmtCurrency(lastResult.stateSavings) + ")",
+          "- Federal Marginal Bracket: " + Math.round(lastResult.after.marginalRate * 100) + "% | Effective Federal Rate: " + fmtPct(lastResult.after.fedEffectiveRate, 1),
+          "Run your numbers (100% private in browser): " + CANONICAL_URL
+        ].join("\n");
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(function () {
+            showToast("Result summary copied to clipboard!");
+          }).catch(function () {
+            fallbackCopy(summary);
+          });
+        } else {
+          fallbackCopy(summary);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Result summary copied to clipboard!");
+        } catch (err) {
+          showToast("Could not copy automatically — please copy manually.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      renderAffiliateTools();
+      syncInputsFromState();
+      render();
+    })();
+  </script>
+<!-- I18N_RUNTIME_START -->
+<script data-i18n-runtime="true">
+(function(){
+  var CFG = {"lang":"ja","htmlLang":"ja","site":"us-tax-2026","canonicalUrl":"https://hwankatarinabluu.github.io/us-tax-2026/ja/","enUrl":"https://hwankatarinabluu.github.io/us-tax-2026/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"ja/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc"],"sharePrefix":"","copiedToast":"","phrases":[["This calculator provides simplified educational estimates for the 2026 US tax year using standard deductions, progressive federal brackets, a flat user-selected state rate, and simplified self-employment and Section 199A QBI estimates. It does not account for itemized deductions, Traditional IRA MAGI deductibility phaseouts, Net Investment Income Tax (NIIT), Alternative Minimum Tax (AMT), tax credits, or state-specific retirement conformity rules (such as California HSA treatment). Nothing on this page is tax, legal, or financial advice — consult a licensed CPA or Enrolled Agent before making year-end tax decisions.","本シミュレーターは標準控除・連邦累進税率・選択した州税率および簡易的な自営業税・QBI控除を用いた2026年米国税務の参考試算ツールです。項目別控除、IRAのMAGI制限、NIIT、AMT、税額控除、カリフォルニア州のHSA課税等の州固有規定や日米租税条約は考慮されません。税務・法務アドバイスではないため、最終判断は米国公認会計士（CPA）またはEAへご相談ください。"],["Employee pre-tax 401(k) deferrals must be withheld through payroll on or before December 31, 2026, so most W-2 employees need to update payroll elections 1 to 2 pay periods earlier. Traditional IRA and direct HSA contributions can generally be made up until the federal tax filing deadline in April 2027 (typically April 15), though payroll-deducted HSA contributions also avoid FICA taxes if completed before December 31.","従業員の税前401(k)給与天引き拠出は2026年12月31日以前の給与支払いで完了している必要があるため、多くのW-2会社員は1〜2給与サイクル前に人事ポータルで設定変更する必要があります。一方、Traditional IRAと直接拠出のHSAは通常2027年4月の確定申告期限（原則4月15日）まで拠出可能です（ただし給与天引きのHSAは12月31日までに完了するとFICA税も軽減できます）。"],["Pre-tax Solo 401(k), Traditional IRA, and HSA contributions reduce your federal and applicable state income tax, but they do not reduce the 15.3% self-employment (Social Security and Medicare) tax calculated on Schedule SE. Self-employed filers still receive an above-the-line deduction for half of their self-employment tax and may qualify for the Section 199A 20% Qualified Business Income (QBI) deduction.","税前Solo 401(k)・Traditional IRA・HSAへの拠出は連邦所得税および対象州税を軽減しますが、Schedule SEで計算される15.3%の自営業税（Social Security・Medicare税）自体は減額しません。なお、自営業者は自営業税の半額控除およびSection 199Aの20% QBI控除の対象となる場合があります。"],["Each pre-tax dollar you contribute reduces your taxable income from the top down at your highest marginal federal and state tax brackets. For example, a single filer in the 22% federal bracket and a 5% state tax bracket saves roughly $270 in combined income taxes for every $1,000 contributed, or $2,700 on $10,000 of remaining 401(k) room, unless the deduction crosses into a lower tax bracket.","税前拠出1ドルごとに、課税所得が最も高い連邦・州の限界税率区分から差し引かれます。たとえば連邦22%・州5%の独身納税者の場合、1,000ドル拠出するごとに約270ドル、残り枠10,000ドルを拠出すると約2,700ドルの節税になります（税率区分をまたぐ場合は段階的に計算されます）。"],["Some links on this page may be affiliate links. If you sign up or make a qualifying purchase through recommended partner links, CalcBench may earn a referral commission at no additional cost to you. Partner relationships never alter calculator math or results.","本ページの一部リンクにはアフィリエイトリンクが含まれる場合があります。リンク経由で登録・利用された場合、追加費用なしでCalcBenchに紹介料が支払われることがあります。提携関係が計算ロジックや結果に影響することはありません。"],["Estimate your 2026 federal marginal bracket, effective tax rate, and how much tax you can save by filling remaining pre-tax 401(k), Traditional IRA, Solo 401(k), and HSA room before deadlines close.","2026年の連邦限界税率・実効税率と、締切前に401(k)・Traditional IRA・Solo 401(k)・HSAの残り税前拠出枠を活用した場合の節税見込み額を試算します。"],["You have until the federal tax filing deadline to contribute to a 2026 Traditional IRA. Confirm IRS deductibility phaseouts if you or your spouse are covered by a workplace retirement plan.","2026年分のTraditional IRA拠出は連邦確定申告期限まで可能です。勤務先の退職制度に加入している場合は所得控除の段階縮小（MAGI上限）を確認してください。"],["Open your Solo 401(k) plan before Dec 31 for employee deferrals (sole proprietors have expanded SECURE 2.0 options for first-year setup), and review Q4 estimated payments due January 15.","従業員拠出を行う場合は12月31日前にSolo 401(k)を開設し（個人事業主は初年度にSECURE 2.0の特例あり）、1月15日締切のQ4予定納税額も確認しましょう。"],["Employee 401(k) contributions must be deducted from a paycheck dated on or before December 31. Update your HR portal 1–2 pay periods ahead so final paychecks capture your remaining","従業員の401(k)拠出は12月31日以前の給与明細から天引きされる必要があります。残り枠"],["Payroll HSA contributions before Dec 31 skip both income tax and 7.65% FICA tax. Direct bank-to-HSA contributions for 2026 remain open until the April 15 filing deadline.","12月31日前の給与天引きHSAは所得税に加え7.65%のFICA税も非課税になります。銀行からの直接拠出は4月15日の申告期限まで可能です。"],["Includes 15.3% SE tax (on 92.35% of net profit up to the Social Security cap), 50% SE tax deduction, and simplified 20% Section 199A QBI deduction.","15.3%自営業税（純利益の92.35%・社会保障上限まで）、自営業税の50%控除、簡易20% Section 199A QBI控除を含みます。"],["Practical tools to file accurately, park your tax reserve in a high-yield account, and simplify 1099 bookkeeping.","正確な確定申告、納税資金の高金利運用、国際送金、1099帳簿管理に役立つ定番ツール。"],["Key rules behind 2026 federal tax brackets, retirement deadlines, and 1099 self-employment deductions.","2026年連邦税率区分・拠出締切・1099自営業控除の基本ルール。"],["What is the deadline for 401(k), Traditional IRA, and HSA contributions for the 2026 tax year?","2026年税務年度の401(k)・Traditional IRA・HSAの拠出締切日はいつですか？"],["Different accounts have strict IRS cutoff dates. Check off each step as you complete it.","口座ごとに厳格なIRS締切日が異なります。完了したステップにチェックを入れましょう。"],["How much can I save by maxing out my remaining pre-tax 401(k) room before year-end?","年末までに401(k)の残り拠出枠を使い切るとどれくらい節税できますか？"],["Increase your remaining 401(k) or IRA/HSA contribution to unlock year-end savings.","401(k)やIRA/HSAの追加拠出額を入力すると年末節税額が表示されます。"],["Do 1099 Solo 401(k) contributions reduce both income tax and self-employment tax?","1099のSolo 401(k)拠出は所得税と自営業税（SE Tax）の両方を減らしますか？"],["Guided W-2, 1099 Schedule C, and retirement deduction filing with audit support.","W-2・1099 Schedule C・各種退職控除をガイド付きで申告できる定番ソフト。"],["Most payroll systems require deferral changes 1–2 pay cycles ahead of year-end.","多くの給与システムでは年末の1〜2給与サイクル前までに天引き変更が必要です。"],["Low-fee USD international wires and client invoice payments for remote workers.","米国⇄日本などの低手数料送金や外貨請求書受取に最適なマルチカレンシー口座。"],["Auto-track business expenses, mileage, and quarterly Schedule C tax estimates.","事業経費・走行距離・四半期Schedule C予定税額を自動で集計。"],["Earn competitive APY on your quarterly 1099 tax reserve or emergency cash.","四半期予定納税の積立資金や生活防衛資金を高いAPYで運用。"],["Runs locally in your browser — no financial data leaves your device","ブラウザ内で完結 — 財務データが外部へ送信されることはありません"],["2026 US Year-End 401(k), IRA \u0026 1099 Tax Savings Calculator","2026 米国 年末節税シミュレーター（401(k)・IRA・1099）"],["© 2026 CalcBench · 100% Client-Side Financial Calculators","© 2026 CalcBench · 100%ブラウザ完結の金融計算ツール"],["Could not copy automatically — please copy manually.","自動コピーできませんでした。手動でコピーしてください。"],["401(k) \u0026 HSA payroll/year-end moves before Dec 31:","12月31日前の401(k)・HSA年末アクション："],["Additional Traditional IRA / Solo 401(k) / HSA ($)","追加のTraditional IRA / Solo 401(k) / HSA（$）"],["2026 US Year-End Tax Savings Estimate (CalcBench):","2026年 米国年末節税シミュレーション（CalcBench）："],["1099 Freelancers: Solo 401(k) \u0026 Q4 Estimated Tax","1099フリーランス：Solo 401(k)とQ4予定納税"],["Adds $7,500 to your editable base 401(k) limit","基本401(k)上限に$7,500を加算します"],["Maximize Remaining 401(k) Room Before Dec 31","12月31日前に401(k)の残り枠を満額拠出する"],["Run your numbers (100% private in browser):","自分の条件で試算する（ブラウザ完結・データ送信なし）："],["Reset to W-2 Tech Worker ($110k) defaults.","W-2会社員（$110k）の初期値にリセットしました。"],["Fund Traditional IRA \u0026 Verify MAGI Limits","Traditional IRAへの拠出とMAGI上限確認"],["Increase 401(k) Payroll Deferral Early","401(k)給与天引き比率を早めに引き上げる"],["MFJ · $26k / $47k combined · 5% state","夫婦合算 · 合算$26k/$47k · 州税5%"],["Single · $12k 401(k) YTD · 5% state","独身 · 401(k)拠出済$12k · 州税5%"],["Single · SE tax + QBI + Solo 401(k)","独身 · 自営業税 + QBI + Solo 401(k)"],["Net Annual 1099 Business Profit ($)","年間1099事業純利益（$）"],["Plan Setup: Dec 31 · Q4 Est: Jan 15","口座開設：12/31 · Q4予定納税：1/15"],["Result summary copied to clipboard!","試算結果をクリップボードにコピーしました！"],["Optional State Income Tax Rate (%)","州所得税率（任意・%）"],["Additional IRA / Solo 401(k) / HSA","追加IRA / Solo 401(k) / HSA"],["Recommended US Tax \u0026 Finance Tools","米国在住者におすすめの税務・金融ツール"],["Dual-Income Household ($220k MFJ)","共働き世帯（$220k 夫婦合算）"],["Actionable Year-End Tax Checklist","年末節税アクションチェックリスト"],["Your 2026 Income \u0026 Contributions","2026年の収入と税前拠出額"],["Payroll: Dec 31 · Direct: Apr 15","給与天引き：12/31 · 直接拠出：4/15"],["Max Out Your HSA (HDHP Required)","HSA拠出枠を最大化する（HDHP加入要）"],["Estimated Tax Savings This Year","今年の節税見込み額"],["Before vs. After Year-End Moves","年末節税アクションの前後比較"],["Schedule C net profit + SE tax","Schedule C 純利益 + 自営業税"],["Before: Federal Taxable Income","対策前：連邦課税所得"],["Simplified QBI Deduction (20%)","簡易QBI控除（20%）"],["1099 Self-Employed Freelancer","1099 フリーランス・自営業"],["1099 Self-Employed Estimates:","1099 自営業試算の内訳："],["Est. Solo 401(k) Employer Cap","Solo 401(k) 事業主拠出上限（目安）"],["After: Federal Taxable Income","対策後：連邦課税所得"],["Estimated Self-Employment Tax","推定自営業税"],["Drops a full federal bracket","連邦税率区分が1段階下がります"],["Pre-Tax 401(k) Contributions","税前401(k)拠出"],["Estimated Federal Income Tax","推定連邦所得税"],["Before: Total Estimated Tax","対策前：推定総税額"],["Current Pre-Tax 401(k) ($)","現在の税前401(k)拠出額（$）"],["Age 50+ Catch-Up (+$7,500)","50歳以上キャッチアップ枠（+$7,500）"],["Deductible pre-tax add-ons","所得控除対象の税前追加拠出"],["After: Total Estimated Tax","対策後：推定総税額"],["Estimated State Income Tax","推定州所得税"],["Deadline: Dec 31 (Payroll)","締切：12月31日（給与天引き）"],["Frequently Asked Questions","よくある質問"],["Quick Presets — One Click","クイックプリセット（ワンクリック）"],["Deductible Half of SE Tax","自営業税の半額控除"],["Standard Deduction (2026)","標準控除（2026年）"],["FTC Affiliate Disclosure:","アフィリエイト開示事項："],["Est. Self-Employment Tax","推定自営業税（SE Tax）"],["Federal Marginal Bracket","連邦限界税率"],["Federal + State combined","連邦税 + 州税の合計"],["Deadline: April 15, 2027","締切：2027年4月15日"],["W-2 Tech Worker ($110k)","W-2 会社員・テック職（$110k）"],["Gross Annual Income ($)","年間総収入（$）"],["Effective 401(k) limit:","適用401(k)上限："],[") to your year-end plan","）を年末計画に追加します"],["Top federal tax bracket","適用される連邦限界税率"],["Educational Disclaimer:","免責事項（教育目的）："],["1099 Freelancer ($95k)","1099 フリーランス（$95k）"],["Married Filing Jointly","夫婦合算（MFJ）"],["Federal Effective Rate","連邦実効税率"],["Federal Taxable Income","連邦課税所得"],["Check Wise Transfers →","Wise送金を確認 →"],["2026 US Tax Calculator","米国節税 2026"],["401(k) Base Limit ($)","401(k) 基本拠出上限（$）"],["Adds remaining room (","残り枠（"],["2026 Reference Rates","2026年 参考税率"],["+$8,550 HSA (Family)","+$8,550 HSA（家族）"],["Current vs optimized","現状 vs 最適化後"],["After year-end moves","年末対策後"],["Federal + SE + State","連邦 + 自営業税 + 州税"],["Copy Result to Share","結果をコピーして共有"],["Explore Tax Filing →","確定申告ソフトを見る →"],["Compare HYSA Rates →","HYSA金利を比較 →"],["Japan vs Korea Trip","日韓旅行予算"],["Total Effective Tax","総実効税率"],["Total Estimated Tax","推定総税額"],["1099 Self-Employed","1099 自営業"],["+$4,300 HSA (Self)","+$4,300 HSA（単身）"],["Instant Tax Return","実質節税リターン率"],["Fed + State (+ SE)","連邦 + 州（+ 自営業税）"],["High-Yield Savings","高金利普通預金（HYSA）"],["AI Cost Calculator","AIコスト計算機"],["Head of Household","世帯主（HOH）"],["Payroll W-2 wages","W-2 給与所得"],["Try Bookkeeping →","帳簿ツールを試す →"],["Global Transfers","海外送金・多通貨口座"],["1099 Bookkeeping","1099帳簿・経費管理"],["Remaining room:","残り拠出枠："],["Federal Savings","連邦税の節税"],["Reset Defaults","初期値に戻す"],["Dec 31 Cutoff","12/31 締切"],["Filing Status","申告区分（Filing Status）"],["State Savings","州税の節税"],["Tax Line Item","税目・控除項目"],["CalcBench Hub","CalcBench ホーム"],["AI Cost Calc","AIコスト計算機"],["W-2 Employee","W-2 会社員"],["Current Path","現状のまま"],["Gross Income","年間総収入"],["2026 US Tax","米国節税 2026"],["Worker Type","所得・雇用形態"],["After Moves","年末対策後"],["Tax Filing","確定申告ソフト"],["Single","独身（Single）"],["room.","を使い切るため、1〜2給与サイクル前までにHRポータルを変更しましょう。"],["Hub","ホーム"]],"patterns":[["^Std\\. deduction: (\\$[0-9,]+)$","標準控除：$1"],["^(\\$[0-9,]+) / yr$","$1 / 年"],["^By adding (\\$[0-9,]+) in pre-tax contributions before deadlines\\.$","締切前に税前拠出を $1 追加した場合の見込み節税額です。"],["^Down from ([0-9.]+%)$","対策前 $1 から低下"],["- Profile: ([^|]+) \\| ([^|]+) \\| (\\$[0-9,]+) gross","- 条件：$1 | $2 | 総収入 $3"],["- Year-End Pre-Tax Moves: \\+(\\$[0-9,]+) -\u003e Est\\. Tax Savings: (\\$[0-9,]+) \\(Fed (\\$[0-9,]+) \\+ State (\\$[0-9,]+)\\)","- 年末税前拠出：+$1 → 推定節税額：$2（連邦 $3 + 州 $4）"],["- Federal Marginal Bracket: ([0-9]+%) \\| Effective Federal Rate: ([0-9.]+%)","- 連邦限界税率：$1 | 連邦実効税率：$2"]]};
+  window.__CALCBENCH_I18N__ = CFG;
+  var compiledPatterns = (CFG.patterns || []).map(function(p){ return [new RegExp(p[0], p[2] || 'g'), p[1]]; });
+  function translateString(str) {
+    if (typeof str !== 'string' || !str.trim()) return str;
+    var lead = (str.match(/^\s*/) || [''])[0];
+    var trail = (str.match(/\s*$/) || [''])[0];
+    var collapsed = str.trim().replace(/\s+/g, ' ');
+    for (var i = 0; i < CFG.phrases.length; i++) {
+      if (collapsed === CFG.phrases[i][0]) return lead + CFG.phrases[i][1] + trail;
+    }
+    var out = str;
+    for (var j = 0; j < CFG.phrases.length; j++) {
+      if (out.indexOf(CFG.phrases[j][0]) !== -1) {
+        out = out.split(CFG.phrases[j][0]).join(CFG.phrases[j][1]);
+      }
+    }
+    for (var k = 0; k < compiledPatterns.length; k++) {
+      out = out.replace(compiledPatterns[k][0], compiledPatterns[k][1]);
+    }
+    return out;
+  }
+  function localizeUrlText(str) {
+    if (typeof str !== 'string') return str;
+    var out = str;
+    for (var i = 0; i < CFG.siteSlugs.length; i++) {
+      var base = CFG.baseOrigin + '/' + CFG.siteSlugs[i] + '/';
+      var localized = base + CFG.pathPrefix;
+      if (out.indexOf(base) !== -1 && out.indexOf(localized) === -1) {
+        out = out.split(base).join(localized);
+      }
+    }
+    return out;
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    var origWrite = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = function(text) {
+      var localized = localizeUrlText(translateString(String(text || '')));
+      return origWrite(localized);
+    };
+  }
+  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1, PRE: 1 };
+  var translating = false;
+  function walkNode(root) {
+    if (!root) return;
+    if (root.nodeType === 3) {
+      var parent = root.parentElement;
+      if (!parent || SKIP_TAGS[parent.tagName] || parent.closest('.cb-lang-bar, .cb-legal-top, .cb-legal-footer')) return;
+      var next = translateString(root.nodeValue);
+      if (next !== root.nodeValue) root.nodeValue = next;
+      return;
+    }
+    if (root.nodeType !== 1) return;
+    if (SKIP_TAGS[root.tagName] || (root.classList && (root.classList.contains('cb-lang-bar') || root.classList.contains('cb-legal-top') || root.classList.contains('cb-legal-footer')))) return;
+    if (root.tagName === 'A' && root.hasAttribute('href')) {
+      var href = root.getAttribute('href');
+      var nextHref = localizeUrlText(href);
+      if (nextHref !== href) root.setAttribute('href', nextHref);
+    }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentElement;
+      if (!p || SKIP_TAGS[p.tagName] || p.closest('.cb-lang-bar, .cb-legal-top, .cb-legal-footer')) continue;
+      var v = translateString(n.nodeValue);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+  function runPass(target) {
+    if (translating) return;
+    translating = true;
+    try { walkNode(target || document.body); } finally { translating = false; }
+  }
+  runPass(document.body);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ runPass(document.body); });
+  }
+  if (typeof MutationObserver === 'function' && document.body) {
+    var obs = new MutationObserver(function(muts) {
+      if (translating) return;
+      translating = true;
+      try {
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === 'characterData') {
+            walkNode(m.target);
+          } else if (m.addedNodes && m.addedNodes.length) {
+            for (var j = 0; j < m.addedNodes.length; j++) walkNode(m.addedNodes[j]);
+          }
+        }
+      } finally {
+        translating = false;
+      }
+    });
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true });
+  }
+})();
+</script>
+<!-- I18N_RUNTIME_END -->
+</body>
+</html>
