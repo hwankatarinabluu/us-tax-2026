@@ -63,7 +63,7 @@
         "name": "Do 1099 Solo 401(k) contributions reduce both income tax and self-employment tax?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pre-tax Solo 401(k), Traditional IRA, and HSA contributions reduce your federal and applicable state income tax, but they do not reduce the 15.3% self-employment (Social Security and Medicare) tax calculated on Schedule SE. Self-employed filers still receive an above-the-line deduction for half of their self-employment tax and may qualify for the Section 199A 20% Qualified Business Income (QBI) deduction."
+          "text": "Eligible deductible Solo 401(k), Traditional IRA and direct HSA contributions can reduce federal income tax; Roth and nondeductible contributions do not. They do not reduce Schedule SE tax. The regular SE rate is 15.3% on 92.35% of profit until the Social Security wage cap; Medicare continues above that cap and Additional Medicare may apply. Half of regular SE tax is deductible. This tool models QBI only below the published income threshold and treats state tax as a flat assumption."
         }
       },
       {
@@ -1396,7 +1396,7 @@
           </div>
 
           <div id="self-emp-panel" class="self-emp-box hidden" aria-live="polite">
-            <div><strong>1099 Self-Employed Estimates:</strong> Includes 15.3% SE tax (on 92.35% of net profit up to the Social Security cap), 50% SE tax deduction, and simplified 20% Section 199A QBI deduction.</div>
+            <div><strong>1099 Self-Employed Estimates:</strong> SE tax uses 92.35% of profit: 12.4% Social Security up to $184,500 plus 2.9% Medicare, with 0.9% Additional Medicare above its threshold. Half of regular SE tax is deductible. Simplified 20% QBI applies only below the income threshold; above it, no QBI deduction is modeled.</div>
             <div class="self-emp-grid">
               <div class="self-emp-metric">
                 <span class="self-emp-metric-label">Est. Self-Employment Tax</span>
@@ -1441,28 +1441,29 @@
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
-                <input type="number" id="limit-401k" class="num-input" min="0" max="100000" step="500" value="23500">
+                <input type="number" id="limit-401k" class="num-input" min="0" max="100000" step="500" value="24500">
               </div>
             </div>
           </div>
 
           <div class="room-pill-row">
-            <span>Effective 401(k) limit: <strong class="tabular" id="effective-limit-val">$23,500</strong></span>
-            <span>Remaining room: <strong class="room-val tabular" id="remaining-room-val">$11,500</strong></span>
+            <span>Effective 401(k) limit: <strong class="tabular" id="effective-limit-val">$24,500</strong></span>
+            <span>Remaining room: <strong class="room-val tabular" id="remaining-room-val">$12,500</strong></span>
           </div>
 
-          <label class="toggle-row" for="catchup-50">
-            <span class="toggle-text">
-              <span class="toggle-title">Age 50+ Catch-Up (+$7,500)</span>
-              <span class="toggle-sub">Adds $7,500 to your editable base 401(k) limit</span>
-            </span>
-            <input type="checkbox" id="catchup-50">
-          </label>
+          <div class="field-row"><label class="field-label" for="catchup-amount">Eligible Pre-Tax Catch-Up (One Person)</label></div>
+          <select id="catchup-amount" class="num-input" aria-describedby="catchup-hint">
+            <option value="0">None / Roth catch-up required</option>
+            <option value="8000">Age 50–59 or 64+: +$8,000</option>
+            <option value="11250">Age 60–63: +$11,250</option>
+          </select>
+          <p class="field-hint" id="catchup-hint">Use age at year-end. For 2026, catch-up generally must be Roth if 2025 FICA wages from the plan sponsor exceeded $150,000. Roth catch-up gives no current deduction; select None. Joint presets combine two $24,500 base limits; this selector adds one eligible person's catch-up.</p>
+          <p class="field-hint">Enter pre-tax contributions only. Roth contributions use the same employee limit; subtract them from the editable base limit. Do not include employer matching contributions here.</p>
 
           <label class="toggle-row" for="max-remaining-401k">
             <span class="toggle-text">
               <span class="toggle-title">Maximize Remaining 401(k) Room Before Dec 31</span>
-              <span class="toggle-sub">Adds remaining room (<span id="remaining-inline-val" class="tabular">$11,500</span>) to your year-end plan</span>
+              <span class="toggle-sub">Adds remaining room (<span id="remaining-inline-val" class="tabular">$12,500</span>) to your year-end plan</span>
             </span>
             <input type="checkbox" id="max-remaining-401k" checked>
           </label>
@@ -1476,13 +1477,19 @@
           </div>
           <div class="input-wrap">
             <span class="input-prefix">$</span>
-            <input type="number" id="additional-pretax" class="num-input" min="0" max="100000" step="250" value="4300">
+            <input type="number" id="additional-pretax" class="num-input" min="0" max="100000" step="250" value="0">
           </div>
+          <div class="field-row"><label class="field-label" for="additional-type">Additional Deduction Type</label></div>
+          <select id="additional-type" class="num-input" aria-describedby="additional-hint">
+            <option value="personal">Deductible IRA / direct HSA</option>
+            <option value="solo-employer">Solo 401(k) employer (1099 only)</option>
+          </select>
+          <p class="field-hint" id="additional-hint">Enter only a verified deductible amount, not Roth or nondeductible IRA contributions. Chips are full-year limits, not your remaining room. IRA: $7,500, or $8,600 at age 50+. HSA: $4,400 self / $8,750 family, plus $1,000 at age 55+ if eligible. Subtract contributions already made, including employer HSA deposits. Eligibility, coverage months, MAGI phaseouts and IRA/HSA limits are not checked automatically. Solo employer mode assumes no Roth contributions and one business owner.</p>
           <div class="quick-chips" aria-label="Quick contribution amounts">
             <button type="button" class="chip-btn" data-add-amt="0">$0</button>
-            <button type="button" class="chip-btn" data-add-amt="4300">+$4,300 HSA (Self)</button>
-            <button type="button" class="chip-btn" data-add-amt="7000">+$7,000 IRA</button>
-            <button type="button" class="chip-btn" data-add-amt="8550">+$8,550 HSA (Family)</button>
+            <button type="button" class="chip-btn" data-add-amt="4400">+$4,400 HSA (Self)</button>
+            <button type="button" class="chip-btn" data-add-amt="7500">+$7,500 IRA</button>
+            <button type="button" class="chip-btn" data-add-amt="8750">+$8,750 HSA (Family)</button>
           </div>
         </div>
 
@@ -1679,7 +1686,7 @@
           <div>
             <span class="deadline-tag deadline-urgent">Deadline: Dec 31 (Payroll)</span>
             <h3 class="check-title">Increase 401(k) Payroll Deferral Early</h3>
-            <p class="check-desc">Employee 401(k) contributions must be deducted from a paycheck dated on or before December 31. Update your HR portal 1&ndash;2 pay periods ahead so final paychecks capture your remaining <strong class="tabular" id="chk-room-text">$11,500</strong> room.</p>
+            <p class="check-desc">Employee 401(k) contributions must be deducted from a paycheck dated on or before December 31. Update your HR portal 1&ndash;2 pay periods ahead so final paychecks capture your remaining <strong class="tabular" id="chk-room-text">$12,500</strong> room.</p>
           </div>
         </label>
 
@@ -1688,7 +1695,7 @@
           <div>
             <span class="deadline-tag deadline-urgent">Payroll: Dec 31 &middot; Direct: Apr 15</span>
             <h3 class="check-title">Max Out Your HSA (HDHP Required)</h3>
-            <p class="check-desc">Payroll HSA contributions before Dec 31 skip both income tax and 7.65% FICA tax. Direct bank-to-HSA contributions for 2026 remain open until the April 15 filing deadline.</p>
+            <p class="check-desc">Eligible employer cafeteria-plan HSA contributions can avoid income and payroll taxes. This tool models direct deductible HSA contributions and excludes payroll-tax savings. Direct 2026 contributions are generally due April 15, 2027.</p>
           </div>
         </label>
 
@@ -1732,7 +1739,7 @@
         </details>
         <details class="faq-item">
           <summary>Do 1099 Solo 401(k) contributions reduce both income tax and self-employment tax?</summary>
-          <p>Pre-tax Solo 401(k), Traditional IRA, and HSA contributions reduce your federal and applicable state income tax, but they do not reduce the 15.3% self-employment (Social Security and Medicare) tax calculated on Schedule SE. Self-employed filers still receive an above-the-line deduction for half of their self-employment tax and may qualify for the Section 199A 20% Qualified Business Income (QBI) deduction.</p>
+          <p>Eligible deductible Solo 401(k), Traditional IRA and direct HSA contributions can reduce federal income tax; Roth and nondeductible contributions do not. They do not reduce Schedule SE tax. The regular SE rate is 15.3% on 92.35% of profit until the Social Security wage cap; Medicare continues above that cap and Additional Medicare may apply. Half of regular SE tax is deductible. This tool models QBI only below the published income threshold and treats state tax as a flat assumption.</p>
         </details>
         <details class="faq-item">
           <summary>How much can I save by maxing out my remaining pre-tax 401(k) room before year-end?</summary>
@@ -1743,8 +1750,12 @@
 
     <!-- Educational Disclaimer & FTC Affiliate Disclosure -->
     <section class="disclosure-box" aria-label="Disclosures and Disclaimer">
-      <p><strong>Educational Disclaimer:</strong> This calculator provides simplified educational estimates for the 2026 US tax year using standard deductions, progressive federal brackets, a flat user-selected state rate, and simplified self-employment and Section 199A QBI estimates. It does not account for itemized deductions, Traditional IRA MAGI deductibility phaseouts, Net Investment Income Tax (NIIT), Alternative Minimum Tax (AMT), tax credits, or state-specific retirement conformity rules (such as California HSA treatment). Nothing on this page is tax, legal, or financial advice &mdash; consult a licensed CPA or Enrolled Agent before making year-end tax decisions.</p>
+      <p><strong>Educational Disclaimer:</strong> This 2026 educational estimator uses base standard deductions, federal brackets, a flat assumed state rate, and one Schedule C business. QBI is modeled only at taxable income up to $201,750 (single/HOH) or $403,500 (joint); high-income QBI rules and the new minimum QBI deduction are excluded. W-2 payroll taxes, HSA payroll-tax savings, combined W-2/1099 income, age/blind and senior deductions, itemized deductions, IRA MAGI phaseouts, NIIT, AMT, credits and state-specific rules are excluded. IRA/HSA inputs must be eligible deductible amounts; no eligibility is inferred. Solo employer contributions share the $72,000 limit with regular employee deferrals, excluding catch-up. This is not tax, legal or financial advice; consult a licensed CPA or Enrolled Agent.</p>
       <p><strong>FTC Affiliate Disclosure:</strong> Some links on this page may be affiliate links. If you sign up or make a qualifying purchase through recommended partner links, CalcBench may earn a referral commission at no additional cost to you. Partner relationships never alter calculator math or results.</p>
+    </section>
+
+    <section class="disclosure-box" aria-label="Official 2026 tax sources">
+      <p><strong>Official 2026 Sources:</strong> Verified December 10, 2026. <a href="https://www.irs.gov/irb/2025-45_IRB">IRS Rev. Proc. 2025-32: brackets, standard deduction and QBI thresholds</a>; <a href="https://www.irs.gov/irb/2025-49_IRB">IRS Notice 2025-67: retirement limits and Roth catch-up</a>; <a href="https://www.irs.gov/irb/2025-21_IRB">IRS Rev. Proc. 2025-19: HSA limits</a>; <a href="https://www.ssa.gov/oact/cola/cbb.html">SSA: 2026 Social Security wage base</a>; <a href="https://www.irs.gov/publications/p590a">IRS Publication 590-A: IRA deductibility</a>; <a href="https://www.irs.gov/publications/p969">IRS Publication 969: HSA eligibility</a>.</p>
     </section>
 
     <!-- Footer -->
@@ -1804,9 +1815,10 @@
       "use strict";
 
       var CANONICAL_URL = "https://hwankatarinabluu.github.io/us-tax-2026/";
-      var CATCHUP_50_AMOUNT = 7500;
+      var CATCHUP_50_AMOUNT = 8000;
+      var CATCHUP_60_63_AMOUNT = 11250;
       var SS_WAGE_BASE_2026 = 184500;
-      var SOLO_401K_TOTAL_CAP = 70000;
+      var SOLO_401K_TOTAL_CAP = 72000;
 
       // 2026 Federal Standard Deductions (reference inflation-adjusted schedule)
       var STANDARD_DEDUCTION = {
@@ -1847,8 +1859,8 @@
       };
 
       var QBI_THRESHOLD = {
-        single: 201775,
-        mfj: 403550,
+        single: 201750,
+        mfj: 403500,
         hoh: 201750
       };
 
@@ -1864,10 +1876,11 @@
           workerType: "w2",
           grossIncome: 110000,
           current401k: 12000,
-          limit401k: 23500,
-          catchup50: false,
+          limit401k: 24500,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 4300,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         },
         "dual-mfj": {
@@ -1875,10 +1888,11 @@
           workerType: "w2",
           grossIncome: 220000,
           current401k: 26000,
-          limit401k: 47000,
-          catchup50: false,
+          limit401k: 49000,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 8550,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         },
         "freelancer-1099": {
@@ -1886,10 +1900,11 @@
           workerType: "1099",
           grossIncome: 95000,
           current401k: 8000,
-          limit401k: 23500,
-          catchup50: false,
+          limit401k: 24500,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 4300,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         }
       };
@@ -1928,6 +1943,7 @@
         var medicareTax = seEarnings * 0.029;
         var addThreshold = ADDITIONAL_MEDICARE_THRESHOLD[filingStatus] || 200000;
         var addMedicare = Math.max(0, seEarnings - addThreshold) * 0.009;
+        if (seEarnings < 400) { ssTax = 0; medicareTax = 0; addMedicare = 0; }
         var totalSeTax = ssTax + medicareTax + addMedicare;
         var deductibleHalfSe = (ssTax + medicareTax) * 0.5;
         var employerCap = Math.min(
@@ -1954,28 +1970,21 @@
           : { seEarnings: 0, totalSeTax: 0, deductibleHalfSe: 0, soloEmployerCap: 0 };
 
         var maxAllowablePreTax = Math.max(0, gross - seInfo.deductibleHalfSe);
-        var total401k = Math.min(maxAllowablePreTax, clampNonNegative(params.current401k) + clampNonNegative(extra401kIncluded));
+        var total401k = Math.min(maxAllowablePreTax, clampNonNegative(params.limit401k) + getCatchupAmount(params), clampNonNegative(params.current401k) + clampNonNegative(extra401kIncluded));
         var remainingIncomeCap = Math.max(0, maxAllowablePreTax - total401k);
-        var totalAdditional = Math.min(remainingIncomeCap, clampNonNegative(extraPreTax));
+        var employerRoom = Math.min(seInfo.soloEmployerCap, Math.max(0, SOLO_401K_TOTAL_CAP - Math.min(total401k, clampNonNegative(params.limit401k))));
+        var isEmployer = params.additionalType === "solo-employer";
+        var additionalCap = isEmployer ? (is1099 ? employerRoom : 0) : remainingIncomeCap;
+        var totalAdditional = Math.min(remainingIncomeCap, additionalCap, clampNonNegative(extraPreTax));
 
         var agi = Math.max(0, gross - seInfo.deductibleHalfSe - total401k - totalAdditional);
         var preQbiTaxable = Math.max(0, agi - stdDed);
 
-        // Simplified Section 199A QBI deduction for 1099 filers
+        // shortcut: only the below-threshold QBI calculation is modeled; high-income business rules require a full return.
         var qbiDeduction = 0;
-        if (is1099 && preQbiTaxable > 0) {
-          var qbiBase = Math.max(0, gross - seInfo.deductibleHalfSe - total401k);
-          var rawQbi = 0.20 * Math.min(qbiBase, preQbiTaxable);
-          var qbiLimit = QBI_THRESHOLD[filing] || 201775;
-          var phaseRange = filing === "mfj" ? 100000 : 50000;
-          if (preQbiTaxable <= qbiLimit) {
-            qbiDeduction = rawQbi;
-          } else if (preQbiTaxable < qbiLimit + phaseRange) {
-            var factor = 1 - (preQbiTaxable - qbiLimit) / phaseRange;
-            qbiDeduction = rawQbi * Math.max(0, factor);
-          } else {
-            qbiDeduction = 0;
-          }
+        if (is1099 && preQbiTaxable > 0 && preQbiTaxable <= QBI_THRESHOLD[filing]) {
+          var qbiBase = Math.max(0, gross - seInfo.deductibleHalfSe - total401k - (isEmployer ? totalAdditional : 0));
+          qbiDeduction = 0.20 * Math.min(qbiBase, preQbiTaxable);
         }
 
         var fedTaxable = Math.max(0, preQbiTaxable - qbiDeduction);
@@ -1989,7 +1998,7 @@
           totalAdditional: totalAdditional,
           deductibleHalfSe: seInfo.deductibleHalfSe,
           seTax: seInfo.totalSeTax,
-          soloEmployerCap: seInfo.soloEmployerCap,
+          soloEmployerCap: employerRoom,
           stdDeduction: stdDed,
           qbiDeduction: qbiDeduction,
           agi: agi,
@@ -2004,9 +2013,14 @@
         };
       }
 
+      function getCatchupAmount(input) {
+        var amount = Number(input.catchupAmount);
+        return amount === CATCHUP_50_AMOUNT || amount === CATCHUP_60_63_AMOUNT ? amount : 0;
+      }
+
       function calculateTaxComparison(input) {
         var baseLimit = clampNonNegative(input.limit401k);
-        var effectiveLimit = baseLimit + (input.catchup50 ? CATCHUP_50_AMOUNT : 0);
+        var effectiveLimit = baseLimit + getCatchupAmount(input);
         var current401k = clampNonNegative(input.current401k);
         var remainingRoom = Math.max(0, effectiveLimit - current401k);
         var plannedExtra401k = input.maxRemaining401k ? remainingRoom : 0;
@@ -2022,6 +2036,7 @@
         var savingsRoi = actualAddedPreTax > 0 ? totalSavings / actualAddedPreTax : 0;
 
         return {
+          qbiSupported: input.workerType !== "1099" || Math.max(before.preQbiTaxable, after.preQbiTaxable) <= QBI_THRESHOLD[input.filingStatus],
           effectiveLimit: effectiveLimit,
           remainingRoom: remainingRoom,
           actualAddedPreTax: actualAddedPreTax,
@@ -2066,7 +2081,8 @@
         grossDisplay: document.getElementById("gross-display"),
         current401k: document.getElementById("current-401k"),
         limit401k: document.getElementById("limit-401k"),
-        catchup50: document.getElementById("catchup-50"),
+        catchupAmount: document.getElementById("catchup-amount"),
+        additionalType: document.getElementById("additional-type"),
         maxRemaining401k: document.getElementById("max-remaining-401k"),
         effectiveLimitVal: document.getElementById("effective-limit-val"),
         remainingRoomVal: document.getElementById("remaining-room-val"),
@@ -2191,7 +2207,8 @@
         els.grossSlider.value = Math.min(500000, Math.max(20000, state.grossIncome));
         els.current401k.value = state.current401k;
         els.limit401k.value = state.limit401k;
-        els.catchup50.checked = state.catchup50;
+        els.catchupAmount.value = state.catchupAmount;
+        els.additionalType.value = state.additionalType;
         els.maxRemaining401k.checked = state.maxRemaining401k;
         els.additionalPreTax.value = state.additionalPreTax;
         els.stateRate.value = state.stateRate.toFixed(1);
@@ -2201,6 +2218,7 @@
         var res = calculateTaxComparison(state);
         lastResult = res;
         var is1099 = state.workerType === "1099";
+        els.additionalType.querySelector('[value="solo-employer"]').disabled = !is1099;
 
         els.stdDedHint.textContent = "Std. deduction: " + fmtCurrency(STANDARD_DEDUCTION[state.filingStatus]);
         els.workerHint.textContent = is1099 ? "Schedule C net profit + SE tax" : "Payroll W-2 wages";
@@ -2290,6 +2308,14 @@
 
         els.tblTotalBefore.textContent = fmtCurrency(res.before.totalTax);
         els.tblTotalAfter.textContent = fmtCurrency(res.after.totalTax);
+        if (!res.qbiSupported) {
+          [els.outTotalSavings, els.outFedSavings, els.outRoi, els.outMarginal, els.outFedEff, els.outTotalEff,
+            els.barTaxableBeforeNum, els.barTaxableAfterNum, els.barTaxBeforeNum, els.barTaxAfterNum,
+            els.tblQbiBefore, els.tblQbiAfter, els.tblTaxableBefore, els.tblTaxableAfter,
+            els.tblFedBefore, els.tblFedAfter, els.tblTotalBefore, els.tblTotalAfter].forEach(function (el) { el.textContent = "—"; });
+          els.outSavingsSub.textContent = "High-income QBI rules require a full tax return. No federal or total savings estimate is shown for this scenario.";
+          els.outFedEffNote.textContent = "QBI outside supported range";
+        }
       }
 
       function showToast(msg) {
@@ -2334,6 +2360,7 @@
         btn.addEventListener("click", function () {
           clearActivePreset();
           state.workerType = btn.getAttribute("data-worker");
+          if (state.workerType !== "1099") state.additionalType = "personal";
           syncInputsFromState();
           render();
         });
@@ -2365,9 +2392,15 @@
         render();
       });
 
-      els.catchup50.addEventListener("change", function () {
+      els.catchupAmount.addEventListener("change", function () {
         clearActivePreset();
-        state.catchup50 = els.catchup50.checked;
+        state.catchupAmount = Number(els.catchupAmount.value);
+        render();
+      });
+
+      els.additionalType.addEventListener("change", function () {
+        clearActivePreset();
+        state.additionalType = els.additionalType.value;
         render();
       });
 
@@ -2387,6 +2420,8 @@
         chip.addEventListener("click", function () {
           clearActivePreset();
           state.additionalPreTax = clampNonNegative(chip.getAttribute("data-add-amt"));
+          state.additionalType = "personal";
+          els.additionalType.value = state.additionalType;
           els.additionalPreTax.value = state.additionalPreTax;
           render();
         });
@@ -2419,6 +2454,10 @@
           ? "Married Filing Jointly"
           : (state.filingStatus === "hoh" ? "Head of Household" : "Single");
         var workerLabel = state.workerType === "1099" ? "1099 Self-Employed" : "W-2 Employee";
+        if (!lastResult.qbiSupported) {
+          showToast("QBI outside supported range");
+          return;
+        }
         var summary = [
           "2026 US Year-End Tax Savings Estimate (CalcBench):",
           "- Profile: " + workerLabel + " | " + filingLabel + " | " + fmtCurrency(state.grossIncome) + " gross",

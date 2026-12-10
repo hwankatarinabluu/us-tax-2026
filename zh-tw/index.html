@@ -64,7 +64,7 @@
       "name": "1099 自僱人士提撥 Solo 401(k) 能同時減少所得稅和自僱稅（SE Tax）嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "稅前 Solo 401(k)、Traditional IRA 與 HSA 提撥可降低聯邦所得稅與適用的州所得稅，但無法降低 Schedule SE 計算的 15.3% 自僱稅（社安稅與聯邦醫療保險稅）。不過自僱者仍可扣除一半自僱稅，並有機會符合 Section 199A 20% QBI 扣除。"
+        "text": "符合資格的可扣除 Solo 401(k)、Traditional IRA 與直接 HSA 提撥可減少聯邦所得稅；Roth 與不可扣除提撥不能。它們不減少 Schedule SE 稅。一般自僱稅率 15.3% 以利潤的 92.35% 計至社會安全稅上限，超過後仍有 Medicare，並可能有額外 Medicare。一般自僱稅的一半可扣除。本工具僅在公布的所得門檻以下估算 QBI，州稅採固定假設。"
       }
     },
     {
@@ -1381,7 +1381,7 @@
             <span class="field-hint tabular" id="std-ded-hint">標準扣除額：$16,100</span>
           </div>
           <div class="segmented cols-3" role="group" aria-labelledby="lbl-filing">
-            <button type="button" class="seg-btn active" data-filing="single">單身申報（Single）</button>
+            <button type="button" class="seg-btn active" data-filing="single">單身申報</button>
             <button type="button" class="seg-btn" data-filing="mfj">夫妻合併（MFJ）</button>
             <button type="button" class="seg-btn" data-filing="hoh">戶長申報（HOH）</button>
           </div>
@@ -1399,7 +1399,7 @@
           </div>
 
           <div id="self-emp-panel" class="self-emp-box hidden" aria-live="polite">
-            <div><strong>1099 自僱稅務估算說明：</strong> 含 15.3% 自僱稅（以淨利 92.35% 計至社安稅上限）、自僱稅半額扣除與簡化 20% Section 199A QBI 扣除。</div>
+            <div><strong>1099 自僱稅務估算說明：</strong> 自僱稅以利潤的 92.35% 計算：社會安全稅 12.4% 適用至 $184,500，另加無上限的 Medicare 2.9%，超過門檻再計額外 Medicare 0.9%。一般自僱稅的一半可扣除。簡化 20% QBI 僅在所得門檻以下計算，超過時不估算 QBI 扣除。</div>
             <div class="self-emp-grid">
               <div class="self-emp-metric">
                 <span class="self-emp-metric-label">預估自僱稅（SE Tax）</span>
@@ -1444,28 +1444,29 @@
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
-                <input type="number" id="limit-401k" class="num-input" min="0" max="100000" step="500" value="23500">
+                <input type="number" id="limit-401k" class="num-input" min="0" max="100000" step="500" value="24500">
               </div>
             </div>
           </div>
 
           <div class="room-pill-row">
-            <span>適用 401(k) 上限： <strong class="tabular" id="effective-limit-val">$23,500</strong></span>
-            <span>剩餘可提撥額度： <strong class="room-val tabular" id="remaining-room-val">$11,500</strong></span>
+            <span>適用 401(k) 上限： <strong class="tabular" id="effective-limit-val">$24,500</strong></span>
+            <span>剩餘可提撥額度： <strong class="room-val tabular" id="remaining-room-val">$12,500</strong></span>
           </div>
 
-          <label class="toggle-row" for="catchup-50">
-            <span class="toggle-text">
-              <span class="toggle-title">50 歲以上補提額度（+$7,500）</span>
-              <span class="toggle-sub">在基本 401(k) 上限上增加 $7,500</span>
-            </span>
-            <input type="checkbox" id="catchup-50">
-          </label>
+          <div class="field-row"><label class="field-label" for="catchup-amount">符合資格的稅前補提額度（1 人）</label></div>
+          <select id="catchup-amount" class="num-input" aria-describedby="catchup-hint">
+            <option value="0">無／必須以 Roth 補提</option>
+            <option value="8000">50–59 歲或 64 歲以上：+$8,000</option>
+            <option value="11250">60–63 歲：+$11,250</option>
+          </select>
+          <p class="field-hint" id="catchup-hint">使用年底年齡。若 2025 年來自該計畫雇主的 FICA 薪資超過 $150,000，2026 年補提通常必須採 Roth，不能抵減當期所得，請選「無」。夫妻合報範例合併兩人各 $24,500 基本額度；此欄僅增加一位符合資格者的補提額度。</p>
+          <p class="field-hint">僅輸入稅前提撥。Roth 共用員工提撥上限，請先從可編輯基本額度扣除。此處不含雇主配對提撥。</p>
 
           <label class="toggle-row" for="max-remaining-401k">
             <span class="toggle-text">
               <span class="toggle-title">在 12 月 31 日前補滿剩餘 401(k) 額度</span>
-              <span class="toggle-sub">將剩餘額度（<span id="remaining-inline-val" class="tabular">$11,500</span>）納入年底節稅規劃</span>
+              <span class="toggle-sub">將剩餘額度（<span id="remaining-inline-val" class="tabular">$12,500</span>）納入年底節稅規劃</span>
             </span>
             <input type="checkbox" id="max-remaining-401k" checked>
           </label>
@@ -1479,13 +1480,19 @@
           </div>
           <div class="input-wrap">
             <span class="input-prefix">$</span>
-            <input type="number" id="additional-pretax" class="num-input" min="0" max="100000" step="250" value="4300">
+            <input type="number" id="additional-pretax" class="num-input" min="0" max="100000" step="250" value="0">
           </div>
+          <div class="field-row"><label class="field-label" for="additional-type">額外扣除類型</label></div>
+          <select id="additional-type" class="num-input" aria-describedby="additional-hint">
+            <option value="personal">可扣除 IRA／直接提撥 HSA</option>
+            <option value="solo-employer">Solo 401(k) 雇主提撥（僅 1099）</option>
+          </select>
+          <p class="field-hint" id="additional-hint">僅輸入已確認可扣除的金額，不含 Roth 或不可扣除 IRA。按鈕顯示全年上限，並非剩餘額度。IRA 為 $7,500，50 歲以上為 $8,600；HSA 個人 $4,400／家庭 $8,750，符合資格且 55 歲以上可再加 $1,000。請扣除已提撥款項，包括雇主 HSA 存入額。資格、投保月數、MAGI 遞減及 IRA/HSA 上限不會自動檢查。Solo 雇主模式假設只有一位業主，且沒有 Roth 提撥。</p>
           <div class="quick-chips" aria-label="Quick contribution amounts">
             <button type="button" class="chip-btn" data-add-amt="0">$0</button>
-            <button type="button" class="chip-btn" data-add-amt="4300">+$4,300 HSA（個人）</button>
-            <button type="button" class="chip-btn" data-add-amt="7000">+$7,000 IRA</button>
-            <button type="button" class="chip-btn" data-add-amt="8550">+$8,550 HSA（家庭）</button>
+            <button type="button" class="chip-btn" data-add-amt="4400">+$4,400 HSA（個人）</button>
+            <button type="button" class="chip-btn" data-add-amt="7500">+$7,500 IRA</button>
+            <button type="button" class="chip-btn" data-add-amt="8750">+$8,750 HSA（家庭）</button>
           </div>
         </div>
 
@@ -1682,7 +1689,7 @@
           <div>
             <span class="deadline-tag deadline-urgent">截止日：12/31（薪資扣繳）</span>
             <h3 class="check-title">提早調高 401(k) 薪資扣繳比例</h3>
-            <p class="check-desc">員工 401(k) 必須從 12 月 31 日（含）前的薪資單扣款。請提前 1–2 個發薪週期更新公司人資系統，以順利補足剩餘 <strong class="tabular" id="chk-room-text">$11,500</strong> 額度。</p>
+            <p class="check-desc">員工 401(k) 必須從 12 月 31 日（含）前的薪資單扣款。請提前 1–2 個發薪週期更新公司人資系統，以順利補足剩餘 <strong class="tabular" id="chk-room-text">$12,500</strong> 額度。</p>
           </div>
         </label>
 
@@ -1691,7 +1698,7 @@
           <div>
             <span class="deadline-tag deadline-urgent">薪資扣繳：12/31 · 直接存入：4/15</span>
             <h3 class="check-title">善用 HSA 額度（需搭配 HDHP 保險）</h3>
-            <p class="check-desc">12 月 31 日前透過薪資扣繳 HSA 可同時免繳所得稅與 7.65% FICA 稅；銀行直接轉帳提撥則開放至 4 月 15 日報稅截止。</p>
+            <p class="check-desc">符合資格的雇主彈性福利計畫 HSA 提撥可免所得稅與薪資稅。本工具只估算可扣除的直接 HSA 提撥，不含薪資稅節省。2026 年直接提撥通常於 2027 年 4 月 15 日截止。</p>
           </div>
         </label>
 
@@ -1735,7 +1742,7 @@
         </details>
         <details class="faq-item">
           <summary>1099 自僱人士提撥 Solo 401(k) 能同時減少所得稅和自僱稅（SE Tax）嗎？</summary>
-          <p>稅前 Solo 401(k)、Traditional IRA 與 HSA 提撥可降低聯邦所得稅與適用的州所得稅，但無法降低 Schedule SE 計算的 15.3% 自僱稅（社安稅與聯邦醫療保險稅）。不過自僱者仍可扣除一半自僱稅，並有機會符合 Section 199A 20% QBI 扣除。</p>
+          <p>符合資格的可扣除 Solo 401(k)、Traditional IRA 與直接 HSA 提撥可減少聯邦所得稅；Roth 與不可扣除提撥不能。它們不減少 Schedule SE 稅。一般自僱稅率 15.3% 以利潤的 92.35% 計至社會安全稅上限，超過後仍有 Medicare，並可能有額外 Medicare。一般自僱稅的一半可扣除。本工具僅在公布的所得門檻以下估算 QBI，州稅採固定假設。</p>
         </details>
         <details class="faq-item">
           <summary>在年底前把 401(k) 剩餘稅前額度補滿，大概能省多少稅？</summary>
@@ -1746,8 +1753,12 @@
 
     <!-- Educational Disclaimer & FTC Affiliate Disclosure -->
     <section class="disclosure-box" aria-label="Disclosures and Disclaimer">
-      <p><strong>教育試算免責聲明：</strong> 本工具針對 2026 美國稅務年度提供簡化教育試算，採用標準扣除額、聯邦累進級距、使用者自選單一州稅率及簡化自僱稅／QBI 公式，未涵蓋列舉扣除、IRA MAGI 限制、NIIT、AMT、稅收抵免或各州特殊規定（例如加州對 HSA 之課稅方式）。本頁不構成任何稅務、法律或財務建議，年底節稅決策前請諮詢美國執業會計師（CPA）或稅務代理人（EA）。</p>
+      <p><strong>教育試算免責聲明：</strong> 本工具為 2026 年教育估算，採基本標準扣除額、聯邦級距、假設的固定州稅率與一個 Schedule C 事業。QBI 僅計算至課稅所得單身／戶長 $201,750 或夫妻合報 $403,500；不含高所得 QBI 規則及新增最低扣除額。不含 W-2 薪資稅、HSA 薪資稅節省、W-2／1099 混合所得、年齡／視障及高齡者額外扣除、列舉扣除、IRA 的 MAGI 遞減、NIIT、AMT、抵稅額及各州特殊規則。IRA/HSA 輸入必須是符合資格的可扣除額，本工具不判定資格。Solo 雇主提撥與一般員工提撥共用 $72,000 上限，不含補提。本內容不是稅務、法律或財務建議，請諮詢 CPA 或 Enrolled Agent。</p>
       <p><strong>聯盟行銷揭露聲明（FTC）：</strong> 本頁部分連結可能為聯盟行銷連結。若你透過推薦連結申辦或購買，CalcBench 可能獲得推薦分潤，但不會增加你的任何費用。合作關係絕不影響計算機公式與試算結果。</p>
+    </section>
+
+    <section class="disclosure-box" aria-label="2026 年官方稅務來源">
+      <p><strong>2026 年官方來源：</strong> 查核日期：2026 年 12 月 10 日。 <a href="https://www.irs.gov/irb/2025-45_IRB">IRS Rev. Proc. 2025-32：稅率級距、標準扣除額與 QBI 門檻</a>; <a href="https://www.irs.gov/irb/2025-49_IRB">IRS Notice 2025-67：退休提撥上限與 Roth 補提</a>; <a href="https://www.irs.gov/irb/2025-21_IRB">IRS Rev. Proc. 2025-19：HSA 上限</a>; <a href="https://www.ssa.gov/oact/cola/cbb.html">SSA：2026 年社會安全稅薪資上限</a>; <a href="https://www.irs.gov/publications/p590a">IRS Publication 590-A：IRA 扣除資格</a>; <a href="https://www.irs.gov/publications/p969">IRS Publication 969：HSA 資格</a>.</p>
     </section>
 
     <!-- Footer -->
@@ -1807,9 +1818,10 @@
       "use strict";
 
       var CANONICAL_URL = "https://hwankatarinabluu.github.io/us-tax-2026/";
-      var CATCHUP_50_AMOUNT = 7500;
+      var CATCHUP_50_AMOUNT = 8000;
+      var CATCHUP_60_63_AMOUNT = 11250;
       var SS_WAGE_BASE_2026 = 184500;
-      var SOLO_401K_TOTAL_CAP = 70000;
+      var SOLO_401K_TOTAL_CAP = 72000;
 
       // 2026 Federal Standard Deductions (reference inflation-adjusted schedule)
       var STANDARD_DEDUCTION = {
@@ -1850,8 +1862,8 @@
       };
 
       var QBI_THRESHOLD = {
-        single: 201775,
-        mfj: 403550,
+        single: 201750,
+        mfj: 403500,
         hoh: 201750
       };
 
@@ -1867,10 +1879,11 @@
           workerType: "w2",
           grossIncome: 110000,
           current401k: 12000,
-          limit401k: 23500,
-          catchup50: false,
+          limit401k: 24500,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 4300,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         },
         "dual-mfj": {
@@ -1878,10 +1891,11 @@
           workerType: "w2",
           grossIncome: 220000,
           current401k: 26000,
-          limit401k: 47000,
-          catchup50: false,
+          limit401k: 49000,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 8550,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         },
         "freelancer-1099": {
@@ -1889,10 +1903,11 @@
           workerType: "1099",
           grossIncome: 95000,
           current401k: 8000,
-          limit401k: 23500,
-          catchup50: false,
+          limit401k: 24500,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 4300,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         }
       };
@@ -1931,6 +1946,7 @@
         var medicareTax = seEarnings * 0.029;
         var addThreshold = ADDITIONAL_MEDICARE_THRESHOLD[filingStatus] || 200000;
         var addMedicare = Math.max(0, seEarnings - addThreshold) * 0.009;
+        if (seEarnings < 400) { ssTax = 0; medicareTax = 0; addMedicare = 0; }
         var totalSeTax = ssTax + medicareTax + addMedicare;
         var deductibleHalfSe = (ssTax + medicareTax) * 0.5;
         var employerCap = Math.min(
@@ -1957,28 +1973,21 @@
           : { seEarnings: 0, totalSeTax: 0, deductibleHalfSe: 0, soloEmployerCap: 0 };
 
         var maxAllowablePreTax = Math.max(0, gross - seInfo.deductibleHalfSe);
-        var total401k = Math.min(maxAllowablePreTax, clampNonNegative(params.current401k) + clampNonNegative(extra401kIncluded));
+        var total401k = Math.min(maxAllowablePreTax, clampNonNegative(params.limit401k) + getCatchupAmount(params), clampNonNegative(params.current401k) + clampNonNegative(extra401kIncluded));
         var remainingIncomeCap = Math.max(0, maxAllowablePreTax - total401k);
-        var totalAdditional = Math.min(remainingIncomeCap, clampNonNegative(extraPreTax));
+        var employerRoom = Math.min(seInfo.soloEmployerCap, Math.max(0, SOLO_401K_TOTAL_CAP - Math.min(total401k, clampNonNegative(params.limit401k))));
+        var isEmployer = params.additionalType === "solo-employer";
+        var additionalCap = isEmployer ? (is1099 ? employerRoom : 0) : remainingIncomeCap;
+        var totalAdditional = Math.min(remainingIncomeCap, additionalCap, clampNonNegative(extraPreTax));
 
         var agi = Math.max(0, gross - seInfo.deductibleHalfSe - total401k - totalAdditional);
         var preQbiTaxable = Math.max(0, agi - stdDed);
 
-        // Simplified Section 199A QBI deduction for 1099 filers
+        // shortcut: only the below-threshold QBI calculation is modeled; high-income business rules require a full return.
         var qbiDeduction = 0;
-        if (is1099 && preQbiTaxable > 0) {
-          var qbiBase = Math.max(0, gross - seInfo.deductibleHalfSe - total401k);
-          var rawQbi = 0.20 * Math.min(qbiBase, preQbiTaxable);
-          var qbiLimit = QBI_THRESHOLD[filing] || 201775;
-          var phaseRange = filing === "mfj" ? 100000 : 50000;
-          if (preQbiTaxable <= qbiLimit) {
-            qbiDeduction = rawQbi;
-          } else if (preQbiTaxable < qbiLimit + phaseRange) {
-            var factor = 1 - (preQbiTaxable - qbiLimit) / phaseRange;
-            qbiDeduction = rawQbi * Math.max(0, factor);
-          } else {
-            qbiDeduction = 0;
-          }
+        if (is1099 && preQbiTaxable > 0 && preQbiTaxable <= QBI_THRESHOLD[filing]) {
+          var qbiBase = Math.max(0, gross - seInfo.deductibleHalfSe - total401k - (isEmployer ? totalAdditional : 0));
+          qbiDeduction = 0.20 * Math.min(qbiBase, preQbiTaxable);
         }
 
         var fedTaxable = Math.max(0, preQbiTaxable - qbiDeduction);
@@ -1992,7 +2001,7 @@
           totalAdditional: totalAdditional,
           deductibleHalfSe: seInfo.deductibleHalfSe,
           seTax: seInfo.totalSeTax,
-          soloEmployerCap: seInfo.soloEmployerCap,
+          soloEmployerCap: employerRoom,
           stdDeduction: stdDed,
           qbiDeduction: qbiDeduction,
           agi: agi,
@@ -2007,9 +2016,14 @@
         };
       }
 
+      function getCatchupAmount(input) {
+        var amount = Number(input.catchupAmount);
+        return amount === CATCHUP_50_AMOUNT || amount === CATCHUP_60_63_AMOUNT ? amount : 0;
+      }
+
       function calculateTaxComparison(input) {
         var baseLimit = clampNonNegative(input.limit401k);
-        var effectiveLimit = baseLimit + (input.catchup50 ? CATCHUP_50_AMOUNT : 0);
+        var effectiveLimit = baseLimit + getCatchupAmount(input);
         var current401k = clampNonNegative(input.current401k);
         var remainingRoom = Math.max(0, effectiveLimit - current401k);
         var plannedExtra401k = input.maxRemaining401k ? remainingRoom : 0;
@@ -2025,6 +2039,7 @@
         var savingsRoi = actualAddedPreTax > 0 ? totalSavings / actualAddedPreTax : 0;
 
         return {
+          qbiSupported: input.workerType !== "1099" || Math.max(before.preQbiTaxable, after.preQbiTaxable) <= QBI_THRESHOLD[input.filingStatus],
           effectiveLimit: effectiveLimit,
           remainingRoom: remainingRoom,
           actualAddedPreTax: actualAddedPreTax,
@@ -2069,7 +2084,8 @@
         grossDisplay: document.getElementById("gross-display"),
         current401k: document.getElementById("current-401k"),
         limit401k: document.getElementById("limit-401k"),
-        catchup50: document.getElementById("catchup-50"),
+        catchupAmount: document.getElementById("catchup-amount"),
+        additionalType: document.getElementById("additional-type"),
         maxRemaining401k: document.getElementById("max-remaining-401k"),
         effectiveLimitVal: document.getElementById("effective-limit-val"),
         remainingRoomVal: document.getElementById("remaining-room-val"),
@@ -2194,7 +2210,8 @@
         els.grossSlider.value = Math.min(500000, Math.max(20000, state.grossIncome));
         els.current401k.value = state.current401k;
         els.limit401k.value = state.limit401k;
-        els.catchup50.checked = state.catchup50;
+        els.catchupAmount.value = state.catchupAmount;
+        els.additionalType.value = state.additionalType;
         els.maxRemaining401k.checked = state.maxRemaining401k;
         els.additionalPreTax.value = state.additionalPreTax;
         els.stateRate.value = state.stateRate.toFixed(1);
@@ -2204,6 +2221,7 @@
         var res = calculateTaxComparison(state);
         lastResult = res;
         var is1099 = state.workerType === "1099";
+        els.additionalType.querySelector('[value="solo-employer"]').disabled = !is1099;
 
         els.stdDedHint.textContent = "Std. deduction: " + fmtCurrency(STANDARD_DEDUCTION[state.filingStatus]);
         els.workerHint.textContent = is1099 ? "Schedule C net profit + SE tax" : "Payroll W-2 wages";
@@ -2293,6 +2311,14 @@
 
         els.tblTotalBefore.textContent = fmtCurrency(res.before.totalTax);
         els.tblTotalAfter.textContent = fmtCurrency(res.after.totalTax);
+        if (!res.qbiSupported) {
+          [els.outTotalSavings, els.outFedSavings, els.outRoi, els.outMarginal, els.outFedEff, els.outTotalEff,
+            els.barTaxableBeforeNum, els.barTaxableAfterNum, els.barTaxBeforeNum, els.barTaxAfterNum,
+            els.tblQbiBefore, els.tblQbiAfter, els.tblTaxableBefore, els.tblTaxableAfter,
+            els.tblFedBefore, els.tblFedAfter, els.tblTotalBefore, els.tblTotalAfter].forEach(function (el) { el.textContent = "—"; });
+          els.outSavingsSub.textContent = "High-income QBI rules require a full tax return. No federal or total savings estimate is shown for this scenario.";
+          els.outFedEffNote.textContent = "QBI outside supported range";
+        }
       }
 
       function showToast(msg) {
@@ -2337,6 +2363,7 @@
         btn.addEventListener("click", function () {
           clearActivePreset();
           state.workerType = btn.getAttribute("data-worker");
+          if (state.workerType !== "1099") state.additionalType = "personal";
           syncInputsFromState();
           render();
         });
@@ -2368,9 +2395,15 @@
         render();
       });
 
-      els.catchup50.addEventListener("change", function () {
+      els.catchupAmount.addEventListener("change", function () {
         clearActivePreset();
-        state.catchup50 = els.catchup50.checked;
+        state.catchupAmount = Number(els.catchupAmount.value);
+        render();
+      });
+
+      els.additionalType.addEventListener("change", function () {
+        clearActivePreset();
+        state.additionalType = els.additionalType.value;
         render();
       });
 
@@ -2390,6 +2423,8 @@
         chip.addEventListener("click", function () {
           clearActivePreset();
           state.additionalPreTax = clampNonNegative(chip.getAttribute("data-add-amt"));
+          state.additionalType = "personal";
+          els.additionalType.value = state.additionalType;
           els.additionalPreTax.value = state.additionalPreTax;
           render();
         });
@@ -2422,6 +2457,10 @@
           ? "Married Filing Jointly"
           : (state.filingStatus === "hoh" ? "Head of Household" : "Single");
         var workerLabel = state.workerType === "1099" ? "1099 Self-Employed" : "W-2 Employee";
+        if (!lastResult.qbiSupported) {
+          showToast("QBI outside supported range");
+          return;
+        }
         var summary = [
           "2026 US Year-End Tax Savings Estimate (CalcBench):",
           "- Profile: " + workerLabel + " | " + filingLabel + " | " + fmtCurrency(state.grossIncome) + " gross",
@@ -2466,7 +2505,7 @@
 <!-- I18N_RUNTIME_START -->
 <script data-i18n-runtime="true">
 (function(){
-  var CFG = {"lang":"zh-tw","htmlLang":"zh-Hant","site":"us-tax-2026","canonicalUrl":"https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/","enUrl":"https://hwankatarinabluu.github.io/us-tax-2026/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"zh-tw/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc"],"sharePrefix":"","copiedToast":"","phrases":[["This calculator provides simplified educational estimates for the 2026 US tax year using standard deductions, progressive federal brackets, a flat user-selected state rate, and simplified self-employment and Section 199A QBI estimates. It does not account for itemized deductions, Traditional IRA MAGI deductibility phaseouts, Net Investment Income Tax (NIIT), Alternative Minimum Tax (AMT), tax credits, or state-specific retirement conformity rules (such as California HSA treatment). Nothing on this page is tax, legal, or financial advice — consult a licensed CPA or Enrolled Agent before making year-end tax decisions.","本工具針對 2026 美國稅務年度提供簡化教育試算，採用標準扣除額、聯邦累進級距、使用者自選單一州稅率及簡化自僱稅／QBI 公式，未涵蓋列舉扣除、IRA MAGI 限制、NIIT、AMT、稅收抵免或各州特殊規定（例如加州對 HSA 之課稅方式）。本頁不構成任何稅務、法律或財務建議，年底節稅決策前請諮詢美國執業會計師（CPA）或稅務代理人（EA）。"],["Employee pre-tax 401(k) deferrals must be withheld through payroll on or before December 31, 2026, so most W-2 employees need to update payroll elections 1 to 2 pay periods earlier. Traditional IRA and direct HSA contributions can generally be made up until the federal tax filing deadline in April 2027 (typically April 15), though payroll-deducted HSA contributions also avoid FICA taxes if completed before December 31.","受僱員工的稅前 401(k) 必須在 2026 年 12 月 31 日（含）前的薪資發放中完成扣繳，因此多數 W-2 上班族需提前 1 至 2 個發薪週期向人資系統申請調整。Traditional IRA 與直接匯入的 HSA 提撥則通常可延至 2027 年 4 月報稅截止日（一般為 4 月 15 日）；不過在 12 月 31 日前透過薪資扣繳 HSA 還可一併省下 FICA 稅。"],["Pre-tax Solo 401(k), Traditional IRA, and HSA contributions reduce your federal and applicable state income tax, but they do not reduce the 15.3% self-employment (Social Security and Medicare) tax calculated on Schedule SE. Self-employed filers still receive an above-the-line deduction for half of their self-employment tax and may qualify for the Section 199A 20% Qualified Business Income (QBI) deduction.","稅前 Solo 401(k)、Traditional IRA 與 HSA 提撥可降低聯邦所得稅與適用的州所得稅，但無法降低 Schedule SE 計算的 15.3% 自僱稅（社安稅與聯邦醫療保險稅）。不過自僱者仍可扣除一半自僱稅，並有機會符合 Section 199A 20% QBI 扣除。"],["Each pre-tax dollar you contribute reduces your taxable income from the top down at your highest marginal federal and state tax brackets. For example, a single filer in the 22% federal bracket and a 5% state tax bracket saves roughly $270 in combined income taxes for every $1,000 contributed, or $2,700 on $10,000 of remaining 401(k) room, unless the deduction crosses into a lower tax bracket.","每多提撥 1 美元稅前資金，就會從你最高的聯邦與州邊際稅率級距扣減課稅所得。例如處於 22% 聯邦稅率加上 5% 州稅的單身申報者，每提撥 $1,000 約可省下 $270 總所得稅（補滿 $10,000 約省 $2,700），若跨越到較低級距則按級距分段計算。"],["Some links on this page may be affiliate links. If you sign up or make a qualifying purchase through recommended partner links, CalcBench may earn a referral commission at no additional cost to you. Partner relationships never alter calculator math or results.","本頁部分連結可能為聯盟行銷連結。若你透過推薦連結申辦或購買，CalcBench 可能獲得推薦分潤，但不會增加你的任何費用。合作關係絕不影響計算機公式與試算結果。"],["Estimate your 2026 federal marginal bracket, effective tax rate, and how much tax you can save by filling remaining pre-tax 401(k), Traditional IRA, Solo 401(k), and HSA room before deadlines close.","估算你的 2026 聯邦邊際稅率與有效稅率，並試算在截止日前補齊 401(k)、Traditional IRA、Solo 401(k) 與 HSA 稅前額度可省下的稅金。"],["You have until the federal tax filing deadline to contribute to a 2026 Traditional IRA. Confirm IRS deductibility phaseouts if you or your spouse are covered by a workplace retirement plan.","2026 年度 Traditional IRA 可於聯邦報稅截止前補齊。若本人或配偶已有職場退休金計畫，請先確認 IRS 可扣抵所得門檻。"],["Open your Solo 401(k) plan before Dec 31 for employee deferrals (sole proprietors have expanded SECURE 2.0 options for first-year setup), and review Q4 estimated payments due January 15.","若要進行員工提撥請於 12 月 31 日前設立 Solo 401(k)（獨資者首年另有 SECURE 2.0 彈性規則），並檢視 1 月 15 日到期的 Q4 預估稅款。"],["Employee 401(k) contributions must be deducted from a paycheck dated on or before December 31. Update your HR portal 1–2 pay periods ahead so final paychecks capture your remaining","員工 401(k) 必須從 12 月 31 日（含）前的薪資單扣款。請提前 1–2 個發薪週期更新公司人資系統，以順利補足剩餘"],["Payroll HSA contributions before Dec 31 skip both income tax and 7.65% FICA tax. Direct bank-to-HSA contributions for 2026 remain open until the April 15 filing deadline.","12 月 31 日前透過薪資扣繳 HSA 可同時免繳所得稅與 7.65% FICA 稅；銀行直接轉帳提撥則開放至 4 月 15 日報稅截止。"],["Includes 15.3% SE tax (on 92.35% of net profit up to the Social Security cap), 50% SE tax deduction, and simplified 20% Section 199A QBI deduction.","含 15.3% 自僱稅（以淨利 92.35% 計至社安稅上限）、自僱稅半額扣除與簡化 20% Section 199A QBI 扣除。"],["Practical tools to file accurately, park your tax reserve in a high-yield account, and simplify 1099 bookkeeping.","協助你精準報稅、將預留稅金停泊於高利率帳戶、低費率跨境匯款與簡化 1099 記帳。"],["Key rules behind 2026 federal tax brackets, retirement deadlines, and 1099 self-employment deductions.","2026 聯邦稅率級距、退休帳戶截止日與 1099 自僱扣除核心規則。"],["What is the deadline for 401(k), Traditional IRA, and HSA contributions for the 2026 tax year?","2026 稅務年度的 401(k)、Traditional IRA 與 HSA 提撥截止日各是何時？"],["Different accounts have strict IRS cutoff dates. Check off each step as you complete it.","各類帳戶有嚴格的 IRS 截止日期，完成一步即可勾選追蹤。"],["How much can I save by maxing out my remaining pre-tax 401(k) room before year-end?","在年底前把 401(k) 剩餘稅前額度補滿，大概能省多少稅？"],["Increase your remaining 401(k) or IRA/HSA contribution to unlock year-end savings.","提高你的 401(k) 或 IRA/HSA 提撥金額即可查看年底節稅效果。"],["Do 1099 Solo 401(k) contributions reduce both income tax and self-employment tax?","1099 自僱人士提撥 Solo 401(k) 能同時減少所得稅和自僱稅（SE Tax）嗎？"],["Guided W-2, 1099 Schedule C, and retirement deduction filing with audit support.","支援 W-2、1099 Schedule C 與退休帳戶扣除額的引導式報稅服務。"],["Most payroll systems require deferral changes 1–2 pay cycles ahead of year-end.","多數公司薪資系統需提前 1–2 個發薪週期送出提撥比率變更。"],["Low-fee USD international wires and client invoice payments for remote workers.","低手續費美元跨境匯款與多幣別收款，適合旅美人士與遠距工作者。"],["Auto-track business expenses, mileage, and quarterly Schedule C tax estimates.","自動追蹤業務支出、里程與季度 Schedule C 稅金估算。"],["Earn competitive APY on your quarterly 1099 tax reserve or emergency cash.","讓你的季度預繳稅準備金與緊急預備金享有具競爭力的年化利率。"],["Runs locally in your browser — no financial data leaves your device","完全於瀏覽器本機執行 — 財務資料絕不離開你的裝置"],["2026 US Year-End 401(k), IRA \u0026 1099 Tax Savings Calculator","2026 美國年底節稅試算機（401(k)、IRA 與 1099）"],["© 2026 CalcBench · 100% Client-Side Financial Calculators","© 2026 CalcBench · 100% 本機運算財務計算工具"],["Could not copy automatically — please copy manually.","無法自動複製 — 請手動複製。"],["401(k) \u0026 HSA payroll/year-end moves before Dec 31:","12 月 31 日前 401(k) 與 HSA 薪資扣繳提醒："],["Additional Traditional IRA / Solo 401(k) / HSA ($)","額外 Traditional IRA / Solo 401(k) / HSA（美元）"],["2026 US Year-End Tax Savings Estimate (CalcBench):","2026 美國年底節稅試算摘要（CalcBench）："],["1099 Freelancers: Solo 401(k) \u0026 Q4 Estimated Tax","1099 自由接案者：Solo 401(k) 與 Q4 預繳稅"],["Adds $7,500 to your editable base 401(k) limit","在基本 401(k) 上限上增加 $7,500"],["Maximize Remaining 401(k) Room Before Dec 31","在 12 月 31 日前補滿剩餘 401(k) 額度"],["Run your numbers (100% private in browser):","立即試算你的數字（100% 瀏覽器隱私運算）："],["Reset to W-2 Tech Worker ($110k) defaults.","已重設為 W-2 科技業上班族（$110k）預設值。"],["Fund Traditional IRA \u0026 Verify MAGI Limits","提撥 Traditional IRA 並確認 MAGI 限制"],["Increase 401(k) Payroll Deferral Early","提早調高 401(k) 薪資扣繳比例"],["MFJ · $26k / $47k combined · 5% state","夫妻合併 · 合計 $26k / $47k · 州稅 5%"],["Single · $12k 401(k) YTD · 5% state","單身 · 已提撥 $12k 401(k) · 州稅 5%"],["Single · SE tax + QBI + Solo 401(k)","單身 · 自僱稅 + QBI + Solo 401(k)"],["Net Annual 1099 Business Profit ($)","年度 1099 營業淨利（美元）"],["Plan Setup: Dec 31 · Q4 Est: Jan 15","開戶：12/31 · Q4 預繳稅：1/15"],["Result summary copied to clipboard!","已複製試算摘要到剪貼簿！"],["Optional State Income Tax Rate (%)","州所得稅率（選填・%）"],["Additional IRA / Solo 401(k) / HSA","額外 IRA / Solo 401(k) / HSA"],["Recommended US Tax \u0026 Finance Tools","推薦美國報稅與理財工具"],["Dual-Income Household ($220k MFJ)","雙薪家庭合併申報（$220k MFJ）"],["Actionable Year-End Tax Checklist","年底節稅行動清單"],["Your 2026 Income \u0026 Contributions","你的 2026 收入與提撥設定"],["Payroll: Dec 31 · Direct: Apr 15","薪資扣繳：12/31 · 直接存入：4/15"],["Max Out Your HSA (HDHP Required)","善用 HSA 額度（需搭配 HDHP 保險）"],["Estimated Tax Savings This Year","今年預估節稅總額"],["Before vs. After Year-End Moves","年底節稅操作前後對比"],["Schedule C net profit + SE tax","Schedule C 淨利 + 自僱稅"],["Before: Federal Taxable Income","操作前：聯邦課稅所得"],["Simplified QBI Deduction (20%)","簡化 QBI 扣除（20%）"],["1099 Self-Employed Freelancer","1099 自僱／自由接案者"],["1099 Self-Employed Estimates:","1099 自僱稅務估算說明："],["Est. Solo 401(k) Employer Cap","預估 Solo 401(k) 雇主提撥上限"],["After: Federal Taxable Income","操作後：聯邦課稅所得"],["Estimated Self-Employment Tax","預估自僱稅"],["Drops a full federal bracket","成功跨降一個聯邦稅率級距"],["Pre-Tax 401(k) Contributions","稅前 401(k) 提撥"],["Estimated Federal Income Tax","預估聯邦所得稅"],["Before: Total Estimated Tax","操作前：預估總稅額"],["Current Pre-Tax 401(k) ($)","目前已提撥稅前 401(k)（美元）"],["Age 50+ Catch-Up (+$7,500)","50 歲以上補提額度（+$7,500）"],["Deductible pre-tax add-ons","可扣抵稅前加碼項目"],["After: Total Estimated Tax","操作後：預估總稅額"],["Estimated State Income Tax","預估州所得稅"],["Deadline: Dec 31 (Payroll)","截止日：12/31（薪資扣繳）"],["Frequently Asked Questions","常見問題"],["Quick Presets — One Click","一鍵快速範本"],["Deductible Half of SE Tax","自僱稅半額扣除"],["Standard Deduction (2026)","標準扣除額（2026）"],["FTC Affiliate Disclosure:","聯盟行銷揭露聲明（FTC）："],["Est. Self-Employment Tax","預估自僱稅（SE Tax）"],["Federal Marginal Bracket","聯邦邊際稅率"],["Federal + State combined","聯邦稅 + 州稅合計"],["Deadline: April 15, 2027","截止日：2027 年 4 月 15 日"],["W-2 Tech Worker ($110k)","W-2 科技業上班族（$110k）"],["Gross Annual Income ($)","年度總收入（美元）"],["Effective 401(k) limit:","適用 401(k) 上限："],[") to your year-end plan","）納入年底節稅規劃"],["Top federal tax bracket","最高適用聯邦稅率級距"],["Educational Disclaimer:","教育試算免責聲明："],["1099 Freelancer ($95k)","1099 自由接案者（$95k）"],["Married Filing Jointly","夫妻合併（MFJ）"],["Federal Effective Rate","聯邦有效稅率"],["Federal Taxable Income","聯邦課稅所得"],["Check Wise Transfers →","查看 Wise 匯款 →"],["2026 US Tax Calculator","美國節稅 2026"],["401(k) Base Limit ($)","401(k) 基本提撥上限（美元）"],["Adds remaining room (","將剩餘額度（"],["2026 Reference Rates","2026 參考稅率"],["+$8,550 HSA (Family)","+$8,550 HSA（家庭）"],["Current vs optimized","目前 vs. 優化後"],["After year-end moves","年底節稅操作後"],["Federal + SE + State","聯邦 + 自僱稅 + 州稅"],["Copy Result to Share","複製結果分享"],["Explore Tax Filing →","探索報稅工具 →"],["Compare HYSA Rates →","比較 HYSA 利率 →"],["Japan vs Korea Trip","日韓旅遊預算"],["Total Effective Tax","總有效稅率"],["Total Estimated Tax","預估總稅額"],["1099 Self-Employed","1099 自僱人士"],["+$4,300 HSA (Self)","+$4,300 HSA（個人）"],["Instant Tax Return","即時節稅報酬率"],["Fed + State (+ SE)","聯邦 + 州稅（+ 自僱稅）"],["High-Yield Savings","高利率活儲（HYSA）"],["AI Cost Calculator","AI 成本計算機"],["Head of Household","戶長申報（HOH）"],["Payroll W-2 wages","W-2 薪資所得"],["Try Bookkeeping →","試用記帳工具 →"],["Global Transfers","跨國匯款帳戶"],["1099 Bookkeeping","1099 記帳管理"],["Remaining room:","剩餘可提撥額度："],["Federal Savings","聯邦稅節省"],["Reset Defaults","重設預設值"],["Dec 31 Cutoff","12/31 截止"],["Filing Status","報稅身分"],["State Savings","州稅節省"],["Tax Line Item","稅務明細項目"],["CalcBench Hub","CalcBench 首頁"],["AI Cost Calc","AI 成本"],["W-2 Employee","W-2 受僱員工"],["Current Path","目前狀態"],["Gross Income","總收入"],["2026 US Tax","美國節稅 2026"],["Worker Type","收入／工作類型"],["After Moves","操作後"],["Tax Filing","線上報稅軟體"],["Single","單身申報（Single）"],["room.","額度。"],["Hub","首頁"]],"patterns":[["^Std\\. deduction: (\\$[0-9,]+)$","標準扣除額：$1"],["^(\\$[0-9,]+) / yr$","$1 / 年"],["^By adding (\\$[0-9,]+) in pre-tax contributions before deadlines\\.$","於截止日前額外提撥 $1 稅前金額之預估節稅效果。"],["^Down from ([0-9.]+%)$","由 $1 下降"],["- Profile: ([^|]+) \\| ([^|]+) \\| (\\$[0-9,]+) gross","- 條件：$1 | $2 | 總收入 $3"],["- Year-End Pre-Tax Moves: \\+(\\$[0-9,]+) -\u003e Est\\. Tax Savings: (\\$[0-9,]+) \\(Fed (\\$[0-9,]+) \\+ State (\\$[0-9,]+)\\)","- 年底稅前加碼：+$1 → 預估節稅：$2（聯邦 $3 + 州稅 $4）"],["- Federal Marginal Bracket: ([0-9]+%) \\| Effective Federal Rate: ([0-9.]+%)","- 聯邦邊際稅率：$1 | 聯邦有效稅率：$2"]]};
+  var CFG = {"lang":"zh-tw","htmlLang":"zh-Hant","site":"us-tax-2026","canonicalUrl":"https://hwankatarinabluu.github.io/us-tax-2026/zh-tw/","enUrl":"https://hwankatarinabluu.github.io/us-tax-2026/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"zh-tw/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc","saas-stack-calc"],"sharePrefix":"","copiedToast":"","phrases":[["This 2026 educational estimator uses base standard deductions, federal brackets, a flat assumed state rate, and one Schedule C business. QBI is modeled only at taxable income up to $201,750 (single/HOH) or $403,500 (joint); high-income QBI rules and the new minimum QBI deduction are excluded. W-2 payroll taxes, HSA payroll-tax savings, combined W-2/1099 income, age/blind and senior deductions, itemized deductions, IRA MAGI phaseouts, NIIT, AMT, credits and state-specific rules are excluded. IRA/HSA inputs must be eligible deductible amounts; no eligibility is inferred. Solo employer contributions share the $72,000 limit with regular employee deferrals, excluding catch-up. This is not tax, legal or financial advice; consult a licensed CPA or Enrolled Agent.","本工具為 2026 年教育估算，採基本標準扣除額、聯邦級距、假設的固定州稅率與一個 Schedule C 事業。QBI 僅計算至課稅所得單身／戶長 $201,750 或夫妻合報 $403,500；不含高所得 QBI 規則及新增最低扣除額。不含 W-2 薪資稅、HSA 薪資稅節省、W-2／1099 混合所得、年齡／視障及高齡者額外扣除、列舉扣除、IRA 的 MAGI 遞減、NIIT、AMT、抵稅額及各州特殊規則。IRA/HSA 輸入必須是符合資格的可扣除額，本工具不判定資格。Solo 雇主提撥與一般員工提撥共用 $72,000 上限，不含補提。本內容不是稅務、法律或財務建議，請諮詢 CPA 或 Enrolled Agent。"],["Eligible deductible Solo 401(k), Traditional IRA and direct HSA contributions can reduce federal income tax; Roth and nondeductible contributions do not. They do not reduce Schedule SE tax. The regular SE rate is 15.3% on 92.35% of profit until the Social Security wage cap; Medicare continues above that cap and Additional Medicare may apply. Half of regular SE tax is deductible. This tool models QBI only below the published income threshold and treats state tax as a flat assumption.","符合資格的可扣除 Solo 401(k)、Traditional IRA 與直接 HSA 提撥可減少聯邦所得稅；Roth 與不可扣除提撥不能。它們不減少 Schedule SE 稅。一般自僱稅率 15.3% 以利潤的 92.35% 計至社會安全稅上限，超過後仍有 Medicare，並可能有額外 Medicare。一般自僱稅的一半可扣除。本工具僅在公布的所得門檻以下估算 QBI，州稅採固定假設。"],["Enter only a verified deductible amount, not Roth or nondeductible IRA contributions. Chips are full-year limits, not your remaining room. IRA: $7,500, or $8,600 at age 50+. HSA: $4,400 self / $8,750 family, plus $1,000 at age 55+ if eligible. Subtract contributions already made, including employer HSA deposits. Eligibility, coverage months, MAGI phaseouts and IRA/HSA limits are not checked automatically. Solo employer mode assumes no Roth contributions and one business owner.","僅輸入已確認可扣除的金額，不含 Roth 或不可扣除 IRA。按鈕顯示全年上限，並非剩餘額度。IRA 為 $7,500，50 歲以上為 $8,600；HSA 個人 $4,400／家庭 $8,750，符合資格且 55 歲以上可再加 $1,000。請扣除已提撥款項，包括雇主 HSA 存入額。資格、投保月數、MAGI 遞減及 IRA/HSA 上限不會自動檢查。Solo 雇主模式假設只有一位業主，且沒有 Roth 提撥。"],["Employee pre-tax 401(k) deferrals must be withheld through payroll on or before December 31, 2026, so most W-2 employees need to update payroll elections 1 to 2 pay periods earlier. Traditional IRA and direct HSA contributions can generally be made up until the federal tax filing deadline in April 2027 (typically April 15), though payroll-deducted HSA contributions also avoid FICA taxes if completed before December 31.","受僱員工的稅前 401(k) 必須在 2026 年 12 月 31 日（含）前的薪資發放中完成扣繳，因此多數 W-2 上班族需提前 1 至 2 個發薪週期向人資系統申請調整。Traditional IRA 與直接匯入的 HSA 提撥則通常可延至 2027 年 4 月報稅截止日（一般為 4 月 15 日）；不過在 12 月 31 日前透過薪資扣繳 HSA 還可一併省下 FICA 稅。"],["Each pre-tax dollar you contribute reduces your taxable income from the top down at your highest marginal federal and state tax brackets. For example, a single filer in the 22% federal bracket and a 5% state tax bracket saves roughly $270 in combined income taxes for every $1,000 contributed, or $2,700 on $10,000 of remaining 401(k) room, unless the deduction crosses into a lower tax bracket.","每多提撥 1 美元稅前資金，就會從你最高的聯邦與州邊際稅率級距扣減課稅所得。例如處於 22% 聯邦稅率加上 5% 州稅的單身申報者，每提撥 $1,000 約可省下 $270 總所得稅（補滿 $10,000 約省 $2,700），若跨越到較低級距則按級距分段計算。"],["Use age at year-end. For 2026, catch-up generally must be Roth if 2025 FICA wages from the plan sponsor exceeded $150,000. Roth catch-up gives no current deduction; select None. Joint presets combine two $24,500 base limits; this selector adds one eligible person's catch-up.","使用年底年齡。若 2025 年來自該計畫雇主的 FICA 薪資超過 $150,000，2026 年補提通常必須採 Roth，不能抵減當期所得，請選「無」。夫妻合報範例合併兩人各 $24,500 基本額度；此欄僅增加一位符合資格者的補提額度。"],["SE tax uses 92.35% of profit: 12.4% Social Security up to $184,500 plus 2.9% Medicare, with 0.9% Additional Medicare above its threshold. Half of regular SE tax is deductible. Simplified 20% QBI applies only below the income threshold; above it, no QBI deduction is modeled.","自僱稅以利潤的 92.35% 計算：社會安全稅 12.4% 適用至 $184,500，另加無上限的 Medicare 2.9%，超過門檻再計額外 Medicare 0.9%。一般自僱稅的一半可扣除。簡化 20% QBI 僅在所得門檻以下計算，超過時不估算 QBI 扣除。"],["Some links on this page may be affiliate links. If you sign up or make a qualifying purchase through recommended partner links, CalcBench may earn a referral commission at no additional cost to you. Partner relationships never alter calculator math or results.","本頁部分連結可能為聯盟行銷連結。若你透過推薦連結申辦或購買，CalcBench 可能獲得推薦分潤，但不會增加你的任何費用。合作關係絕不影響計算機公式與試算結果。"],["Eligible employer cafeteria-plan HSA contributions can avoid income and payroll taxes. This tool models direct deductible HSA contributions and excludes payroll-tax savings. Direct 2026 contributions are generally due April 15, 2027.","符合資格的雇主彈性福利計畫 HSA 提撥可免所得稅與薪資稅。本工具只估算可扣除的直接 HSA 提撥，不含薪資稅節省。2026 年直接提撥通常於 2027 年 4 月 15 日截止。"],["Estimate your 2026 federal marginal bracket, effective tax rate, and how much tax you can save by filling remaining pre-tax 401(k), Traditional IRA, Solo 401(k), and HSA room before deadlines close.","估算你的 2026 聯邦邊際稅率與有效稅率，並試算在截止日前補齊 401(k)、Traditional IRA、Solo 401(k) 與 HSA 稅前額度可省下的稅金。"],["You have until the federal tax filing deadline to contribute to a 2026 Traditional IRA. Confirm IRS deductibility phaseouts if you or your spouse are covered by a workplace retirement plan.","2026 年度 Traditional IRA 可於聯邦報稅截止前補齊。若本人或配偶已有職場退休金計畫，請先確認 IRS 可扣抵所得門檻。"],["Open your Solo 401(k) plan before Dec 31 for employee deferrals (sole proprietors have expanded SECURE 2.0 options for first-year setup), and review Q4 estimated payments due January 15.","若要進行員工提撥請於 12 月 31 日前設立 Solo 401(k)（獨資者首年另有 SECURE 2.0 彈性規則），並檢視 1 月 15 日到期的 Q4 預估稅款。"],["Employee 401(k) contributions must be deducted from a paycheck dated on or before December 31. Update your HR portal 1–2 pay periods ahead so final paychecks capture your remaining","員工 401(k) 必須從 12 月 31 日（含）前的薪資單扣款。請提前 1–2 個發薪週期更新公司人資系統，以順利補足剩餘"],["Enter pre-tax contributions only. Roth contributions use the same employee limit; subtract them from the editable base limit. Do not include employer matching contributions here.","僅輸入稅前提撥。Roth 共用員工提撥上限，請先從可編輯基本額度扣除。此處不含雇主配對提撥。"],["Practical tools to file accurately, park your tax reserve in a high-yield account, and simplify 1099 bookkeeping.","協助你精準報稅、將預留稅金停泊於高利率帳戶、低費率跨境匯款與簡化 1099 記帳。"],["High-income QBI rules require a full tax return. No federal or total savings estimate is shown for this scenario.","高所得 QBI 規則需要完整報稅計算。此情況不顯示聯邦或總節稅估算。"],["Key rules behind 2026 federal tax brackets, retirement deadlines, and 1099 self-employment deductions.","2026 聯邦稅率級距、退休帳戶截止日與 1099 自僱扣除核心規則。"],["What is the deadline for 401(k), Traditional IRA, and HSA contributions for the 2026 tax year?","2026 稅務年度的 401(k)、Traditional IRA 與 HSA 提撥截止日各是何時？"],["Different accounts have strict IRS cutoff dates. Check off each step as you complete it.","各類帳戶有嚴格的 IRS 截止日期，完成一步即可勾選追蹤。"],["How much can I save by maxing out my remaining pre-tax 401(k) room before year-end?","在年底前把 401(k) 剩餘稅前額度補滿，大概能省多少稅？"],["Increase your remaining 401(k) or IRA/HSA contribution to unlock year-end savings.","提高你的 401(k) 或 IRA/HSA 提撥金額即可查看年底節稅效果。"],["Do 1099 Solo 401(k) contributions reduce both income tax and self-employment tax?","1099 自僱人士提撥 Solo 401(k) 能同時減少所得稅和自僱稅（SE Tax）嗎？"],["Guided W-2, 1099 Schedule C, and retirement deduction filing with audit support.","支援 W-2、1099 Schedule C 與退休帳戶扣除額的引導式報稅服務。"],["Most payroll systems require deferral changes 1–2 pay cycles ahead of year-end.","多數公司薪資系統需提前 1–2 個發薪週期送出提撥比率變更。"],["Low-fee USD international wires and client invoice payments for remote workers.","低手續費美元跨境匯款與多幣別收款，適合旅美人士與遠距工作者。"],["Auto-track business expenses, mileage, and quarterly Schedule C tax estimates.","自動追蹤業務支出、里程與季度 Schedule C 稅金估算。"],["Earn competitive APY on your quarterly 1099 tax reserve or emergency cash.","讓你的季度預繳稅準備金與緊急預備金享有具競爭力的年化利率。"],["IRS Rev. Proc. 2025-32: brackets, standard deduction and QBI thresholds","IRS Rev. Proc. 2025-32：稅率級距、標準扣除額與 QBI 門檻"],["Runs locally in your browser — no financial data leaves your device","完全於瀏覽器本機執行 — 財務資料絕不離開你的裝置"],["2026 US Year-End 401(k), IRA \u0026 1099 Tax Savings Calculator","2026 美國年底節稅試算機（401(k)、IRA 與 1099）"],["© 2026 CalcBench · 100% Client-Side Financial Calculators","© 2026 CalcBench · 100% 本機運算財務計算工具"],["IRS Notice 2025-67: retirement limits and Roth catch-up","IRS Notice 2025-67：退休提撥上限與 Roth 補提"],["Could not copy automatically — please copy manually.","無法自動複製 — 請手動複製。"],["401(k) \u0026 HSA payroll/year-end moves before Dec 31:","12 月 31 日前 401(k) 與 HSA 薪資扣繳提醒："],["Additional Traditional IRA / Solo 401(k) / HSA ($)","額外 Traditional IRA / Solo 401(k) / HSA（美元）"],["2026 US Year-End Tax Savings Estimate (CalcBench):","2026 美國年底節稅試算摘要（CalcBench）："],["1099 Freelancers: Solo 401(k) \u0026 Q4 Estimated Tax","1099 自由接案者：Solo 401(k) 與 Q4 預繳稅"],["Maximize Remaining 401(k) Room Before Dec 31","在 12 月 31 日前補滿剩餘 401(k) 額度"],["Run your numbers (100% private in browser):","立即試算你的數字（100% 瀏覽器隱私運算）："],["Reset to W-2 Tech Worker ($110k) defaults.","已重設為 W-2 科技業上班族（$110k）預設值。"],["Fund Traditional IRA \u0026 Verify MAGI Limits","提撥 Traditional IRA 並確認 MAGI 限制"],["IRS Publication 590-A: IRA deductibility","IRS Publication 590-A：IRA 扣除資格"],["Increase 401(k) Payroll Deferral Early","提早調高 401(k) 薪資扣繳比例"],["Eligible Pre-Tax Catch-Up (One Person)","符合資格的稅前補提額度（1 人）"],["MFJ · $26k / $47k combined · 5% state","夫妻合併 · 合計 $26k / $47k · 州稅 5%"],["IRS Publication 969: HSA eligibility","IRS Publication 969：HSA 資格"],["Single · $12k 401(k) YTD · 5% state","單身 · 已提撥 $12k 401(k) · 州稅 5%"],["Single · SE tax + QBI + Solo 401(k)","單身 · 自僱稅 + QBI + Solo 401(k)"],["Net Annual 1099 Business Profit ($)","年度 1099 營業淨利（美元）"],["Plan Setup: Dec 31 · Q4 Est: Jan 15","開戶：12/31 · Q4 預繳稅：1/15"],["Result summary copied to clipboard!","已複製試算摘要到剪貼簿！"],["SSA: 2026 Social Security wage base","SSA：2026 年社會安全稅薪資上限"],["Optional State Income Tax Rate (%)","州所得稅率（選填・%）"],["Additional IRA / Solo 401(k) / HSA","額外 IRA / Solo 401(k) / HSA"],["Recommended US Tax \u0026 Finance Tools","推薦美國報稅與理財工具"],["IRS Rev. Proc. 2025-19: HSA limits","IRS Rev. Proc. 2025-19：HSA 上限"],["Dual-Income Household ($220k MFJ)","雙薪家庭合併申報（$220k MFJ）"],["Actionable Year-End Tax Checklist","年底節稅行動清單"],["Your 2026 Income \u0026 Contributions","你的 2026 收入與提撥設定"],["Payroll: Dec 31 · Direct: Apr 15","薪資扣繳：12/31 · 直接存入：4/15"],["Max Out Your HSA (HDHP Required)","善用 HSA 額度（需搭配 HDHP 保險）"],["Solo 401(k) employer (1099 only)","Solo 401(k) 雇主提撥（僅 1099）"],["Estimated Tax Savings This Year","今年預估節稅總額"],["Before vs. After Year-End Moves","年底節稅操作前後對比"],["Schedule C net profit + SE tax","Schedule C 淨利 + 自僱稅"],["Before: Federal Taxable Income","操作前：聯邦課稅所得"],["Simplified QBI Deduction (20%)","簡化 QBI 扣除（20%）"],["1099 Self-Employed Freelancer","1099 自僱／自由接案者"],["1099 Self-Employed Estimates:","1099 自僱稅務估算說明："],["Est. Solo 401(k) Employer Cap","預估 Solo 401(k) 雇主提撥上限"],["After: Federal Taxable Income","操作後：聯邦課稅所得"],["Estimated Self-Employment Tax","預估自僱稅"],["None / Roth catch-up required","無／必須以 Roth 補提"],["Drops a full federal bracket","成功跨降一個聯邦稅率級距"],["Pre-Tax 401(k) Contributions","稅前 401(k) 提撥"],["Estimated Federal Income Tax","預估聯邦所得稅"],["Before: Total Estimated Tax","操作前：預估總稅額"],["Deductible IRA / direct HSA","可扣除 IRA／直接提撥 HSA"],["QBI outside supported range","QBI 超出支援範圍"],["Verified December 10, 2026.","查核日期：2026 年 12 月 10 日。"],["Current Pre-Tax 401(k) ($)","目前已提撥稅前 401(k)（美元）"],["Deductible pre-tax add-ons","可扣抵稅前加碼項目"],["After: Total Estimated Tax","操作後：預估總稅額"],["Estimated State Income Tax","預估州所得稅"],["Deadline: Dec 31 (Payroll)","截止日：12/31（薪資扣繳）"],["Frequently Asked Questions","常見問題"],["Quick Presets — One Click","一鍵快速範本"],["Deductible Half of SE Tax","自僱稅半額扣除"],["Standard Deduction (2026)","標準扣除額（2026）"],["FTC Affiliate Disclosure:","聯盟行銷揭露聲明（FTC）："],["Age 50–59 or 64+: +$8,000","50–59 歲或 64 歲以上：+$8,000"],["Additional Deduction Type","額外扣除類型"],["Official 2026 tax sources","2026 年官方稅務來源"],["Est. Self-Employment Tax","預估自僱稅（SE Tax）"],["Federal Marginal Bracket","聯邦邊際稅率"],["Federal + State combined","聯邦稅 + 州稅合計"],["Deadline: April 15, 2027","截止日：2027 年 4 月 15 日"],["W-2 Tech Worker ($110k)","W-2 科技業上班族（$110k）"],["Gross Annual Income ($)","年度總收入（美元）"],["Effective 401(k) limit:","適用 401(k) 上限："],[") to your year-end plan","）納入年底節稅規劃"],["Top federal tax bracket","最高適用聯邦稅率級距"],["Educational Disclaimer:","教育試算免責聲明："],["1099 Freelancer ($95k)","1099 自由接案者（$95k）"],["Married Filing Jointly","夫妻合併（MFJ）"],["Federal Effective Rate","聯邦有效稅率"],["Federal Taxable Income","聯邦課稅所得"],["Check Wise Transfers →","查看 Wise 匯款 →"],["2026 US Tax Calculator","美國節稅 2026"],["Official 2026 Sources:","2026 年官方來源："],["401(k) Base Limit ($)","401(k) 基本提撥上限（美元）"],["Adds remaining room (","將剩餘額度（"],["2026 Reference Rates","2026 參考稅率"],["+$8,750 HSA (Family)","+$8,750 HSA（家庭）"],["Current vs optimized","目前 vs. 優化後"],["After year-end moves","年底節稅操作後"],["Federal + SE + State","聯邦 + 自僱稅 + 州稅"],["Copy Result to Share","複製結果分享"],["Explore Tax Filing →","探索報稅工具 →"],["Compare HYSA Rates →","比較 HYSA 利率 →"],["Japan vs Korea Trip","日韓旅遊預算"],["Total Effective Tax","總有效稅率"],["Total Estimated Tax","預估總稅額"],["Age 60–63: +$11,250","60–63 歲：+$11,250"],["1099 Self-Employed","1099 自僱人士"],["+$4,400 HSA (Self)","+$4,400 HSA（個人）"],["Instant Tax Return","即時節稅報酬率"],["Fed + State (+ SE)","聯邦 + 州稅（+ 自僱稅）"],["High-Yield Savings","高利率活儲（HYSA）"],["AI Cost Calculator","AI 成本計算機"],["Head of Household","戶長申報（HOH）"],["Payroll W-2 wages","W-2 薪資所得"],["Try Bookkeeping →","試用記帳工具 →"],["Global Transfers","跨國匯款帳戶"],["1099 Bookkeeping","1099 記帳管理"],["Remaining room:","剩餘可提撥額度："],["Federal Savings","聯邦稅節省"],["Reset Defaults","重設預設值"],["Dec 31 Cutoff","12/31 截止"],["Filing Status","報稅身分"],["State Savings","州稅節省"],["Tax Line Item","稅務明細項目"],["CalcBench Hub","CalcBench 首頁"],["AI Cost Calc","AI 成本"],["W-2 Employee","W-2 受僱員工"],["Current Path","目前狀態"],["Gross Income","總收入"],["2026 US Tax","美國節稅 2026"],["Worker Type","收入／工作類型"],["After Moves","操作後"],["Tax Filing","線上報稅軟體"],["SaaS Audit","SaaS 健檢"],["Single","單身申報"],["room.","額度。"],["Hub","首頁"]],"patterns":[["^Std\\. deduction: (\\$[0-9,]+)$","標準扣除額：$1"],["^(\\$[0-9,]+) / yr$","$1 / 年"],["^By adding (\\$[0-9,]+) in pre-tax contributions before deadlines\\.$","於截止日前額外提撥 $1 稅前金額之預估節稅效果。"],["^Down from ([0-9.]+%)$","由 $1 下降"],["- Profile: ([^|]+) \\| ([^|]+) \\| (\\$[0-9,]+) gross","- 條件：$1 | $2 | 總收入 $3"],["- Year-End Pre-Tax Moves: \\+(\\$[0-9,]+) -\u003e Est\\. Tax Savings: (\\$[0-9,]+) \\(Fed (\\$[0-9,]+) \\+ State (\\$[0-9,]+)\\)","- 年底稅前加碼：+$1 → 預估節稅：$2（聯邦 $3 + 州稅 $4）"],["- Federal Marginal Bracket: ([0-9]+%) \\| Effective Federal Rate: ([0-9.]+%)","- 聯邦邊際稅率：$1 | 聯邦有效稅率：$2"]]};
   window.__CALCBENCH_I18N__ = CFG;
   var compiledPatterns = (CFG.patterns || []).map(function(p){ return [new RegExp(p[0], p[2] || 'g'), p[1]]; });
   function translateString(str) {

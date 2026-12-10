@@ -64,7 +64,7 @@
       "name": "1099のSolo 401(k)拠出は所得税と自営業税（SE Tax）の両方を減らしますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "税前Solo 401(k)・Traditional IRA・HSAへの拠出は連邦所得税および対象州税を軽減しますが、Schedule SEで計算される15.3%の自営業税（Social Security・Medicare税）自体は減額しません。なお、自営業者は自営業税の半額控除およびSection 199Aの20% QBI控除の対象となる場合があります。"
+        "text": "対象となる控除可能なSolo 401(k)・Traditional IRA・直接HSA拠出は連邦所得税を減らせます。Rothと控除対象外拠出は減らせません。Schedule SE税は減りません。通常の自営業税率15.3%は利益の92.35%に社会保障税上限まで適用し、その上もMedicare税が続き、追加Medicare税がかかる場合があります。通常SE税の半額は控除対象です。本ツールは所得基準額以下のみQBIを試算し、州税は一律の仮定とします。"
       }
     },
     {
@@ -1377,11 +1377,11 @@
         <!-- Filing Status -->
         <div class="field">
           <div class="field-row">
-            <label class="field-label" id="lbl-filing">申告区分（Filing Status）</label>
+            <label class="field-label" id="lbl-filing">申告区分</label>
             <span class="field-hint tabular" id="std-ded-hint">標準控除：$16,100</span>
           </div>
           <div class="segmented cols-3" role="group" aria-labelledby="lbl-filing">
-            <button type="button" class="seg-btn active" data-filing="single">独身（Single）</button>
+            <button type="button" class="seg-btn active" data-filing="single">独身</button>
             <button type="button" class="seg-btn" data-filing="mfj">夫婦合算（MFJ）</button>
             <button type="button" class="seg-btn" data-filing="hoh">世帯主（HOH）</button>
           </div>
@@ -1399,7 +1399,7 @@
           </div>
 
           <div id="self-emp-panel" class="self-emp-box hidden" aria-live="polite">
-            <div><strong>1099 自営業試算の内訳：</strong> 15.3%自営業税（純利益の92.35%・社会保障上限まで）、自営業税の50%控除、簡易20% Section 199A QBI控除を含みます。</div>
+            <div><strong>1099 自営業試算の内訳：</strong> 自営業税は利益の92.35%を基礎とし、$184,500までの社会保障税12.4%と上限のないMedicare税2.9%を計算します。所定の基準額を超えると追加Medicare税0.9%も適用します。通常の自営業税の半額は控除対象です。簡易20% QBI控除は所得基準額以下のみ計算し、超える場合はQBI控除を計算しません。</div>
             <div class="self-emp-grid">
               <div class="self-emp-metric">
                 <span class="self-emp-metric-label">推定自営業税（SE Tax）</span>
@@ -1444,28 +1444,29 @@
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
-                <input type="number" id="limit-401k" class="num-input" min="0" max="100000" step="500" value="23500">
+                <input type="number" id="limit-401k" class="num-input" min="0" max="100000" step="500" value="24500">
               </div>
             </div>
           </div>
 
           <div class="room-pill-row">
-            <span>適用401(k)上限： <strong class="tabular" id="effective-limit-val">$23,500</strong></span>
-            <span>残り拠出枠： <strong class="room-val tabular" id="remaining-room-val">$11,500</strong></span>
+            <span>適用401(k)上限： <strong class="tabular" id="effective-limit-val">$24,500</strong></span>
+            <span>残り拠出枠： <strong class="room-val tabular" id="remaining-room-val">$12,500</strong></span>
           </div>
 
-          <label class="toggle-row" for="catchup-50">
-            <span class="toggle-text">
-              <span class="toggle-title">50歳以上キャッチアップ枠（+$7,500）</span>
-              <span class="toggle-sub">基本401(k)上限に$7,500を加算します</span>
-            </span>
-            <input type="checkbox" id="catchup-50">
-          </label>
+          <div class="field-row"><label class="field-label" for="catchup-amount">税前キャッチアップ対象枠（1人分）</label></div>
+          <select id="catchup-amount" class="num-input" aria-describedby="catchup-hint">
+            <option value="0">なし／Rothでの拠出が必須</option>
+            <option value="8000">50〜59歳または64歳以上：+$8,000</option>
+            <option value="11250">60〜63歳：+$11,250</option>
+          </select>
+          <p class="field-hint" id="catchup-hint">年末時点の年齢を使います。2025年に当該プランの雇用主から受けたFICA対象給与が$150,000を超える場合、2026年のキャッチアップは原則Roth拠出が必要です。当年の控除はないため「なし」を選びます。夫婦合算プリセットは2人分の基本枠$24,500を合算し、この選択欄では対象者1人分を加算します。</p>
+          <p class="field-hint">税前拠出のみ入力してください。Roth拠出は同じ従業員枠を使うため、編集可能な基本枠から差し引きます。雇用主のマッチング拠出は含めません。</p>
 
           <label class="toggle-row" for="max-remaining-401k">
             <span class="toggle-text">
               <span class="toggle-title">12月31日前に401(k)の残り枠を満額拠出する</span>
-              <span class="toggle-sub">残り枠（<span id="remaining-inline-val" class="tabular">$11,500</span>）を年末計画に追加します</span>
+              <span class="toggle-sub">残り枠（<span id="remaining-inline-val" class="tabular">$12,500</span>）を年末計画に追加します</span>
             </span>
             <input type="checkbox" id="max-remaining-401k" checked>
           </label>
@@ -1479,13 +1480,19 @@
           </div>
           <div class="input-wrap">
             <span class="input-prefix">$</span>
-            <input type="number" id="additional-pretax" class="num-input" min="0" max="100000" step="250" value="4300">
+            <input type="number" id="additional-pretax" class="num-input" min="0" max="100000" step="250" value="0">
           </div>
+          <div class="field-row"><label class="field-label" for="additional-type">追加控除の種類</label></div>
+          <select id="additional-type" class="num-input" aria-describedby="additional-hint">
+            <option value="personal">控除対象IRA／HSA直接拠出</option>
+            <option value="solo-employer">Solo 401(k)事業主拠出（1099のみ）</option>
+          </select>
+          <p class="field-hint" id="additional-hint">確認済みの控除対象額のみ入力し、Rothや控除対象外IRA拠出は含めません。ボタンの額は年間上限であり残り枠ではありません。IRAは$7,500、50歳以上は$8,600です。HSAは単身$4,400／家族$8,750で、対象となる55歳以上はさらに$1,000です。雇用主のHSA拠出を含む拠出済み額を差し引きます。加入資格・加入月数・MAGIによる減額・IRA/HSA上限は自動確認しません。Solo事業主モードはRoth拠出なし・事業主1人を前提とします。</p>
           <div class="quick-chips" aria-label="Quick contribution amounts">
             <button type="button" class="chip-btn" data-add-amt="0">$0</button>
-            <button type="button" class="chip-btn" data-add-amt="4300">+$4,300 HSA（単身）</button>
-            <button type="button" class="chip-btn" data-add-amt="7000">+$7,000 IRA</button>
-            <button type="button" class="chip-btn" data-add-amt="8550">+$8,550 HSA（家族）</button>
+            <button type="button" class="chip-btn" data-add-amt="4400">+$4,400 HSA（単身）</button>
+            <button type="button" class="chip-btn" data-add-amt="7500">+$7,500 IRA</button>
+            <button type="button" class="chip-btn" data-add-amt="8750">+$8,750 HSA（家族）</button>
           </div>
         </div>
 
@@ -1682,7 +1689,7 @@
           <div>
             <span class="deadline-tag deadline-urgent">締切：12月31日（給与天引き）</span>
             <h3 class="check-title">401(k)給与天引き比率を早めに引き上げる</h3>
-            <p class="check-desc">従業員の401(k)拠出は12月31日以前の給与明細から天引きされる必要があります。残り枠 <strong class="tabular" id="chk-room-text">$11,500</strong> を使い切るため、1〜2給与サイクル前までにHRポータルを変更しましょう。</p>
+            <p class="check-desc">従業員の401(k)拠出は12月31日以前の給与明細から天引きされる必要があります。残り枠 <strong class="tabular" id="chk-room-text">$12,500</strong> を使い切るため、1〜2給与サイクル前までにHRポータルを変更しましょう。</p>
           </div>
         </label>
 
@@ -1691,7 +1698,7 @@
           <div>
             <span class="deadline-tag deadline-urgent">給与天引き：12/31 · 直接拠出：4/15</span>
             <h3 class="check-title">HSA拠出枠を最大化する（HDHP加入要）</h3>
-            <p class="check-desc">12月31日前の給与天引きHSAは所得税に加え7.65%のFICA税も非課税になります。銀行からの直接拠出は4月15日の申告期限まで可能です。</p>
+            <p class="check-desc">対象となる雇用主カフェテリアプラン経由のHSA拠出は所得税・給与税を免除できる場合があります。このツールは控除対象の直接HSA拠出を試算し、給与税の節税効果は含めません。2026年分の直接拠出は原則2027年4月15日までです。</p>
           </div>
         </label>
 
@@ -1735,7 +1742,7 @@
         </details>
         <details class="faq-item">
           <summary>1099のSolo 401(k)拠出は所得税と自営業税（SE Tax）の両方を減らしますか？</summary>
-          <p>税前Solo 401(k)・Traditional IRA・HSAへの拠出は連邦所得税および対象州税を軽減しますが、Schedule SEで計算される15.3%の自営業税（Social Security・Medicare税）自体は減額しません。なお、自営業者は自営業税の半額控除およびSection 199Aの20% QBI控除の対象となる場合があります。</p>
+          <p>対象となる控除可能なSolo 401(k)・Traditional IRA・直接HSA拠出は連邦所得税を減らせます。Rothと控除対象外拠出は減らせません。Schedule SE税は減りません。通常の自営業税率15.3%は利益の92.35%に社会保障税上限まで適用し、その上もMedicare税が続き、追加Medicare税がかかる場合があります。通常SE税の半額は控除対象です。本ツールは所得基準額以下のみQBIを試算し、州税は一律の仮定とします。</p>
         </details>
         <details class="faq-item">
           <summary>年末までに401(k)の残り拠出枠を使い切るとどれくらい節税できますか？</summary>
@@ -1746,8 +1753,12 @@
 
     <!-- Educational Disclaimer & FTC Affiliate Disclosure -->
     <section class="disclosure-box" aria-label="Disclosures and Disclaimer">
-      <p><strong>免責事項（教育目的）：</strong> 本シミュレーターは標準控除・連邦累進税率・選択した州税率および簡易的な自営業税・QBI控除を用いた2026年米国税務の参考試算ツールです。項目別控除、IRAのMAGI制限、NIIT、AMT、税額控除、カリフォルニア州のHSA課税等の州固有規定や日米租税条約は考慮されません。税務・法務アドバイスではないため、最終判断は米国公認会計士（CPA）またはEAへご相談ください。</p>
+      <p><strong>免責事項（教育目的）：</strong> 2026年の教育用試算です。基本標準控除・連邦税率・仮定した一律州税率・単一のSchedule C事業を使います。QBIは課税所得が独身／世帯主$201,750以下、夫婦合算$403,500以下の場合のみ計算し、高所得者のQBI規則と新しい最低QBI控除は含めません。W-2給与税・HSA給与税の節税・W-2と1099の混合所得・年齢／視覚障害の追加控除・高齢者控除・項目別控除・IRAのMAGI減額・NIIT・AMT・税額控除・州固有規則は対象外です。IRA/HSAは対象となる控除額を入力してください。適格性は判定しません。Solo事業主拠出は通常の従業員拠出と$72,000枠を共有し、キャッチアップは除きます。税務・法律・金融の助言ではありません。CPAまたはEnrolled Agentへご相談ください。</p>
       <p><strong>アフィリエイト開示事項：</strong> 本ページの一部リンクにはアフィリエイトリンクが含まれる場合があります。リンク経由で登録・利用された場合、追加費用なしでCalcBenchに紹介料が支払われることがあります。提携関係が計算ロジックや結果に影響することはありません。</p>
+    </section>
+
+    <section class="disclosure-box" aria-label="2026年税務の公式資料">
+      <p><strong>2026年の公式資料：</strong> 2026年12月10日確認。 <a href="https://www.irs.gov/irb/2025-45_IRB">IRS Rev. Proc. 2025-32：税率区分・標準控除・QBI基準額</a>; <a href="https://www.irs.gov/irb/2025-49_IRB">IRS Notice 2025-67：退職拠出上限・Rothキャッチアップ</a>; <a href="https://www.irs.gov/irb/2025-21_IRB">IRS Rev. Proc. 2025-19：HSA上限</a>; <a href="https://www.ssa.gov/oact/cola/cbb.html">SSA：2026年社会保障税の賃金上限</a>; <a href="https://www.irs.gov/publications/p590a">IRS Publication 590-A：IRA控除要件</a>; <a href="https://www.irs.gov/publications/p969">IRS Publication 969：HSA加入資格</a>.</p>
     </section>
 
     <!-- Footer -->
@@ -1807,9 +1818,10 @@
       "use strict";
 
       var CANONICAL_URL = "https://hwankatarinabluu.github.io/us-tax-2026/";
-      var CATCHUP_50_AMOUNT = 7500;
+      var CATCHUP_50_AMOUNT = 8000;
+      var CATCHUP_60_63_AMOUNT = 11250;
       var SS_WAGE_BASE_2026 = 184500;
-      var SOLO_401K_TOTAL_CAP = 70000;
+      var SOLO_401K_TOTAL_CAP = 72000;
 
       // 2026 Federal Standard Deductions (reference inflation-adjusted schedule)
       var STANDARD_DEDUCTION = {
@@ -1850,8 +1862,8 @@
       };
 
       var QBI_THRESHOLD = {
-        single: 201775,
-        mfj: 403550,
+        single: 201750,
+        mfj: 403500,
         hoh: 201750
       };
 
@@ -1867,10 +1879,11 @@
           workerType: "w2",
           grossIncome: 110000,
           current401k: 12000,
-          limit401k: 23500,
-          catchup50: false,
+          limit401k: 24500,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 4300,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         },
         "dual-mfj": {
@@ -1878,10 +1891,11 @@
           workerType: "w2",
           grossIncome: 220000,
           current401k: 26000,
-          limit401k: 47000,
-          catchup50: false,
+          limit401k: 49000,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 8550,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         },
         "freelancer-1099": {
@@ -1889,10 +1903,11 @@
           workerType: "1099",
           grossIncome: 95000,
           current401k: 8000,
-          limit401k: 23500,
-          catchup50: false,
+          limit401k: 24500,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 4300,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         }
       };
@@ -1931,6 +1946,7 @@
         var medicareTax = seEarnings * 0.029;
         var addThreshold = ADDITIONAL_MEDICARE_THRESHOLD[filingStatus] || 200000;
         var addMedicare = Math.max(0, seEarnings - addThreshold) * 0.009;
+        if (seEarnings < 400) { ssTax = 0; medicareTax = 0; addMedicare = 0; }
         var totalSeTax = ssTax + medicareTax + addMedicare;
         var deductibleHalfSe = (ssTax + medicareTax) * 0.5;
         var employerCap = Math.min(
@@ -1957,28 +1973,21 @@
           : { seEarnings: 0, totalSeTax: 0, deductibleHalfSe: 0, soloEmployerCap: 0 };
 
         var maxAllowablePreTax = Math.max(0, gross - seInfo.deductibleHalfSe);
-        var total401k = Math.min(maxAllowablePreTax, clampNonNegative(params.current401k) + clampNonNegative(extra401kIncluded));
+        var total401k = Math.min(maxAllowablePreTax, clampNonNegative(params.limit401k) + getCatchupAmount(params), clampNonNegative(params.current401k) + clampNonNegative(extra401kIncluded));
         var remainingIncomeCap = Math.max(0, maxAllowablePreTax - total401k);
-        var totalAdditional = Math.min(remainingIncomeCap, clampNonNegative(extraPreTax));
+        var employerRoom = Math.min(seInfo.soloEmployerCap, Math.max(0, SOLO_401K_TOTAL_CAP - Math.min(total401k, clampNonNegative(params.limit401k))));
+        var isEmployer = params.additionalType === "solo-employer";
+        var additionalCap = isEmployer ? (is1099 ? employerRoom : 0) : remainingIncomeCap;
+        var totalAdditional = Math.min(remainingIncomeCap, additionalCap, clampNonNegative(extraPreTax));
 
         var agi = Math.max(0, gross - seInfo.deductibleHalfSe - total401k - totalAdditional);
         var preQbiTaxable = Math.max(0, agi - stdDed);
 
-        // Simplified Section 199A QBI deduction for 1099 filers
+        // shortcut: only the below-threshold QBI calculation is modeled; high-income business rules require a full return.
         var qbiDeduction = 0;
-        if (is1099 && preQbiTaxable > 0) {
-          var qbiBase = Math.max(0, gross - seInfo.deductibleHalfSe - total401k);
-          var rawQbi = 0.20 * Math.min(qbiBase, preQbiTaxable);
-          var qbiLimit = QBI_THRESHOLD[filing] || 201775;
-          var phaseRange = filing === "mfj" ? 100000 : 50000;
-          if (preQbiTaxable <= qbiLimit) {
-            qbiDeduction = rawQbi;
-          } else if (preQbiTaxable < qbiLimit + phaseRange) {
-            var factor = 1 - (preQbiTaxable - qbiLimit) / phaseRange;
-            qbiDeduction = rawQbi * Math.max(0, factor);
-          } else {
-            qbiDeduction = 0;
-          }
+        if (is1099 && preQbiTaxable > 0 && preQbiTaxable <= QBI_THRESHOLD[filing]) {
+          var qbiBase = Math.max(0, gross - seInfo.deductibleHalfSe - total401k - (isEmployer ? totalAdditional : 0));
+          qbiDeduction = 0.20 * Math.min(qbiBase, preQbiTaxable);
         }
 
         var fedTaxable = Math.max(0, preQbiTaxable - qbiDeduction);
@@ -1992,7 +2001,7 @@
           totalAdditional: totalAdditional,
           deductibleHalfSe: seInfo.deductibleHalfSe,
           seTax: seInfo.totalSeTax,
-          soloEmployerCap: seInfo.soloEmployerCap,
+          soloEmployerCap: employerRoom,
           stdDeduction: stdDed,
           qbiDeduction: qbiDeduction,
           agi: agi,
@@ -2007,9 +2016,14 @@
         };
       }
 
+      function getCatchupAmount(input) {
+        var amount = Number(input.catchupAmount);
+        return amount === CATCHUP_50_AMOUNT || amount === CATCHUP_60_63_AMOUNT ? amount : 0;
+      }
+
       function calculateTaxComparison(input) {
         var baseLimit = clampNonNegative(input.limit401k);
-        var effectiveLimit = baseLimit + (input.catchup50 ? CATCHUP_50_AMOUNT : 0);
+        var effectiveLimit = baseLimit + getCatchupAmount(input);
         var current401k = clampNonNegative(input.current401k);
         var remainingRoom = Math.max(0, effectiveLimit - current401k);
         var plannedExtra401k = input.maxRemaining401k ? remainingRoom : 0;
@@ -2025,6 +2039,7 @@
         var savingsRoi = actualAddedPreTax > 0 ? totalSavings / actualAddedPreTax : 0;
 
         return {
+          qbiSupported: input.workerType !== "1099" || Math.max(before.preQbiTaxable, after.preQbiTaxable) <= QBI_THRESHOLD[input.filingStatus],
           effectiveLimit: effectiveLimit,
           remainingRoom: remainingRoom,
           actualAddedPreTax: actualAddedPreTax,
@@ -2069,7 +2084,8 @@
         grossDisplay: document.getElementById("gross-display"),
         current401k: document.getElementById("current-401k"),
         limit401k: document.getElementById("limit-401k"),
-        catchup50: document.getElementById("catchup-50"),
+        catchupAmount: document.getElementById("catchup-amount"),
+        additionalType: document.getElementById("additional-type"),
         maxRemaining401k: document.getElementById("max-remaining-401k"),
         effectiveLimitVal: document.getElementById("effective-limit-val"),
         remainingRoomVal: document.getElementById("remaining-room-val"),
@@ -2194,7 +2210,8 @@
         els.grossSlider.value = Math.min(500000, Math.max(20000, state.grossIncome));
         els.current401k.value = state.current401k;
         els.limit401k.value = state.limit401k;
-        els.catchup50.checked = state.catchup50;
+        els.catchupAmount.value = state.catchupAmount;
+        els.additionalType.value = state.additionalType;
         els.maxRemaining401k.checked = state.maxRemaining401k;
         els.additionalPreTax.value = state.additionalPreTax;
         els.stateRate.value = state.stateRate.toFixed(1);
@@ -2204,6 +2221,7 @@
         var res = calculateTaxComparison(state);
         lastResult = res;
         var is1099 = state.workerType === "1099";
+        els.additionalType.querySelector('[value="solo-employer"]').disabled = !is1099;
 
         els.stdDedHint.textContent = "Std. deduction: " + fmtCurrency(STANDARD_DEDUCTION[state.filingStatus]);
         els.workerHint.textContent = is1099 ? "Schedule C net profit + SE tax" : "Payroll W-2 wages";
@@ -2293,6 +2311,14 @@
 
         els.tblTotalBefore.textContent = fmtCurrency(res.before.totalTax);
         els.tblTotalAfter.textContent = fmtCurrency(res.after.totalTax);
+        if (!res.qbiSupported) {
+          [els.outTotalSavings, els.outFedSavings, els.outRoi, els.outMarginal, els.outFedEff, els.outTotalEff,
+            els.barTaxableBeforeNum, els.barTaxableAfterNum, els.barTaxBeforeNum, els.barTaxAfterNum,
+            els.tblQbiBefore, els.tblQbiAfter, els.tblTaxableBefore, els.tblTaxableAfter,
+            els.tblFedBefore, els.tblFedAfter, els.tblTotalBefore, els.tblTotalAfter].forEach(function (el) { el.textContent = "—"; });
+          els.outSavingsSub.textContent = "High-income QBI rules require a full tax return. No federal or total savings estimate is shown for this scenario.";
+          els.outFedEffNote.textContent = "QBI outside supported range";
+        }
       }
 
       function showToast(msg) {
@@ -2337,6 +2363,7 @@
         btn.addEventListener("click", function () {
           clearActivePreset();
           state.workerType = btn.getAttribute("data-worker");
+          if (state.workerType !== "1099") state.additionalType = "personal";
           syncInputsFromState();
           render();
         });
@@ -2368,9 +2395,15 @@
         render();
       });
 
-      els.catchup50.addEventListener("change", function () {
+      els.catchupAmount.addEventListener("change", function () {
         clearActivePreset();
-        state.catchup50 = els.catchup50.checked;
+        state.catchupAmount = Number(els.catchupAmount.value);
+        render();
+      });
+
+      els.additionalType.addEventListener("change", function () {
+        clearActivePreset();
+        state.additionalType = els.additionalType.value;
         render();
       });
 
@@ -2390,6 +2423,8 @@
         chip.addEventListener("click", function () {
           clearActivePreset();
           state.additionalPreTax = clampNonNegative(chip.getAttribute("data-add-amt"));
+          state.additionalType = "personal";
+          els.additionalType.value = state.additionalType;
           els.additionalPreTax.value = state.additionalPreTax;
           render();
         });
@@ -2422,6 +2457,10 @@
           ? "Married Filing Jointly"
           : (state.filingStatus === "hoh" ? "Head of Household" : "Single");
         var workerLabel = state.workerType === "1099" ? "1099 Self-Employed" : "W-2 Employee";
+        if (!lastResult.qbiSupported) {
+          showToast("QBI outside supported range");
+          return;
+        }
         var summary = [
           "2026 US Year-End Tax Savings Estimate (CalcBench):",
           "- Profile: " + workerLabel + " | " + filingLabel + " | " + fmtCurrency(state.grossIncome) + " gross",
@@ -2466,7 +2505,7 @@
 <!-- I18N_RUNTIME_START -->
 <script data-i18n-runtime="true">
 (function(){
-  var CFG = {"lang":"ja","htmlLang":"ja","site":"us-tax-2026","canonicalUrl":"https://hwankatarinabluu.github.io/us-tax-2026/ja/","enUrl":"https://hwankatarinabluu.github.io/us-tax-2026/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"ja/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc"],"sharePrefix":"","copiedToast":"","phrases":[["This calculator provides simplified educational estimates for the 2026 US tax year using standard deductions, progressive federal brackets, a flat user-selected state rate, and simplified self-employment and Section 199A QBI estimates. It does not account for itemized deductions, Traditional IRA MAGI deductibility phaseouts, Net Investment Income Tax (NIIT), Alternative Minimum Tax (AMT), tax credits, or state-specific retirement conformity rules (such as California HSA treatment). Nothing on this page is tax, legal, or financial advice — consult a licensed CPA or Enrolled Agent before making year-end tax decisions.","本シミュレーターは標準控除・連邦累進税率・選択した州税率および簡易的な自営業税・QBI控除を用いた2026年米国税務の参考試算ツールです。項目別控除、IRAのMAGI制限、NIIT、AMT、税額控除、カリフォルニア州のHSA課税等の州固有規定や日米租税条約は考慮されません。税務・法務アドバイスではないため、最終判断は米国公認会計士（CPA）またはEAへご相談ください。"],["Employee pre-tax 401(k) deferrals must be withheld through payroll on or before December 31, 2026, so most W-2 employees need to update payroll elections 1 to 2 pay periods earlier. Traditional IRA and direct HSA contributions can generally be made up until the federal tax filing deadline in April 2027 (typically April 15), though payroll-deducted HSA contributions also avoid FICA taxes if completed before December 31.","従業員の税前401(k)給与天引き拠出は2026年12月31日以前の給与支払いで完了している必要があるため、多くのW-2会社員は1〜2給与サイクル前に人事ポータルで設定変更する必要があります。一方、Traditional IRAと直接拠出のHSAは通常2027年4月の確定申告期限（原則4月15日）まで拠出可能です（ただし給与天引きのHSAは12月31日までに完了するとFICA税も軽減できます）。"],["Pre-tax Solo 401(k), Traditional IRA, and HSA contributions reduce your federal and applicable state income tax, but they do not reduce the 15.3% self-employment (Social Security and Medicare) tax calculated on Schedule SE. Self-employed filers still receive an above-the-line deduction for half of their self-employment tax and may qualify for the Section 199A 20% Qualified Business Income (QBI) deduction.","税前Solo 401(k)・Traditional IRA・HSAへの拠出は連邦所得税および対象州税を軽減しますが、Schedule SEで計算される15.3%の自営業税（Social Security・Medicare税）自体は減額しません。なお、自営業者は自営業税の半額控除およびSection 199Aの20% QBI控除の対象となる場合があります。"],["Each pre-tax dollar you contribute reduces your taxable income from the top down at your highest marginal federal and state tax brackets. For example, a single filer in the 22% federal bracket and a 5% state tax bracket saves roughly $270 in combined income taxes for every $1,000 contributed, or $2,700 on $10,000 of remaining 401(k) room, unless the deduction crosses into a lower tax bracket.","税前拠出1ドルごとに、課税所得が最も高い連邦・州の限界税率区分から差し引かれます。たとえば連邦22%・州5%の独身納税者の場合、1,000ドル拠出するごとに約270ドル、残り枠10,000ドルを拠出すると約2,700ドルの節税になります（税率区分をまたぐ場合は段階的に計算されます）。"],["Some links on this page may be affiliate links. If you sign up or make a qualifying purchase through recommended partner links, CalcBench may earn a referral commission at no additional cost to you. Partner relationships never alter calculator math or results.","本ページの一部リンクにはアフィリエイトリンクが含まれる場合があります。リンク経由で登録・利用された場合、追加費用なしでCalcBenchに紹介料が支払われることがあります。提携関係が計算ロジックや結果に影響することはありません。"],["Estimate your 2026 federal marginal bracket, effective tax rate, and how much tax you can save by filling remaining pre-tax 401(k), Traditional IRA, Solo 401(k), and HSA room before deadlines close.","2026年の連邦限界税率・実効税率と、締切前に401(k)・Traditional IRA・Solo 401(k)・HSAの残り税前拠出枠を活用した場合の節税見込み額を試算します。"],["You have until the federal tax filing deadline to contribute to a 2026 Traditional IRA. Confirm IRS deductibility phaseouts if you or your spouse are covered by a workplace retirement plan.","2026年分のTraditional IRA拠出は連邦確定申告期限まで可能です。勤務先の退職制度に加入している場合は所得控除の段階縮小（MAGI上限）を確認してください。"],["Open your Solo 401(k) plan before Dec 31 for employee deferrals (sole proprietors have expanded SECURE 2.0 options for first-year setup), and review Q4 estimated payments due January 15.","従業員拠出を行う場合は12月31日前にSolo 401(k)を開設し（個人事業主は初年度にSECURE 2.0の特例あり）、1月15日締切のQ4予定納税額も確認しましょう。"],["Employee 401(k) contributions must be deducted from a paycheck dated on or before December 31. Update your HR portal 1–2 pay periods ahead so final paychecks capture your remaining","従業員の401(k)拠出は12月31日以前の給与明細から天引きされる必要があります。残り枠"],["Payroll HSA contributions before Dec 31 skip both income tax and 7.65% FICA tax. Direct bank-to-HSA contributions for 2026 remain open until the April 15 filing deadline.","12月31日前の給与天引きHSAは所得税に加え7.65%のFICA税も非課税になります。銀行からの直接拠出は4月15日の申告期限まで可能です。"],["Includes 15.3% SE tax (on 92.35% of net profit up to the Social Security cap), 50% SE tax deduction, and simplified 20% Section 199A QBI deduction.","15.3%自営業税（純利益の92.35%・社会保障上限まで）、自営業税の50%控除、簡易20% Section 199A QBI控除を含みます。"],["Practical tools to file accurately, park your tax reserve in a high-yield account, and simplify 1099 bookkeeping.","正確な確定申告、納税資金の高金利運用、国際送金、1099帳簿管理に役立つ定番ツール。"],["Key rules behind 2026 federal tax brackets, retirement deadlines, and 1099 self-employment deductions.","2026年連邦税率区分・拠出締切・1099自営業控除の基本ルール。"],["What is the deadline for 401(k), Traditional IRA, and HSA contributions for the 2026 tax year?","2026年税務年度の401(k)・Traditional IRA・HSAの拠出締切日はいつですか？"],["Different accounts have strict IRS cutoff dates. Check off each step as you complete it.","口座ごとに厳格なIRS締切日が異なります。完了したステップにチェックを入れましょう。"],["How much can I save by maxing out my remaining pre-tax 401(k) room before year-end?","年末までに401(k)の残り拠出枠を使い切るとどれくらい節税できますか？"],["Increase your remaining 401(k) or IRA/HSA contribution to unlock year-end savings.","401(k)やIRA/HSAの追加拠出額を入力すると年末節税額が表示されます。"],["Do 1099 Solo 401(k) contributions reduce both income tax and self-employment tax?","1099のSolo 401(k)拠出は所得税と自営業税（SE Tax）の両方を減らしますか？"],["Guided W-2, 1099 Schedule C, and retirement deduction filing with audit support.","W-2・1099 Schedule C・各種退職控除をガイド付きで申告できる定番ソフト。"],["Most payroll systems require deferral changes 1–2 pay cycles ahead of year-end.","多くの給与システムでは年末の1〜2給与サイクル前までに天引き変更が必要です。"],["Low-fee USD international wires and client invoice payments for remote workers.","米国⇄日本などの低手数料送金や外貨請求書受取に最適なマルチカレンシー口座。"],["Auto-track business expenses, mileage, and quarterly Schedule C tax estimates.","事業経費・走行距離・四半期Schedule C予定税額を自動で集計。"],["Earn competitive APY on your quarterly 1099 tax reserve or emergency cash.","四半期予定納税の積立資金や生活防衛資金を高いAPYで運用。"],["Runs locally in your browser — no financial data leaves your device","ブラウザ内で完結 — 財務データが外部へ送信されることはありません"],["2026 US Year-End 401(k), IRA \u0026 1099 Tax Savings Calculator","2026 米国 年末節税シミュレーター（401(k)・IRA・1099）"],["© 2026 CalcBench · 100% Client-Side Financial Calculators","© 2026 CalcBench · 100%ブラウザ完結の金融計算ツール"],["Could not copy automatically — please copy manually.","自動コピーできませんでした。手動でコピーしてください。"],["401(k) \u0026 HSA payroll/year-end moves before Dec 31:","12月31日前の401(k)・HSA年末アクション："],["Additional Traditional IRA / Solo 401(k) / HSA ($)","追加のTraditional IRA / Solo 401(k) / HSA（$）"],["2026 US Year-End Tax Savings Estimate (CalcBench):","2026年 米国年末節税シミュレーション（CalcBench）："],["1099 Freelancers: Solo 401(k) \u0026 Q4 Estimated Tax","1099フリーランス：Solo 401(k)とQ4予定納税"],["Adds $7,500 to your editable base 401(k) limit","基本401(k)上限に$7,500を加算します"],["Maximize Remaining 401(k) Room Before Dec 31","12月31日前に401(k)の残り枠を満額拠出する"],["Run your numbers (100% private in browser):","自分の条件で試算する（ブラウザ完結・データ送信なし）："],["Reset to W-2 Tech Worker ($110k) defaults.","W-2会社員（$110k）の初期値にリセットしました。"],["Fund Traditional IRA \u0026 Verify MAGI Limits","Traditional IRAへの拠出とMAGI上限確認"],["Increase 401(k) Payroll Deferral Early","401(k)給与天引き比率を早めに引き上げる"],["MFJ · $26k / $47k combined · 5% state","夫婦合算 · 合算$26k/$47k · 州税5%"],["Single · $12k 401(k) YTD · 5% state","独身 · 401(k)拠出済$12k · 州税5%"],["Single · SE tax + QBI + Solo 401(k)","独身 · 自営業税 + QBI + Solo 401(k)"],["Net Annual 1099 Business Profit ($)","年間1099事業純利益（$）"],["Plan Setup: Dec 31 · Q4 Est: Jan 15","口座開設：12/31 · Q4予定納税：1/15"],["Result summary copied to clipboard!","試算結果をクリップボードにコピーしました！"],["Optional State Income Tax Rate (%)","州所得税率（任意・%）"],["Additional IRA / Solo 401(k) / HSA","追加IRA / Solo 401(k) / HSA"],["Recommended US Tax \u0026 Finance Tools","米国在住者におすすめの税務・金融ツール"],["Dual-Income Household ($220k MFJ)","共働き世帯（$220k 夫婦合算）"],["Actionable Year-End Tax Checklist","年末節税アクションチェックリスト"],["Your 2026 Income \u0026 Contributions","2026年の収入と税前拠出額"],["Payroll: Dec 31 · Direct: Apr 15","給与天引き：12/31 · 直接拠出：4/15"],["Max Out Your HSA (HDHP Required)","HSA拠出枠を最大化する（HDHP加入要）"],["Estimated Tax Savings This Year","今年の節税見込み額"],["Before vs. After Year-End Moves","年末節税アクションの前後比較"],["Schedule C net profit + SE tax","Schedule C 純利益 + 自営業税"],["Before: Federal Taxable Income","対策前：連邦課税所得"],["Simplified QBI Deduction (20%)","簡易QBI控除（20%）"],["1099 Self-Employed Freelancer","1099 フリーランス・自営業"],["1099 Self-Employed Estimates:","1099 自営業試算の内訳："],["Est. Solo 401(k) Employer Cap","Solo 401(k) 事業主拠出上限（目安）"],["After: Federal Taxable Income","対策後：連邦課税所得"],["Estimated Self-Employment Tax","推定自営業税"],["Drops a full federal bracket","連邦税率区分が1段階下がります"],["Pre-Tax 401(k) Contributions","税前401(k)拠出"],["Estimated Federal Income Tax","推定連邦所得税"],["Before: Total Estimated Tax","対策前：推定総税額"],["Current Pre-Tax 401(k) ($)","現在の税前401(k)拠出額（$）"],["Age 50+ Catch-Up (+$7,500)","50歳以上キャッチアップ枠（+$7,500）"],["Deductible pre-tax add-ons","所得控除対象の税前追加拠出"],["After: Total Estimated Tax","対策後：推定総税額"],["Estimated State Income Tax","推定州所得税"],["Deadline: Dec 31 (Payroll)","締切：12月31日（給与天引き）"],["Frequently Asked Questions","よくある質問"],["Quick Presets — One Click","クイックプリセット（ワンクリック）"],["Deductible Half of SE Tax","自営業税の半額控除"],["Standard Deduction (2026)","標準控除（2026年）"],["FTC Affiliate Disclosure:","アフィリエイト開示事項："],["Est. Self-Employment Tax","推定自営業税（SE Tax）"],["Federal Marginal Bracket","連邦限界税率"],["Federal + State combined","連邦税 + 州税の合計"],["Deadline: April 15, 2027","締切：2027年4月15日"],["W-2 Tech Worker ($110k)","W-2 会社員・テック職（$110k）"],["Gross Annual Income ($)","年間総収入（$）"],["Effective 401(k) limit:","適用401(k)上限："],[") to your year-end plan","）を年末計画に追加します"],["Top federal tax bracket","適用される連邦限界税率"],["Educational Disclaimer:","免責事項（教育目的）："],["1099 Freelancer ($95k)","1099 フリーランス（$95k）"],["Married Filing Jointly","夫婦合算（MFJ）"],["Federal Effective Rate","連邦実効税率"],["Federal Taxable Income","連邦課税所得"],["Check Wise Transfers →","Wise送金を確認 →"],["2026 US Tax Calculator","米国節税 2026"],["401(k) Base Limit ($)","401(k) 基本拠出上限（$）"],["Adds remaining room (","残り枠（"],["2026 Reference Rates","2026年 参考税率"],["+$8,550 HSA (Family)","+$8,550 HSA（家族）"],["Current vs optimized","現状 vs 最適化後"],["After year-end moves","年末対策後"],["Federal + SE + State","連邦 + 自営業税 + 州税"],["Copy Result to Share","結果をコピーして共有"],["Explore Tax Filing →","確定申告ソフトを見る →"],["Compare HYSA Rates →","HYSA金利を比較 →"],["Japan vs Korea Trip","日韓旅行予算"],["Total Effective Tax","総実効税率"],["Total Estimated Tax","推定総税額"],["1099 Self-Employed","1099 自営業"],["+$4,300 HSA (Self)","+$4,300 HSA（単身）"],["Instant Tax Return","実質節税リターン率"],["Fed + State (+ SE)","連邦 + 州（+ 自営業税）"],["High-Yield Savings","高金利普通預金（HYSA）"],["AI Cost Calculator","AIコスト計算機"],["Head of Household","世帯主（HOH）"],["Payroll W-2 wages","W-2 給与所得"],["Try Bookkeeping →","帳簿ツールを試す →"],["Global Transfers","海外送金・多通貨口座"],["1099 Bookkeeping","1099帳簿・経費管理"],["Remaining room:","残り拠出枠："],["Federal Savings","連邦税の節税"],["Reset Defaults","初期値に戻す"],["Dec 31 Cutoff","12/31 締切"],["Filing Status","申告区分（Filing Status）"],["State Savings","州税の節税"],["Tax Line Item","税目・控除項目"],["CalcBench Hub","CalcBench ホーム"],["AI Cost Calc","AIコスト計算機"],["W-2 Employee","W-2 会社員"],["Current Path","現状のまま"],["Gross Income","年間総収入"],["2026 US Tax","米国節税 2026"],["Worker Type","所得・雇用形態"],["After Moves","年末対策後"],["Tax Filing","確定申告ソフト"],["Single","独身（Single）"],["room.","を使い切るため、1〜2給与サイクル前までにHRポータルを変更しましょう。"],["Hub","ホーム"]],"patterns":[["^Std\\. deduction: (\\$[0-9,]+)$","標準控除：$1"],["^(\\$[0-9,]+) / yr$","$1 / 年"],["^By adding (\\$[0-9,]+) in pre-tax contributions before deadlines\\.$","締切前に税前拠出を $1 追加した場合の見込み節税額です。"],["^Down from ([0-9.]+%)$","対策前 $1 から低下"],["- Profile: ([^|]+) \\| ([^|]+) \\| (\\$[0-9,]+) gross","- 条件：$1 | $2 | 総収入 $3"],["- Year-End Pre-Tax Moves: \\+(\\$[0-9,]+) -\u003e Est\\. Tax Savings: (\\$[0-9,]+) \\(Fed (\\$[0-9,]+) \\+ State (\\$[0-9,]+)\\)","- 年末税前拠出：+$1 → 推定節税額：$2（連邦 $3 + 州 $4）"],["- Federal Marginal Bracket: ([0-9]+%) \\| Effective Federal Rate: ([0-9.]+%)","- 連邦限界税率：$1 | 連邦実効税率：$2"]]};
+  var CFG = {"lang":"ja","htmlLang":"ja","site":"us-tax-2026","canonicalUrl":"https://hwankatarinabluu.github.io/us-tax-2026/ja/","enUrl":"https://hwankatarinabluu.github.io/us-tax-2026/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"ja/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc","saas-stack-calc"],"sharePrefix":"","copiedToast":"","phrases":[["This 2026 educational estimator uses base standard deductions, federal brackets, a flat assumed state rate, and one Schedule C business. QBI is modeled only at taxable income up to $201,750 (single/HOH) or $403,500 (joint); high-income QBI rules and the new minimum QBI deduction are excluded. W-2 payroll taxes, HSA payroll-tax savings, combined W-2/1099 income, age/blind and senior deductions, itemized deductions, IRA MAGI phaseouts, NIIT, AMT, credits and state-specific rules are excluded. IRA/HSA inputs must be eligible deductible amounts; no eligibility is inferred. Solo employer contributions share the $72,000 limit with regular employee deferrals, excluding catch-up. This is not tax, legal or financial advice; consult a licensed CPA or Enrolled Agent.","2026年の教育用試算です。基本標準控除・連邦税率・仮定した一律州税率・単一のSchedule C事業を使います。QBIは課税所得が独身／世帯主$201,750以下、夫婦合算$403,500以下の場合のみ計算し、高所得者のQBI規則と新しい最低QBI控除は含めません。W-2給与税・HSA給与税の節税・W-2と1099の混合所得・年齢／視覚障害の追加控除・高齢者控除・項目別控除・IRAのMAGI減額・NIIT・AMT・税額控除・州固有規則は対象外です。IRA/HSAは対象となる控除額を入力してください。適格性は判定しません。Solo事業主拠出は通常の従業員拠出と$72,000枠を共有し、キャッチアップは除きます。税務・法律・金融の助言ではありません。CPAまたはEnrolled Agentへご相談ください。"],["Eligible deductible Solo 401(k), Traditional IRA and direct HSA contributions can reduce federal income tax; Roth and nondeductible contributions do not. They do not reduce Schedule SE tax. The regular SE rate is 15.3% on 92.35% of profit until the Social Security wage cap; Medicare continues above that cap and Additional Medicare may apply. Half of regular SE tax is deductible. This tool models QBI only below the published income threshold and treats state tax as a flat assumption.","対象となる控除可能なSolo 401(k)・Traditional IRA・直接HSA拠出は連邦所得税を減らせます。Rothと控除対象外拠出は減らせません。Schedule SE税は減りません。通常の自営業税率15.3%は利益の92.35%に社会保障税上限まで適用し、その上もMedicare税が続き、追加Medicare税がかかる場合があります。通常SE税の半額は控除対象です。本ツールは所得基準額以下のみQBIを試算し、州税は一律の仮定とします。"],["Enter only a verified deductible amount, not Roth or nondeductible IRA contributions. Chips are full-year limits, not your remaining room. IRA: $7,500, or $8,600 at age 50+. HSA: $4,400 self / $8,750 family, plus $1,000 at age 55+ if eligible. Subtract contributions already made, including employer HSA deposits. Eligibility, coverage months, MAGI phaseouts and IRA/HSA limits are not checked automatically. Solo employer mode assumes no Roth contributions and one business owner.","確認済みの控除対象額のみ入力し、Rothや控除対象外IRA拠出は含めません。ボタンの額は年間上限であり残り枠ではありません。IRAは$7,500、50歳以上は$8,600です。HSAは単身$4,400／家族$8,750で、対象となる55歳以上はさらに$1,000です。雇用主のHSA拠出を含む拠出済み額を差し引きます。加入資格・加入月数・MAGIによる減額・IRA/HSA上限は自動確認しません。Solo事業主モードはRoth拠出なし・事業主1人を前提とします。"],["Employee pre-tax 401(k) deferrals must be withheld through payroll on or before December 31, 2026, so most W-2 employees need to update payroll elections 1 to 2 pay periods earlier. Traditional IRA and direct HSA contributions can generally be made up until the federal tax filing deadline in April 2027 (typically April 15), though payroll-deducted HSA contributions also avoid FICA taxes if completed before December 31.","従業員の税前401(k)給与天引き拠出は2026年12月31日以前の給与支払いで完了している必要があるため、多くのW-2会社員は1〜2給与サイクル前に人事ポータルで設定変更する必要があります。一方、Traditional IRAと直接拠出のHSAは通常2027年4月の確定申告期限（原則4月15日）まで拠出可能です（ただし給与天引きのHSAは12月31日までに完了するとFICA税も軽減できます）。"],["Each pre-tax dollar you contribute reduces your taxable income from the top down at your highest marginal federal and state tax brackets. For example, a single filer in the 22% federal bracket and a 5% state tax bracket saves roughly $270 in combined income taxes for every $1,000 contributed, or $2,700 on $10,000 of remaining 401(k) room, unless the deduction crosses into a lower tax bracket.","税前拠出1ドルごとに、課税所得が最も高い連邦・州の限界税率区分から差し引かれます。たとえば連邦22%・州5%の独身納税者の場合、1,000ドル拠出するごとに約270ドル、残り枠10,000ドルを拠出すると約2,700ドルの節税になります（税率区分をまたぐ場合は段階的に計算されます）。"],["Use age at year-end. For 2026, catch-up generally must be Roth if 2025 FICA wages from the plan sponsor exceeded $150,000. Roth catch-up gives no current deduction; select None. Joint presets combine two $24,500 base limits; this selector adds one eligible person's catch-up.","年末時点の年齢を使います。2025年に当該プランの雇用主から受けたFICA対象給与が$150,000を超える場合、2026年のキャッチアップは原則Roth拠出が必要です。当年の控除はないため「なし」を選びます。夫婦合算プリセットは2人分の基本枠$24,500を合算し、この選択欄では対象者1人分を加算します。"],["SE tax uses 92.35% of profit: 12.4% Social Security up to $184,500 plus 2.9% Medicare, with 0.9% Additional Medicare above its threshold. Half of regular SE tax is deductible. Simplified 20% QBI applies only below the income threshold; above it, no QBI deduction is modeled.","自営業税は利益の92.35%を基礎とし、$184,500までの社会保障税12.4%と上限のないMedicare税2.9%を計算します。所定の基準額を超えると追加Medicare税0.9%も適用します。通常の自営業税の半額は控除対象です。簡易20% QBI控除は所得基準額以下のみ計算し、超える場合はQBI控除を計算しません。"],["Some links on this page may be affiliate links. If you sign up or make a qualifying purchase through recommended partner links, CalcBench may earn a referral commission at no additional cost to you. Partner relationships never alter calculator math or results.","本ページの一部リンクにはアフィリエイトリンクが含まれる場合があります。リンク経由で登録・利用された場合、追加費用なしでCalcBenchに紹介料が支払われることがあります。提携関係が計算ロジックや結果に影響することはありません。"],["Eligible employer cafeteria-plan HSA contributions can avoid income and payroll taxes. This tool models direct deductible HSA contributions and excludes payroll-tax savings. Direct 2026 contributions are generally due April 15, 2027.","対象となる雇用主カフェテリアプラン経由のHSA拠出は所得税・給与税を免除できる場合があります。このツールは控除対象の直接HSA拠出を試算し、給与税の節税効果は含めません。2026年分の直接拠出は原則2027年4月15日までです。"],["Estimate your 2026 federal marginal bracket, effective tax rate, and how much tax you can save by filling remaining pre-tax 401(k), Traditional IRA, Solo 401(k), and HSA room before deadlines close.","2026年の連邦限界税率・実効税率と、締切前に401(k)・Traditional IRA・Solo 401(k)・HSAの残り税前拠出枠を活用した場合の節税見込み額を試算します。"],["You have until the federal tax filing deadline to contribute to a 2026 Traditional IRA. Confirm IRS deductibility phaseouts if you or your spouse are covered by a workplace retirement plan.","2026年分のTraditional IRA拠出は連邦確定申告期限まで可能です。勤務先の退職制度に加入している場合は所得控除の段階縮小（MAGI上限）を確認してください。"],["Open your Solo 401(k) plan before Dec 31 for employee deferrals (sole proprietors have expanded SECURE 2.0 options for first-year setup), and review Q4 estimated payments due January 15.","従業員拠出を行う場合は12月31日前にSolo 401(k)を開設し（個人事業主は初年度にSECURE 2.0の特例あり）、1月15日締切のQ4予定納税額も確認しましょう。"],["Employee 401(k) contributions must be deducted from a paycheck dated on or before December 31. Update your HR portal 1–2 pay periods ahead so final paychecks capture your remaining","従業員の401(k)拠出は12月31日以前の給与明細から天引きされる必要があります。残り枠"],["Enter pre-tax contributions only. Roth contributions use the same employee limit; subtract them from the editable base limit. Do not include employer matching contributions here.","税前拠出のみ入力してください。Roth拠出は同じ従業員枠を使うため、編集可能な基本枠から差し引きます。雇用主のマッチング拠出は含めません。"],["Practical tools to file accurately, park your tax reserve in a high-yield account, and simplify 1099 bookkeeping.","正確な確定申告、納税資金の高金利運用、国際送金、1099帳簿管理に役立つ定番ツール。"],["High-income QBI rules require a full tax return. No federal or total savings estimate is shown for this scenario.","高所得者のQBI規則には確定申告全体の計算が必要です。この条件では連邦税・合計節税額を表示しません。"],["Key rules behind 2026 federal tax brackets, retirement deadlines, and 1099 self-employment deductions.","2026年連邦税率区分・拠出締切・1099自営業控除の基本ルール。"],["What is the deadline for 401(k), Traditional IRA, and HSA contributions for the 2026 tax year?","2026年税務年度の401(k)・Traditional IRA・HSAの拠出締切日はいつですか？"],["Different accounts have strict IRS cutoff dates. Check off each step as you complete it.","口座ごとに厳格なIRS締切日が異なります。完了したステップにチェックを入れましょう。"],["How much can I save by maxing out my remaining pre-tax 401(k) room before year-end?","年末までに401(k)の残り拠出枠を使い切るとどれくらい節税できますか？"],["Increase your remaining 401(k) or IRA/HSA contribution to unlock year-end savings.","401(k)やIRA/HSAの追加拠出額を入力すると年末節税額が表示されます。"],["Do 1099 Solo 401(k) contributions reduce both income tax and self-employment tax?","1099のSolo 401(k)拠出は所得税と自営業税（SE Tax）の両方を減らしますか？"],["Guided W-2, 1099 Schedule C, and retirement deduction filing with audit support.","W-2・1099 Schedule C・各種退職控除をガイド付きで申告できる定番ソフト。"],["Most payroll systems require deferral changes 1–2 pay cycles ahead of year-end.","多くの給与システムでは年末の1〜2給与サイクル前までに天引き変更が必要です。"],["Low-fee USD international wires and client invoice payments for remote workers.","米国⇄日本などの低手数料送金や外貨請求書受取に最適なマルチカレンシー口座。"],["Auto-track business expenses, mileage, and quarterly Schedule C tax estimates.","事業経費・走行距離・四半期Schedule C予定税額を自動で集計。"],["Earn competitive APY on your quarterly 1099 tax reserve or emergency cash.","四半期予定納税の積立資金や生活防衛資金を高いAPYで運用。"],["IRS Rev. Proc. 2025-32: brackets, standard deduction and QBI thresholds","IRS Rev. Proc. 2025-32：税率区分・標準控除・QBI基準額"],["Runs locally in your browser — no financial data leaves your device","ブラウザ内で完結 — 財務データが外部へ送信されることはありません"],["2026 US Year-End 401(k), IRA \u0026 1099 Tax Savings Calculator","2026 米国 年末節税シミュレーター（401(k)・IRA・1099）"],["© 2026 CalcBench · 100% Client-Side Financial Calculators","© 2026 CalcBench · 100%ブラウザ完結の金融計算ツール"],["IRS Notice 2025-67: retirement limits and Roth catch-up","IRS Notice 2025-67：退職拠出上限・Rothキャッチアップ"],["Could not copy automatically — please copy manually.","自動コピーできませんでした。手動でコピーしてください。"],["401(k) \u0026 HSA payroll/year-end moves before Dec 31:","12月31日前の401(k)・HSA年末アクション："],["Additional Traditional IRA / Solo 401(k) / HSA ($)","追加のTraditional IRA / Solo 401(k) / HSA（$）"],["2026 US Year-End Tax Savings Estimate (CalcBench):","2026年 米国年末節税シミュレーション（CalcBench）："],["1099 Freelancers: Solo 401(k) \u0026 Q4 Estimated Tax","1099フリーランス：Solo 401(k)とQ4予定納税"],["Maximize Remaining 401(k) Room Before Dec 31","12月31日前に401(k)の残り枠を満額拠出する"],["Run your numbers (100% private in browser):","自分の条件で試算する（ブラウザ完結・データ送信なし）："],["Reset to W-2 Tech Worker ($110k) defaults.","W-2会社員（$110k）の初期値にリセットしました。"],["Fund Traditional IRA \u0026 Verify MAGI Limits","Traditional IRAへの拠出とMAGI上限確認"],["IRS Publication 590-A: IRA deductibility","IRS Publication 590-A：IRA控除要件"],["Increase 401(k) Payroll Deferral Early","401(k)給与天引き比率を早めに引き上げる"],["Eligible Pre-Tax Catch-Up (One Person)","税前キャッチアップ対象枠（1人分）"],["MFJ · $26k / $47k combined · 5% state","夫婦合算 · 合算$26k/$47k · 州税5%"],["IRS Publication 969: HSA eligibility","IRS Publication 969：HSA加入資格"],["Single · $12k 401(k) YTD · 5% state","独身 · 401(k)拠出済$12k · 州税5%"],["Single · SE tax + QBI + Solo 401(k)","独身 · 自営業税 + QBI + Solo 401(k)"],["Net Annual 1099 Business Profit ($)","年間1099事業純利益（$）"],["Plan Setup: Dec 31 · Q4 Est: Jan 15","口座開設：12/31 · Q4予定納税：1/15"],["Result summary copied to clipboard!","試算結果をクリップボードにコピーしました！"],["SSA: 2026 Social Security wage base","SSA：2026年社会保障税の賃金上限"],["Optional State Income Tax Rate (%)","州所得税率（任意・%）"],["Additional IRA / Solo 401(k) / HSA","追加IRA / Solo 401(k) / HSA"],["Recommended US Tax \u0026 Finance Tools","米国在住者におすすめの税務・金融ツール"],["IRS Rev. Proc. 2025-19: HSA limits","IRS Rev. Proc. 2025-19：HSA上限"],["Dual-Income Household ($220k MFJ)","共働き世帯（$220k 夫婦合算）"],["Actionable Year-End Tax Checklist","年末節税アクションチェックリスト"],["Your 2026 Income \u0026 Contributions","2026年の収入と税前拠出額"],["Payroll: Dec 31 · Direct: Apr 15","給与天引き：12/31 · 直接拠出：4/15"],["Max Out Your HSA (HDHP Required)","HSA拠出枠を最大化する（HDHP加入要）"],["Solo 401(k) employer (1099 only)","Solo 401(k)事業主拠出（1099のみ）"],["Estimated Tax Savings This Year","今年の節税見込み額"],["Before vs. After Year-End Moves","年末節税アクションの前後比較"],["Schedule C net profit + SE tax","Schedule C 純利益 + 自営業税"],["Before: Federal Taxable Income","対策前：連邦課税所得"],["Simplified QBI Deduction (20%)","簡易QBI控除（20%）"],["1099 Self-Employed Freelancer","1099 フリーランス・自営業"],["1099 Self-Employed Estimates:","1099 自営業試算の内訳："],["Est. Solo 401(k) Employer Cap","Solo 401(k) 事業主拠出上限（目安）"],["After: Federal Taxable Income","対策後：連邦課税所得"],["Estimated Self-Employment Tax","推定自営業税"],["None / Roth catch-up required","なし／Rothでの拠出が必須"],["Drops a full federal bracket","連邦税率区分が1段階下がります"],["Pre-Tax 401(k) Contributions","税前401(k)拠出"],["Estimated Federal Income Tax","推定連邦所得税"],["Before: Total Estimated Tax","対策前：推定総税額"],["Deductible IRA / direct HSA","控除対象IRA／HSA直接拠出"],["QBI outside supported range","QBIが試算対象範囲外です"],["Verified December 10, 2026.","2026年12月10日確認。"],["Current Pre-Tax 401(k) ($)","現在の税前401(k)拠出額（$）"],["Deductible pre-tax add-ons","所得控除対象の税前追加拠出"],["After: Total Estimated Tax","対策後：推定総税額"],["Estimated State Income Tax","推定州所得税"],["Deadline: Dec 31 (Payroll)","締切：12月31日（給与天引き）"],["Frequently Asked Questions","よくある質問"],["Quick Presets — One Click","クイックプリセット（ワンクリック）"],["Deductible Half of SE Tax","自営業税の半額控除"],["Standard Deduction (2026)","標準控除（2026年）"],["FTC Affiliate Disclosure:","アフィリエイト開示事項："],["Age 50–59 or 64+: +$8,000","50〜59歳または64歳以上：+$8,000"],["Additional Deduction Type","追加控除の種類"],["Official 2026 tax sources","2026年税務の公式資料"],["Est. Self-Employment Tax","推定自営業税（SE Tax）"],["Federal Marginal Bracket","連邦限界税率"],["Federal + State combined","連邦税 + 州税の合計"],["Deadline: April 15, 2027","締切：2027年4月15日"],["W-2 Tech Worker ($110k)","W-2 会社員・テック職（$110k）"],["Gross Annual Income ($)","年間総収入（$）"],["Effective 401(k) limit:","適用401(k)上限："],[") to your year-end plan","）を年末計画に追加します"],["Top federal tax bracket","適用される連邦限界税率"],["Educational Disclaimer:","免責事項（教育目的）："],["1099 Freelancer ($95k)","1099 フリーランス（$95k）"],["Married Filing Jointly","夫婦合算（MFJ）"],["Federal Effective Rate","連邦実効税率"],["Federal Taxable Income","連邦課税所得"],["Check Wise Transfers →","Wise送金を確認 →"],["2026 US Tax Calculator","米国節税 2026"],["Official 2026 Sources:","2026年の公式資料："],["401(k) Base Limit ($)","401(k) 基本拠出上限（$）"],["Adds remaining room (","残り枠（"],["2026 Reference Rates","2026年 参考税率"],["+$8,750 HSA (Family)","+$8,750 HSA（家族）"],["Current vs optimized","現状 vs 最適化後"],["After year-end moves","年末対策後"],["Federal + SE + State","連邦 + 自営業税 + 州税"],["Copy Result to Share","結果をコピーして共有"],["Explore Tax Filing →","確定申告ソフトを見る →"],["Compare HYSA Rates →","HYSA金利を比較 →"],["Japan vs Korea Trip","日韓旅行予算"],["Total Effective Tax","総実効税率"],["Total Estimated Tax","推定総税額"],["Age 60–63: +$11,250","60〜63歳：+$11,250"],["1099 Self-Employed","1099 自営業"],["+$4,400 HSA (Self)","+$4,400 HSA（単身）"],["Instant Tax Return","実質節税リターン率"],["Fed + State (+ SE)","連邦 + 州（+ 自営業税）"],["High-Yield Savings","高金利普通預金（HYSA）"],["AI Cost Calculator","AIコスト計算機"],["Head of Household","世帯主（HOH）"],["Payroll W-2 wages","W-2 給与所得"],["Try Bookkeeping →","帳簿ツールを試す →"],["Global Transfers","海外送金・多通貨口座"],["1099 Bookkeeping","1099帳簿・経費管理"],["Remaining room:","残り拠出枠："],["Federal Savings","連邦税の節税"],["Reset Defaults","初期値に戻す"],["Dec 31 Cutoff","12/31 締切"],["Filing Status","申告区分"],["State Savings","州税の節税"],["Tax Line Item","税目・控除項目"],["CalcBench Hub","CalcBench ホーム"],["AI Cost Calc","AIコスト計算機"],["W-2 Employee","W-2 会社員"],["Current Path","現状のまま"],["Gross Income","年間総収入"],["2026 US Tax","米国節税 2026"],["Worker Type","所得・雇用形態"],["After Moves","年末対策後"],["Tax Filing","確定申告ソフト"],["SaaS Audit","SaaS監査"],["Single","独身"],["room.","を使い切るため、1〜2給与サイクル前までにHRポータルを変更しましょう。"],["Hub","ホーム"]],"patterns":[["^Std\\. deduction: (\\$[0-9,]+)$","標準控除：$1"],["^(\\$[0-9,]+) / yr$","$1 / 年"],["^By adding (\\$[0-9,]+) in pre-tax contributions before deadlines\\.$","締切前に税前拠出を $1 追加した場合の見込み節税額です。"],["^Down from ([0-9.]+%)$","対策前 $1 から低下"],["- Profile: ([^|]+) \\| ([^|]+) \\| (\\$[0-9,]+) gross","- 条件：$1 | $2 | 総収入 $3"],["- Year-End Pre-Tax Moves: \\+(\\$[0-9,]+) -\u003e Est\\. Tax Savings: (\\$[0-9,]+) \\(Fed (\\$[0-9,]+) \\+ State (\\$[0-9,]+)\\)","- 年末税前拠出：+$1 → 推定節税額：$2（連邦 $3 + 州 $4）"],["- Federal Marginal Bracket: ([0-9]+%) \\| Effective Federal Rate: ([0-9.]+%)","- 連邦限界税率：$1 | 連邦実効税率：$2"]]};
   window.__CALCBENCH_I18N__ = CFG;
   var compiledPatterns = (CFG.patterns || []).map(function(p){ return [new RegExp(p[0], p[2] || 'g'), p[1]]; });
   function translateString(str) {

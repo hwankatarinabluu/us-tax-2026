@@ -64,7 +64,7 @@
       "name": "¿Los aportes al Solo 401(k) 1099 reducen tanto el impuesto sobre la renta como el impuesto de trabajador independiente (SE)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Los aportes antes de impuestos a Solo 401(k), IRA Tradicional y HSA reducen tu impuesto federal y estatal sobre la renta, pero no reducen el impuesto de autoempleo del 15.3% (Seguro Social y Medicare) del Schedule SE. Aun así, puedes deducir la mitad del impuesto SE y potencialmente calificar a la deducción QBI del 20% (Sección 199A)."
+        "text": "Los aportes deducibles elegibles a Solo 401(k), IRA Tradicional y HSA directa pueden reducir el impuesto federal; Roth y los no deducibles no lo reducen. No reducen Schedule SE. La tasa SE regular del 15.3% aplica al 92.35% de la ganancia hasta el tope del Seguro Social; Medicare continúa sobre el tope y puede aplicar Medicare adicional. La mitad del SE regular es deducible. La herramienta solo modela QBI hasta el umbral publicado y usa una tasa estatal supuesta."
       }
     },
     {
@@ -1399,7 +1399,7 @@
           </div>
 
           <div id="self-emp-panel" class="self-emp-box hidden" aria-live="polite">
-            <div><strong>Estimaciones para 1099 independiente:</strong> Incluye impuesto SE del 15.3% (sobre 92.35% de la ganancia neta hasta el tope del Seguro Social), deducción del 50% del SE y deducción QBI simplificada del 20% (Sección 199A).</div>
+            <div><strong>Estimaciones para 1099 independiente:</strong> El impuesto SE usa el 92.35% de la ganancia: Seguro Social del 12.4% hasta $184,500 y Medicare del 2.9%, más Medicare adicional del 0.9% sobre su umbral. La mitad del SE regular es deducible. El QBI simplificado del 20% solo se modela hasta el umbral de ingresos; por encima no se calcula.</div>
             <div class="self-emp-grid">
               <div class="self-emp-metric">
                 <span class="self-emp-metric-label">Impuesto SE estimado</span>
@@ -1444,28 +1444,29 @@
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
-                <input type="number" id="limit-401k" class="num-input" min="0" max="100000" step="500" value="23500">
+                <input type="number" id="limit-401k" class="num-input" min="0" max="100000" step="500" value="24500">
               </div>
             </div>
           </div>
 
           <div class="room-pill-row">
-            <span>Límite efectivo 401(k): <strong class="tabular" id="effective-limit-val">$23,500</strong></span>
-            <span>Cupo disponible: <strong class="room-val tabular" id="remaining-room-val">$11,500</strong></span>
+            <span>Límite efectivo 401(k): <strong class="tabular" id="effective-limit-val">$24,500</strong></span>
+            <span>Cupo disponible: <strong class="room-val tabular" id="remaining-room-val">$12,500</strong></span>
           </div>
 
-          <label class="toggle-row" for="catchup-50">
-            <span class="toggle-text">
-              <span class="toggle-title">Adicional edad 50+ (+$7,500)</span>
-              <span class="toggle-sub">Suma $7,500 a tu límite base editable de 401(k)</span>
-            </span>
-            <input type="checkbox" id="catchup-50">
-          </label>
+          <div class="field-row"><label class="field-label" for="catchup-amount">Aporte adicional deducible (una persona)</label></div>
+          <select id="catchup-amount" class="num-input" aria-describedby="catchup-hint">
+            <option value="0">Ninguno / adicional Roth obligatorio</option>
+            <option value="8000">Edad 50–59 o 64+: +$8,000</option>
+            <option value="11250">Edad 60–63: +$11,250</option>
+          </select>
+          <p class="field-hint" id="catchup-hint">Usa la edad al cierre del año. Si el salario FICA de 2025 del empleador del plan superó $150,000, el adicional de 2026 generalmente debe ser Roth. No da deducción actual: selecciona Ninguno. El ejemplo conjunto suma dos límites base de $24,500; este selector añade el adicional de una persona elegible.</p>
+          <p class="field-hint">Ingresa solo aportes antes de impuestos. Los aportes Roth comparten el límite del empleado: réstalos del límite base editable. No incluyas aportes equivalentes del empleador aquí.</p>
 
           <label class="toggle-row" for="max-remaining-401k">
             <span class="toggle-text">
               <span class="toggle-title">Maximizar el cupo restante del 401(k) antes del 31 dic</span>
-              <span class="toggle-sub">Añade el cupo restante (<span id="remaining-inline-val" class="tabular">$11,500</span>) a tu plan de fin de año</span>
+              <span class="toggle-sub">Añade el cupo restante (<span id="remaining-inline-val" class="tabular">$12,500</span>) a tu plan de fin de año</span>
             </span>
             <input type="checkbox" id="max-remaining-401k" checked>
           </label>
@@ -1479,13 +1480,19 @@
           </div>
           <div class="input-wrap">
             <span class="input-prefix">$</span>
-            <input type="number" id="additional-pretax" class="num-input" min="0" max="100000" step="250" value="4300">
+            <input type="number" id="additional-pretax" class="num-input" min="0" max="100000" step="250" value="0">
           </div>
+          <div class="field-row"><label class="field-label" for="additional-type">Tipo de deducción adicional</label></div>
+          <select id="additional-type" class="num-input" aria-describedby="additional-hint">
+            <option value="personal">IRA deducible / HSA directa</option>
+            <option value="solo-employer">Solo 401(k) del empleador (solo 1099)</option>
+          </select>
+          <p class="field-hint" id="additional-hint">Ingresa solo el monto deducible confirmado, sin Roth ni IRA no deducible. Los botones muestran límites anuales, no tu cupo restante. IRA: $7,500, o $8,600 desde los 50 años. HSA: $4,400 individual / $8,750 familiar, más $1,000 desde los 55 si cumples los requisitos. Resta lo ya aportado, incluidos depósitos HSA del empleador. No se comprueban automáticamente elegibilidad, meses de cobertura, reducción por MAGI ni límites IRA/HSA. El modo Solo del empleador supone un propietario y ningún aporte Roth.</p>
           <div class="quick-chips" aria-label="Quick contribution amounts">
             <button type="button" class="chip-btn" data-add-amt="0">$0</button>
-            <button type="button" class="chip-btn" data-add-amt="4300">+$4,300 HSA (Individual)</button>
-            <button type="button" class="chip-btn" data-add-amt="7000">+$7,000 IRA</button>
-            <button type="button" class="chip-btn" data-add-amt="8550">+$8,550 HSA (Familiar)</button>
+            <button type="button" class="chip-btn" data-add-amt="4400">+$4,400 HSA (Individual)</button>
+            <button type="button" class="chip-btn" data-add-amt="7500">+$7,500 IRA</button>
+            <button type="button" class="chip-btn" data-add-amt="8750">+$8,750 HSA (Familiar)</button>
           </div>
         </div>
 
@@ -1682,7 +1689,7 @@
           <div>
             <span class="deadline-tag deadline-urgent">Límite: 31 dic (Nómina)</span>
             <h3 class="check-title">Sube tu aporte 401(k) por nómina con tiempo</h3>
-            <p class="check-desc">Los aportes al 401(k) deben descontarse en una nómina fechada el 31 de diciembre o antes. Actualiza tu portal de RR. HH. 1–2 ciclos antes para cubrir tu cupo restante de <strong class="tabular" id="chk-room-text">$11,500</strong> .</p>
+            <p class="check-desc">Los aportes al 401(k) deben descontarse en una nómina fechada el 31 de diciembre o antes. Actualiza tu portal de RR. HH. 1–2 ciclos antes para cubrir tu cupo restante de <strong class="tabular" id="chk-room-text">$12,500</strong> .</p>
           </div>
         </label>
 
@@ -1691,7 +1698,7 @@
           <div>
             <span class="deadline-tag deadline-urgent">Nómina: 31 dic · Directo: 15 abr</span>
             <h3 class="check-title">Completa tu HSA (requiere plan HDHP)</h3>
-            <p class="check-desc">Los aportes a HSA por nómina antes del 31 de diciembre evitan el impuesto sobre la renta y el 7.65% de FICA. Los aportes bancarios directos siguen abiertos hasta el 15 de abril.</p>
+            <p class="check-desc">Los aportes HSA elegibles mediante un plan de cafetería del empleador pueden evitar impuestos sobre la renta y la nómina. Esta herramienta modela aportes HSA directos deducibles y excluye ahorros de nómina. Los aportes directos de 2026 generalmente vencen el 15 de abril de 2027.</p>
           </div>
         </label>
 
@@ -1735,7 +1742,7 @@
         </details>
         <details class="faq-item">
           <summary>¿Los aportes al Solo 401(k) 1099 reducen tanto el impuesto sobre la renta como el impuesto de trabajador independiente (SE)?</summary>
-          <p>Los aportes antes de impuestos a Solo 401(k), IRA Tradicional y HSA reducen tu impuesto federal y estatal sobre la renta, pero no reducen el impuesto de autoempleo del 15.3% (Seguro Social y Medicare) del Schedule SE. Aun así, puedes deducir la mitad del impuesto SE y potencialmente calificar a la deducción QBI del 20% (Sección 199A).</p>
+          <p>Los aportes deducibles elegibles a Solo 401(k), IRA Tradicional y HSA directa pueden reducir el impuesto federal; Roth y los no deducibles no lo reducen. No reducen Schedule SE. La tasa SE regular del 15.3% aplica al 92.35% de la ganancia hasta el tope del Seguro Social; Medicare continúa sobre el tope y puede aplicar Medicare adicional. La mitad del SE regular es deducible. La herramienta solo modela QBI hasta el umbral publicado y usa una tasa estatal supuesta.</p>
         </details>
         <details class="faq-item">
           <summary>¿Cuánto puedo ahorrar al completar el cupo restante de mi 401(k) antes de fin de año?</summary>
@@ -1746,8 +1753,12 @@
 
     <!-- Educational Disclaimer & FTC Affiliate Disclosure -->
     <section class="disclosure-box" aria-label="Disclosures and Disclaimer">
-      <p><strong>Aviso educativo:</strong> Esta calculadora ofrece estimaciones educativas simplificadas para el año fiscal EE. UU. 2026 usando deducciones estándar, tramos federales progresivos, tasa estatal plana y cálculos simplificados de autoempleo y QBI. No contempla deducciones detalladas, límites MAGI de IRA, NIIT, AMT, créditos fiscales ni reglas estatales especiales (como HSA en California). No constituye asesoría fiscal ni legal; consulta a un CPA o Enrolled Agent.</p>
+      <p><strong>Aviso educativo:</strong> Estimación educativa de 2026 con deducciones estándar base, tramos federales, una tasa estatal supuesta y un negocio Schedule C. Solo se modela QBI hasta un ingreso gravable de $201,750 (soltero/jefe de hogar) o $403,500 (conjunto); se excluyen reglas QBI para ingresos altos y la nueva deducción mínima. Se excluyen impuestos de nómina W-2, ahorro de nómina HSA, ingresos mixtos W-2/1099, deducciones por edad/ceguera y para mayores, deducciones detalladas, reducción IRA por MAGI, NIIT, AMT, créditos y reglas estatales específicas. Los montos IRA/HSA deben ser elegibles y deducibles; no se infiere elegibilidad. Los aportes Solo del empleador comparten el límite de $72,000 con los aportes regulares del empleado, sin adicionales por edad. No es asesoramiento fiscal, legal ni financiero; consulta a un CPA o Enrolled Agent.</p>
       <p><strong>Divulgación de afiliados (FTC):</strong> Algunos enlaces en esta página pueden ser de afiliados. Si te registras o realizas una compra calificada mediante ellos, CalcBench puede ganar una comisión sin costo adicional para ti. Las alianzas nunca alteran las fórmulas ni resultados.</p>
+    </section>
+
+    <section class="disclosure-box" aria-label="Fuentes fiscales oficiales de 2026">
+      <p><strong>Fuentes oficiales de 2026:</strong> Verificado el 10 de diciembre de 2026. <a href="https://www.irs.gov/irb/2025-45_IRB">IRS Rev. Proc. 2025-32: tramos, deducción estándar y umbrales QBI</a>; <a href="https://www.irs.gov/irb/2025-49_IRB">IRS Notice 2025-67: límites de retiro y adicional Roth</a>; <a href="https://www.irs.gov/irb/2025-21_IRB">IRS Rev. Proc. 2025-19: límites HSA</a>; <a href="https://www.ssa.gov/oact/cola/cbb.html">SSA: base salarial del Seguro Social 2026</a>; <a href="https://www.irs.gov/publications/p590a">IRS Publication 590-A: deducibilidad IRA</a>; <a href="https://www.irs.gov/publications/p969">IRS Publication 969: elegibilidad HSA</a>.</p>
     </section>
 
     <!-- Footer -->
@@ -1807,9 +1818,10 @@
       "use strict";
 
       var CANONICAL_URL = "https://hwankatarinabluu.github.io/us-tax-2026/";
-      var CATCHUP_50_AMOUNT = 7500;
+      var CATCHUP_50_AMOUNT = 8000;
+      var CATCHUP_60_63_AMOUNT = 11250;
       var SS_WAGE_BASE_2026 = 184500;
-      var SOLO_401K_TOTAL_CAP = 70000;
+      var SOLO_401K_TOTAL_CAP = 72000;
 
       // 2026 Federal Standard Deductions (reference inflation-adjusted schedule)
       var STANDARD_DEDUCTION = {
@@ -1850,8 +1862,8 @@
       };
 
       var QBI_THRESHOLD = {
-        single: 201775,
-        mfj: 403550,
+        single: 201750,
+        mfj: 403500,
         hoh: 201750
       };
 
@@ -1867,10 +1879,11 @@
           workerType: "w2",
           grossIncome: 110000,
           current401k: 12000,
-          limit401k: 23500,
-          catchup50: false,
+          limit401k: 24500,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 4300,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         },
         "dual-mfj": {
@@ -1878,10 +1891,11 @@
           workerType: "w2",
           grossIncome: 220000,
           current401k: 26000,
-          limit401k: 47000,
-          catchup50: false,
+          limit401k: 49000,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 8550,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         },
         "freelancer-1099": {
@@ -1889,10 +1903,11 @@
           workerType: "1099",
           grossIncome: 95000,
           current401k: 8000,
-          limit401k: 23500,
-          catchup50: false,
+          limit401k: 24500,
+          catchupAmount: 0,
           maxRemaining401k: true,
-          additionalPreTax: 4300,
+          additionalPreTax: 0,
+          additionalType: "personal",
           stateRate: 5.0
         }
       };
@@ -1931,6 +1946,7 @@
         var medicareTax = seEarnings * 0.029;
         var addThreshold = ADDITIONAL_MEDICARE_THRESHOLD[filingStatus] || 200000;
         var addMedicare = Math.max(0, seEarnings - addThreshold) * 0.009;
+        if (seEarnings < 400) { ssTax = 0; medicareTax = 0; addMedicare = 0; }
         var totalSeTax = ssTax + medicareTax + addMedicare;
         var deductibleHalfSe = (ssTax + medicareTax) * 0.5;
         var employerCap = Math.min(
@@ -1957,28 +1973,21 @@
           : { seEarnings: 0, totalSeTax: 0, deductibleHalfSe: 0, soloEmployerCap: 0 };
 
         var maxAllowablePreTax = Math.max(0, gross - seInfo.deductibleHalfSe);
-        var total401k = Math.min(maxAllowablePreTax, clampNonNegative(params.current401k) + clampNonNegative(extra401kIncluded));
+        var total401k = Math.min(maxAllowablePreTax, clampNonNegative(params.limit401k) + getCatchupAmount(params), clampNonNegative(params.current401k) + clampNonNegative(extra401kIncluded));
         var remainingIncomeCap = Math.max(0, maxAllowablePreTax - total401k);
-        var totalAdditional = Math.min(remainingIncomeCap, clampNonNegative(extraPreTax));
+        var employerRoom = Math.min(seInfo.soloEmployerCap, Math.max(0, SOLO_401K_TOTAL_CAP - Math.min(total401k, clampNonNegative(params.limit401k))));
+        var isEmployer = params.additionalType === "solo-employer";
+        var additionalCap = isEmployer ? (is1099 ? employerRoom : 0) : remainingIncomeCap;
+        var totalAdditional = Math.min(remainingIncomeCap, additionalCap, clampNonNegative(extraPreTax));
 
         var agi = Math.max(0, gross - seInfo.deductibleHalfSe - total401k - totalAdditional);
         var preQbiTaxable = Math.max(0, agi - stdDed);
 
-        // Simplified Section 199A QBI deduction for 1099 filers
+        // shortcut: only the below-threshold QBI calculation is modeled; high-income business rules require a full return.
         var qbiDeduction = 0;
-        if (is1099 && preQbiTaxable > 0) {
-          var qbiBase = Math.max(0, gross - seInfo.deductibleHalfSe - total401k);
-          var rawQbi = 0.20 * Math.min(qbiBase, preQbiTaxable);
-          var qbiLimit = QBI_THRESHOLD[filing] || 201775;
-          var phaseRange = filing === "mfj" ? 100000 : 50000;
-          if (preQbiTaxable <= qbiLimit) {
-            qbiDeduction = rawQbi;
-          } else if (preQbiTaxable < qbiLimit + phaseRange) {
-            var factor = 1 - (preQbiTaxable - qbiLimit) / phaseRange;
-            qbiDeduction = rawQbi * Math.max(0, factor);
-          } else {
-            qbiDeduction = 0;
-          }
+        if (is1099 && preQbiTaxable > 0 && preQbiTaxable <= QBI_THRESHOLD[filing]) {
+          var qbiBase = Math.max(0, gross - seInfo.deductibleHalfSe - total401k - (isEmployer ? totalAdditional : 0));
+          qbiDeduction = 0.20 * Math.min(qbiBase, preQbiTaxable);
         }
 
         var fedTaxable = Math.max(0, preQbiTaxable - qbiDeduction);
@@ -1992,7 +2001,7 @@
           totalAdditional: totalAdditional,
           deductibleHalfSe: seInfo.deductibleHalfSe,
           seTax: seInfo.totalSeTax,
-          soloEmployerCap: seInfo.soloEmployerCap,
+          soloEmployerCap: employerRoom,
           stdDeduction: stdDed,
           qbiDeduction: qbiDeduction,
           agi: agi,
@@ -2007,9 +2016,14 @@
         };
       }
 
+      function getCatchupAmount(input) {
+        var amount = Number(input.catchupAmount);
+        return amount === CATCHUP_50_AMOUNT || amount === CATCHUP_60_63_AMOUNT ? amount : 0;
+      }
+
       function calculateTaxComparison(input) {
         var baseLimit = clampNonNegative(input.limit401k);
-        var effectiveLimit = baseLimit + (input.catchup50 ? CATCHUP_50_AMOUNT : 0);
+        var effectiveLimit = baseLimit + getCatchupAmount(input);
         var current401k = clampNonNegative(input.current401k);
         var remainingRoom = Math.max(0, effectiveLimit - current401k);
         var plannedExtra401k = input.maxRemaining401k ? remainingRoom : 0;
@@ -2025,6 +2039,7 @@
         var savingsRoi = actualAddedPreTax > 0 ? totalSavings / actualAddedPreTax : 0;
 
         return {
+          qbiSupported: input.workerType !== "1099" || Math.max(before.preQbiTaxable, after.preQbiTaxable) <= QBI_THRESHOLD[input.filingStatus],
           effectiveLimit: effectiveLimit,
           remainingRoom: remainingRoom,
           actualAddedPreTax: actualAddedPreTax,
@@ -2069,7 +2084,8 @@
         grossDisplay: document.getElementById("gross-display"),
         current401k: document.getElementById("current-401k"),
         limit401k: document.getElementById("limit-401k"),
-        catchup50: document.getElementById("catchup-50"),
+        catchupAmount: document.getElementById("catchup-amount"),
+        additionalType: document.getElementById("additional-type"),
         maxRemaining401k: document.getElementById("max-remaining-401k"),
         effectiveLimitVal: document.getElementById("effective-limit-val"),
         remainingRoomVal: document.getElementById("remaining-room-val"),
@@ -2194,7 +2210,8 @@
         els.grossSlider.value = Math.min(500000, Math.max(20000, state.grossIncome));
         els.current401k.value = state.current401k;
         els.limit401k.value = state.limit401k;
-        els.catchup50.checked = state.catchup50;
+        els.catchupAmount.value = state.catchupAmount;
+        els.additionalType.value = state.additionalType;
         els.maxRemaining401k.checked = state.maxRemaining401k;
         els.additionalPreTax.value = state.additionalPreTax;
         els.stateRate.value = state.stateRate.toFixed(1);
@@ -2204,6 +2221,7 @@
         var res = calculateTaxComparison(state);
         lastResult = res;
         var is1099 = state.workerType === "1099";
+        els.additionalType.querySelector('[value="solo-employer"]').disabled = !is1099;
 
         els.stdDedHint.textContent = "Std. deduction: " + fmtCurrency(STANDARD_DEDUCTION[state.filingStatus]);
         els.workerHint.textContent = is1099 ? "Schedule C net profit + SE tax" : "Payroll W-2 wages";
@@ -2293,6 +2311,14 @@
 
         els.tblTotalBefore.textContent = fmtCurrency(res.before.totalTax);
         els.tblTotalAfter.textContent = fmtCurrency(res.after.totalTax);
+        if (!res.qbiSupported) {
+          [els.outTotalSavings, els.outFedSavings, els.outRoi, els.outMarginal, els.outFedEff, els.outTotalEff,
+            els.barTaxableBeforeNum, els.barTaxableAfterNum, els.barTaxBeforeNum, els.barTaxAfterNum,
+            els.tblQbiBefore, els.tblQbiAfter, els.tblTaxableBefore, els.tblTaxableAfter,
+            els.tblFedBefore, els.tblFedAfter, els.tblTotalBefore, els.tblTotalAfter].forEach(function (el) { el.textContent = "—"; });
+          els.outSavingsSub.textContent = "High-income QBI rules require a full tax return. No federal or total savings estimate is shown for this scenario.";
+          els.outFedEffNote.textContent = "QBI outside supported range";
+        }
       }
 
       function showToast(msg) {
@@ -2337,6 +2363,7 @@
         btn.addEventListener("click", function () {
           clearActivePreset();
           state.workerType = btn.getAttribute("data-worker");
+          if (state.workerType !== "1099") state.additionalType = "personal";
           syncInputsFromState();
           render();
         });
@@ -2368,9 +2395,15 @@
         render();
       });
 
-      els.catchup50.addEventListener("change", function () {
+      els.catchupAmount.addEventListener("change", function () {
         clearActivePreset();
-        state.catchup50 = els.catchup50.checked;
+        state.catchupAmount = Number(els.catchupAmount.value);
+        render();
+      });
+
+      els.additionalType.addEventListener("change", function () {
+        clearActivePreset();
+        state.additionalType = els.additionalType.value;
         render();
       });
 
@@ -2390,6 +2423,8 @@
         chip.addEventListener("click", function () {
           clearActivePreset();
           state.additionalPreTax = clampNonNegative(chip.getAttribute("data-add-amt"));
+          state.additionalType = "personal";
+          els.additionalType.value = state.additionalType;
           els.additionalPreTax.value = state.additionalPreTax;
           render();
         });
@@ -2422,6 +2457,10 @@
           ? "Married Filing Jointly"
           : (state.filingStatus === "hoh" ? "Head of Household" : "Single");
         var workerLabel = state.workerType === "1099" ? "1099 Self-Employed" : "W-2 Employee";
+        if (!lastResult.qbiSupported) {
+          showToast("QBI outside supported range");
+          return;
+        }
         var summary = [
           "2026 US Year-End Tax Savings Estimate (CalcBench):",
           "- Profile: " + workerLabel + " | " + filingLabel + " | " + fmtCurrency(state.grossIncome) + " gross",
@@ -2466,7 +2505,7 @@
 <!-- I18N_RUNTIME_START -->
 <script data-i18n-runtime="true">
 (function(){
-  var CFG = {"lang":"es-419","htmlLang":"es-419","site":"us-tax-2026","canonicalUrl":"https://hwankatarinabluu.github.io/us-tax-2026/es-419/","enUrl":"https://hwankatarinabluu.github.io/us-tax-2026/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"es-419/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc"],"sharePrefix":"","copiedToast":"","phrases":[["This calculator provides simplified educational estimates for the 2026 US tax year using standard deductions, progressive federal brackets, a flat user-selected state rate, and simplified self-employment and Section 199A QBI estimates. It does not account for itemized deductions, Traditional IRA MAGI deductibility phaseouts, Net Investment Income Tax (NIIT), Alternative Minimum Tax (AMT), tax credits, or state-specific retirement conformity rules (such as California HSA treatment). Nothing on this page is tax, legal, or financial advice — consult a licensed CPA or Enrolled Agent before making year-end tax decisions.","Esta calculadora ofrece estimaciones educativas simplificadas para el año fiscal EE. UU. 2026 usando deducciones estándar, tramos federales progresivos, tasa estatal plana y cálculos simplificados de autoempleo y QBI. No contempla deducciones detalladas, límites MAGI de IRA, NIIT, AMT, créditos fiscales ni reglas estatales especiales (como HSA en California). No constituye asesoría fiscal ni legal; consulta a un CPA o Enrolled Agent."],["Employee pre-tax 401(k) deferrals must be withheld through payroll on or before December 31, 2026, so most W-2 employees need to update payroll elections 1 to 2 pay periods earlier. Traditional IRA and direct HSA contributions can generally be made up until the federal tax filing deadline in April 2027 (typically April 15), though payroll-deducted HSA contributions also avoid FICA taxes if completed before December 31.","Los aportes de empleados al 401(k) deben retenerse en nómina el 31 de diciembre de 2026 o antes, por lo que conviene actualizar las elecciones en RR. HH. 1 o 2 períodos de pago antes. Los aportes a una IRA Tradicional y aportes directos a HSA suelen aceptarse hasta la fecha límite fiscal de abril de 2027 (generalmente 15 de abril), aunque el HSA por nómina antes del 31 de diciembre también evita impuestos FICA."],["Pre-tax Solo 401(k), Traditional IRA, and HSA contributions reduce your federal and applicable state income tax, but they do not reduce the 15.3% self-employment (Social Security and Medicare) tax calculated on Schedule SE. Self-employed filers still receive an above-the-line deduction for half of their self-employment tax and may qualify for the Section 199A 20% Qualified Business Income (QBI) deduction.","Los aportes antes de impuestos a Solo 401(k), IRA Tradicional y HSA reducen tu impuesto federal y estatal sobre la renta, pero no reducen el impuesto de autoempleo del 15.3% (Seguro Social y Medicare) del Schedule SE. Aun así, puedes deducir la mitad del impuesto SE y potencialmente calificar a la deducción QBI del 20% (Sección 199A)."],["Each pre-tax dollar you contribute reduces your taxable income from the top down at your highest marginal federal and state tax brackets. For example, a single filer in the 22% federal bracket and a 5% state tax bracket saves roughly $270 in combined income taxes for every $1,000 contributed, or $2,700 on $10,000 of remaining 401(k) room, unless the deduction crosses into a lower tax bracket.","Cada dólar aportado antes de impuestos reduce tu ingreso gravable desde tu tramo marginal federal y estatal más alto. Por ejemplo, un declarante soltero en el tramo federal del 22% y estatal del 5% ahorra aproximadamente $270 por cada $1,000 aportados, o $2,700 sobre $10,000, salvo que la deducción baje a un tramo inferior."],["Some links on this page may be affiliate links. If you sign up or make a qualifying purchase through recommended partner links, CalcBench may earn a referral commission at no additional cost to you. Partner relationships never alter calculator math or results.","Algunos enlaces en esta página pueden ser de afiliados. Si te registras o realizas una compra calificada mediante ellos, CalcBench puede ganar una comisión sin costo adicional para ti. Las alianzas nunca alteran las fórmulas ni resultados."],["Estimate your 2026 federal marginal bracket, effective tax rate, and how much tax you can save by filling remaining pre-tax 401(k), Traditional IRA, Solo 401(k), and HSA room before deadlines close.","Estima tu tramo marginal federal 2026, tasa efectiva y cuánto puedes ahorrar al completar tus aportes antes de impuestos a 401(k), IRA Tradicional, Solo 401(k) y HSA antes del cierre."],["You have until the federal tax filing deadline to contribute to a 2026 Traditional IRA. Confirm IRS deductibility phaseouts if you or your spouse are covered by a workplace retirement plan.","Tienes hasta la fecha límite federal para aportar a tu IRA Tradicional 2026. Confirma los límites de deducibilidad MAGI si tú o tu cónyuge tienen plan de retiro laboral."],["Open your Solo 401(k) plan before Dec 31 for employee deferrals (sole proprietors have expanded SECURE 2.0 options for first-year setup), and review Q4 estimated payments due January 15.","Abre tu Solo 401(k) antes del 31 de diciembre para aportes de empleado (hay opciones SECURE 2.0 en el primer año) y revisa el pago estimado del 4.º trimestre que vence el 15 de enero."],["Employee 401(k) contributions must be deducted from a paycheck dated on or before December 31. Update your HR portal 1–2 pay periods ahead so final paychecks capture your remaining","Los aportes al 401(k) deben descontarse en una nómina fechada el 31 de diciembre o antes. Actualiza tu portal de RR. HH. 1–2 ciclos antes para cubrir tu cupo restante de"],["Payroll HSA contributions before Dec 31 skip both income tax and 7.65% FICA tax. Direct bank-to-HSA contributions for 2026 remain open until the April 15 filing deadline.","Los aportes a HSA por nómina antes del 31 de diciembre evitan el impuesto sobre la renta y el 7.65% de FICA. Los aportes bancarios directos siguen abiertos hasta el 15 de abril."],["Includes 15.3% SE tax (on 92.35% of net profit up to the Social Security cap), 50% SE tax deduction, and simplified 20% Section 199A QBI deduction.","Incluye impuesto SE del 15.3% (sobre 92.35% de la ganancia neta hasta el tope del Seguro Social), deducción del 50% del SE y deducción QBI simplificada del 20% (Sección 199A)."],["Practical tools to file accurately, park your tax reserve in a high-yield account, and simplify 1099 bookkeeping.","Herramientas prácticas para declarar con precisión, rentabilizar tu reserva fiscal y ordenar tu contabilidad 1099."],["Key rules behind 2026 federal tax brackets, retirement deadlines, and 1099 self-employment deductions.","Reglas clave sobre tramos federales 2026, fechas límite de retiro y deducciones 1099."],["What is the deadline for 401(k), Traditional IRA, and HSA contributions for the 2026 tax year?","¿Cuál es la fecha límite para aportes al 401(k), IRA Tradicional y HSA del año fiscal 2026?"],["Different accounts have strict IRS cutoff dates. Check off each step as you complete it.","Cada cuenta tiene fechas límite estrictas del IRS. Marca cada paso al completarlo."],["How much can I save by maxing out my remaining pre-tax 401(k) room before year-end?","¿Cuánto puedo ahorrar al completar el cupo restante de mi 401(k) antes de fin de año?"],["Increase your remaining 401(k) or IRA/HSA contribution to unlock year-end savings.","Aumenta tu aporte restante a 401(k) o IRA/HSA para calcular tu ahorro fiscal."],["Do 1099 Solo 401(k) contributions reduce both income tax and self-employment tax?","¿Los aportes al Solo 401(k) 1099 reducen tanto el impuesto sobre la renta como el impuesto de trabajador independiente (SE)?"],["Guided W-2, 1099 Schedule C, and retirement deduction filing with audit support.","Declaración guiada para W-2, 1099 Schedule C y deducciones de retiro con soporte."],["Most payroll systems require deferral changes 1–2 pay cycles ahead of year-end.","La mayoría de los sistemas de nómina exigen cambios 1–2 ciclos de pago antes de fin de año."],["Low-fee USD international wires and client invoice payments for remote workers.","Transferencias internacionales en USD con bajas comisiones para trabajadores remotos."],["Auto-track business expenses, mileage, and quarterly Schedule C tax estimates.","Registra automáticamente gastos, millaje y estimaciones trimestrales Schedule C."],["Earn competitive APY on your quarterly 1099 tax reserve or emergency cash.","Genera un APY competitivo sobre tu reserva fiscal trimestral o fondo de emergencia."],["Runs locally in your browser — no financial data leaves your device","Funciona localmente en tu navegador — ningún dato financiero sale de tu dispositivo"],["2026 US Year-End 401(k), IRA \u0026 1099 Tax Savings Calculator","Calculadora de Ahorro Fiscal EE. UU. 2026 (401(k), IRA y 1099)"],["© 2026 CalcBench · 100% Client-Side Financial Calculators","© 2026 CalcBench · Calculadoras financieras 100% en navegador"],["Could not copy automatically — please copy manually.","No se pudo copiar automáticamente — copia manualmente."],["401(k) \u0026 HSA payroll/year-end moves before Dec 31:","Ajustes de nómina 401(k) y HSA antes del 31 de diciembre:"],["Additional Traditional IRA / Solo 401(k) / HSA ($)","IRA Tradicional / Solo 401(k) / HSA adicional ($)"],["2026 US Year-End Tax Savings Estimate (CalcBench):","Estimación de Ahorro Fiscal EE. UU. 2026 (CalcBench):"],["1099 Freelancers: Solo 401(k) \u0026 Q4 Estimated Tax","Freelancers 1099: Solo 401(k) y pago estimado Q4"],["Adds $7,500 to your editable base 401(k) limit","Suma $7,500 a tu límite base editable de 401(k)"],["Maximize Remaining 401(k) Room Before Dec 31","Maximizar el cupo restante del 401(k) antes del 31 dic"],["Run your numbers (100% private in browser):","Calcula tus cifras (100% privado en tu navegador):"],["Reset to W-2 Tech Worker ($110k) defaults.","Restablecido a Empleado Tech W-2 ($110k)."],["Fund Traditional IRA \u0026 Verify MAGI Limits","Aporta a tu IRA Tradicional y verifica límites MAGI"],["Increase 401(k) Payroll Deferral Early","Sube tu aporte 401(k) por nómina con tiempo"],["MFJ · $26k / $47k combined · 5% state","MFJ · $26k / $47k combinados · 5% estatal"],["Single · $12k 401(k) YTD · 5% state","Soltero · $12k 401(k) YTD · 5% estatal"],["Single · SE tax + QBI + Solo 401(k)","Soltero · Impuesto SE + QBI + Solo 401(k)"],["Net Annual 1099 Business Profit ($)","Ganancia neta anual 1099 ($)"],["Plan Setup: Dec 31 · Q4 Est: Jan 15","Apertura: 31 dic · Pago Q4: 15 ene"],["Result summary copied to clipboard!","¡Resumen copiado al portapapeles!"],["Optional State Income Tax Rate (%)","Tasa de impuesto estatal opcional (%)"],["Additional IRA / Solo 401(k) / HSA","IRA / Solo 401(k) / HSA adicional"],["Recommended US Tax \u0026 Finance Tools","Herramientas recomendadas de impuestos y finanzas EE. UU."],["Dual-Income Household ($220k MFJ)","Hogar dos ingresos ($220k MFJ)"],["Actionable Year-End Tax Checklist","Lista de acciones fiscales de fin de año"],["Your 2026 Income \u0026 Contributions","Tus ingresos y aportes 2026"],["Payroll: Dec 31 · Direct: Apr 15","Nómina: 31 dic · Directo: 15 abr"],["Max Out Your HSA (HDHP Required)","Completa tu HSA (requiere plan HDHP)"],["Estimated Tax Savings This Year","Ahorro fiscal estimado este año"],["Before vs. After Year-End Moves","Antes vs. después de ajustes de fin de año"],["Schedule C net profit + SE tax","Ganancia neta Schedule C + impuesto SE"],["Before: Federal Taxable Income","Antes: Ingreso gravable federal"],["Simplified QBI Deduction (20%)","Deducción QBI simplificada (20%)"],["1099 Self-Employed Freelancer","Freelancer / Independiente 1099"],["1099 Self-Employed Estimates:","Estimaciones para 1099 independiente:"],["Est. Solo 401(k) Employer Cap","Tope empleador Solo 401(k)"],["After: Federal Taxable Income","Después: Ingreso gravable federal"],["Estimated Self-Employment Tax","Impuesto de autoempleo estimado"],["Drops a full federal bracket","Baja un tramo federal completo"],["Pre-Tax 401(k) Contributions","Aportes 401(k) antes de impuestos"],["Estimated Federal Income Tax","Impuesto federal estimado"],["Before: Total Estimated Tax","Antes: Impuesto total estimado"],["Current Pre-Tax 401(k) ($)","401(k) antes de impuestos actual ($)"],["Age 50+ Catch-Up (+$7,500)","Adicional edad 50+ (+$7,500)"],["Deductible pre-tax add-ons","Aportes deducibles adicionales"],["After: Total Estimated Tax","Después: Impuesto total estimado"],["Estimated State Income Tax","Impuesto estatal estimado"],["Deadline: Dec 31 (Payroll)","Límite: 31 dic (Nómina)"],["Frequently Asked Questions","Preguntas frecuentes"],["Quick Presets — One Click","Perfiles rápidos — Un clic"],["Deductible Half of SE Tax","Mitad deducible del impuesto SE"],["Standard Deduction (2026)","Deducción estándar (2026)"],["FTC Affiliate Disclosure:","Divulgación de afiliados (FTC):"],["Est. Self-Employment Tax","Impuesto SE estimado"],["Federal Marginal Bracket","Tramo marginal federal"],["Federal + State combined","Federal + Estatal combinado"],["Deadline: April 15, 2027","Límite: 15 de abril de 2027"],["W-2 Tech Worker ($110k)","Empleado Tech W-2 ($110k)"],["Gross Annual Income ($)","Ingreso anual bruto ($)"],["Effective 401(k) limit:","Límite efectivo 401(k):"],[") to your year-end plan",") a tu plan de fin de año"],["Top federal tax bracket","Tramo fiscal federal máximo"],["Educational Disclaimer:","Aviso educativo:"],["1099 Freelancer ($95k)","Freelancer 1099 ($95k)"],["Married Filing Jointly","Casado/a conjunta (MFJ)"],["Federal Effective Rate","Tasa federal efectiva"],["Federal Taxable Income","Ingreso gravable federal"],["Check Wise Transfers →","Ver transferencias Wise →"],["2026 US Tax Calculator","Impuestos EE. UU. 2026"],["401(k) Base Limit ($)","Límite base 401(k) ($)"],["Adds remaining room (","Añade el cupo restante ("],["2026 Reference Rates","Tasas de referencia 2026"],["+$8,550 HSA (Family)","+$8,550 HSA (Familiar)"],["Current vs optimized","Actual vs optimizado"],["After year-end moves","Tras ajustes de fin de año"],["Federal + SE + State","Federal + SE + Estatal"],["Copy Result to Share","Copiar resultado para compartir"],["Explore Tax Filing →","Ver software fiscal →"],["Compare HYSA Rates →","Comparar tasas HYSA →"],["Japan vs Korea Trip","Viaje Japón vs Corea"],["Total Effective Tax","Impuesto efectivo total"],["Total Estimated Tax","Impuesto total estimado"],["1099 Self-Employed","Independiente 1099"],["+$4,300 HSA (Self)","+$4,300 HSA (Individual)"],["Instant Tax Return","Retorno fiscal inmediato"],["Fed + State (+ SE)","Federal + Estatal (+ SE)"],["High-Yield Savings","Ahorro de alto rendimiento"],["AI Cost Calculator","Calculadora de IA"],["Head of Household","Cabeza de familia (HOH)"],["Payroll W-2 wages","Salario en nómina W-2"],["Try Bookkeeping →","Probar contabilidad →"],["Global Transfers","Transferencias globales"],["1099 Bookkeeping","Contabilidad 1099"],["Remaining room:","Cupo disponible:"],["Federal Savings","Ahorro federal"],["Reset Defaults","Restablecer valores"],["Dec 31 Cutoff","Límite 31 dic"],["Filing Status","Estado civil fiscal"],["State Savings","Ahorro estatal"],["Tax Line Item","Concepto fiscal"],["CalcBench Hub","Inicio CalcBench"],["AI Cost Calc","Costo IA"],["W-2 Employee","Empleado W-2"],["Current Path","Situación actual"],["Gross Income","Ingreso bruto"],["2026 US Tax","Impuestos EE. UU. 2026"],["Worker Type","Tipo de trabajador"],["After Moves","Tras aportes"],["Tax Filing","Declaración de impuestos"],["Single","Soltero/a"],["room.","."],["Hub","Inicio"]],"patterns":[["^Std\\. deduction: (\\$[0-9,]+)$","Deducción estándar: $1"],["^(\\$[0-9,]+) / yr$","$1 / año"],["^By adding (\\$[0-9,]+) in pre-tax contributions before deadlines\\.$","Al añadir $1 en aportes antes de impuestos antes del cierre."],["^Down from ([0-9.]+%)$","Bajó desde $1"],["- Profile: ([^|]+) \\| ([^|]+) \\| (\\$[0-9,]+) gross","- Perfil: $1 | $2 | $3 bruto"],["- Year-End Pre-Tax Moves: \\+(\\$[0-9,]+) -\u003e Est\\. Tax Savings: (\\$[0-9,]+) \\(Fed (\\$[0-9,]+) \\+ State (\\$[0-9,]+)\\)","- Aportes fin de año: +$1 -\u003e Ahorro est.: $2 (Fed $3 + Estatal $4)"],["- Federal Marginal Bracket: ([0-9]+%) \\| Effective Federal Rate: ([0-9.]+%)","- Tramo marginal federal: $1 | Tasa federal efectiva: $2"]]};
+  var CFG = {"lang":"es-419","htmlLang":"es-419","site":"us-tax-2026","canonicalUrl":"https://hwankatarinabluu.github.io/us-tax-2026/es-419/","enUrl":"https://hwankatarinabluu.github.io/us-tax-2026/","baseOrigin":"https://hwankatarinabluu.github.io","pathPrefix":"es-419/","siteSlugs":["calcbench","ai-cost-calc","us-tax-2026","japan-korea-trip-calc","saas-stack-calc"],"sharePrefix":"","copiedToast":"","phrases":[["This 2026 educational estimator uses base standard deductions, federal brackets, a flat assumed state rate, and one Schedule C business. QBI is modeled only at taxable income up to $201,750 (single/HOH) or $403,500 (joint); high-income QBI rules and the new minimum QBI deduction are excluded. W-2 payroll taxes, HSA payroll-tax savings, combined W-2/1099 income, age/blind and senior deductions, itemized deductions, IRA MAGI phaseouts, NIIT, AMT, credits and state-specific rules are excluded. IRA/HSA inputs must be eligible deductible amounts; no eligibility is inferred. Solo employer contributions share the $72,000 limit with regular employee deferrals, excluding catch-up. This is not tax, legal or financial advice; consult a licensed CPA or Enrolled Agent.","Estimación educativa de 2026 con deducciones estándar base, tramos federales, una tasa estatal supuesta y un negocio Schedule C. Solo se modela QBI hasta un ingreso gravable de $201,750 (soltero/jefe de hogar) o $403,500 (conjunto); se excluyen reglas QBI para ingresos altos y la nueva deducción mínima. Se excluyen impuestos de nómina W-2, ahorro de nómina HSA, ingresos mixtos W-2/1099, deducciones por edad/ceguera y para mayores, deducciones detalladas, reducción IRA por MAGI, NIIT, AMT, créditos y reglas estatales específicas. Los montos IRA/HSA deben ser elegibles y deducibles; no se infiere elegibilidad. Los aportes Solo del empleador comparten el límite de $72,000 con los aportes regulares del empleado, sin adicionales por edad. No es asesoramiento fiscal, legal ni financiero; consulta a un CPA o Enrolled Agent."],["Eligible deductible Solo 401(k), Traditional IRA and direct HSA contributions can reduce federal income tax; Roth and nondeductible contributions do not. They do not reduce Schedule SE tax. The regular SE rate is 15.3% on 92.35% of profit until the Social Security wage cap; Medicare continues above that cap and Additional Medicare may apply. Half of regular SE tax is deductible. This tool models QBI only below the published income threshold and treats state tax as a flat assumption.","Los aportes deducibles elegibles a Solo 401(k), IRA Tradicional y HSA directa pueden reducir el impuesto federal; Roth y los no deducibles no lo reducen. No reducen Schedule SE. La tasa SE regular del 15.3% aplica al 92.35% de la ganancia hasta el tope del Seguro Social; Medicare continúa sobre el tope y puede aplicar Medicare adicional. La mitad del SE regular es deducible. La herramienta solo modela QBI hasta el umbral publicado y usa una tasa estatal supuesta."],["Enter only a verified deductible amount, not Roth or nondeductible IRA contributions. Chips are full-year limits, not your remaining room. IRA: $7,500, or $8,600 at age 50+. HSA: $4,400 self / $8,750 family, plus $1,000 at age 55+ if eligible. Subtract contributions already made, including employer HSA deposits. Eligibility, coverage months, MAGI phaseouts and IRA/HSA limits are not checked automatically. Solo employer mode assumes no Roth contributions and one business owner.","Ingresa solo el monto deducible confirmado, sin Roth ni IRA no deducible. Los botones muestran límites anuales, no tu cupo restante. IRA: $7,500, o $8,600 desde los 50 años. HSA: $4,400 individual / $8,750 familiar, más $1,000 desde los 55 si cumples los requisitos. Resta lo ya aportado, incluidos depósitos HSA del empleador. No se comprueban automáticamente elegibilidad, meses de cobertura, reducción por MAGI ni límites IRA/HSA. El modo Solo del empleador supone un propietario y ningún aporte Roth."],["Employee pre-tax 401(k) deferrals must be withheld through payroll on or before December 31, 2026, so most W-2 employees need to update payroll elections 1 to 2 pay periods earlier. Traditional IRA and direct HSA contributions can generally be made up until the federal tax filing deadline in April 2027 (typically April 15), though payroll-deducted HSA contributions also avoid FICA taxes if completed before December 31.","Los aportes de empleados al 401(k) deben retenerse en nómina el 31 de diciembre de 2026 o antes, por lo que conviene actualizar las elecciones en RR. HH. 1 o 2 períodos de pago antes. Los aportes a una IRA Tradicional y aportes directos a HSA suelen aceptarse hasta la fecha límite fiscal de abril de 2027 (generalmente 15 de abril), aunque el HSA por nómina antes del 31 de diciembre también evita impuestos FICA."],["Each pre-tax dollar you contribute reduces your taxable income from the top down at your highest marginal federal and state tax brackets. For example, a single filer in the 22% federal bracket and a 5% state tax bracket saves roughly $270 in combined income taxes for every $1,000 contributed, or $2,700 on $10,000 of remaining 401(k) room, unless the deduction crosses into a lower tax bracket.","Cada dólar aportado antes de impuestos reduce tu ingreso gravable desde tu tramo marginal federal y estatal más alto. Por ejemplo, un declarante soltero en el tramo federal del 22% y estatal del 5% ahorra aproximadamente $270 por cada $1,000 aportados, o $2,700 sobre $10,000, salvo que la deducción baje a un tramo inferior."],["Use age at year-end. For 2026, catch-up generally must be Roth if 2025 FICA wages from the plan sponsor exceeded $150,000. Roth catch-up gives no current deduction; select None. Joint presets combine two $24,500 base limits; this selector adds one eligible person's catch-up.","Usa la edad al cierre del año. Si el salario FICA de 2025 del empleador del plan superó $150,000, el adicional de 2026 generalmente debe ser Roth. No da deducción actual: selecciona Ninguno. El ejemplo conjunto suma dos límites base de $24,500; este selector añade el adicional de una persona elegible."],["SE tax uses 92.35% of profit: 12.4% Social Security up to $184,500 plus 2.9% Medicare, with 0.9% Additional Medicare above its threshold. Half of regular SE tax is deductible. Simplified 20% QBI applies only below the income threshold; above it, no QBI deduction is modeled.","El impuesto SE usa el 92.35% de la ganancia: Seguro Social del 12.4% hasta $184,500 y Medicare del 2.9%, más Medicare adicional del 0.9% sobre su umbral. La mitad del SE regular es deducible. El QBI simplificado del 20% solo se modela hasta el umbral de ingresos; por encima no se calcula."],["Some links on this page may be affiliate links. If you sign up or make a qualifying purchase through recommended partner links, CalcBench may earn a referral commission at no additional cost to you. Partner relationships never alter calculator math or results.","Algunos enlaces en esta página pueden ser de afiliados. Si te registras o realizas una compra calificada mediante ellos, CalcBench puede ganar una comisión sin costo adicional para ti. Las alianzas nunca alteran las fórmulas ni resultados."],["Eligible employer cafeteria-plan HSA contributions can avoid income and payroll taxes. This tool models direct deductible HSA contributions and excludes payroll-tax savings. Direct 2026 contributions are generally due April 15, 2027.","Los aportes HSA elegibles mediante un plan de cafetería del empleador pueden evitar impuestos sobre la renta y la nómina. Esta herramienta modela aportes HSA directos deducibles y excluye ahorros de nómina. Los aportes directos de 2026 generalmente vencen el 15 de abril de 2027."],["Estimate your 2026 federal marginal bracket, effective tax rate, and how much tax you can save by filling remaining pre-tax 401(k), Traditional IRA, Solo 401(k), and HSA room before deadlines close.","Estima tu tramo marginal federal 2026, tasa efectiva y cuánto puedes ahorrar al completar tus aportes antes de impuestos a 401(k), IRA Tradicional, Solo 401(k) y HSA antes del cierre."],["You have until the federal tax filing deadline to contribute to a 2026 Traditional IRA. Confirm IRS deductibility phaseouts if you or your spouse are covered by a workplace retirement plan.","Tienes hasta la fecha límite federal para aportar a tu IRA Tradicional 2026. Confirma los límites de deducibilidad MAGI si tú o tu cónyuge tienen plan de retiro laboral."],["Open your Solo 401(k) plan before Dec 31 for employee deferrals (sole proprietors have expanded SECURE 2.0 options for first-year setup), and review Q4 estimated payments due January 15.","Abre tu Solo 401(k) antes del 31 de diciembre para aportes de empleado (hay opciones SECURE 2.0 en el primer año) y revisa el pago estimado del 4.º trimestre que vence el 15 de enero."],["Employee 401(k) contributions must be deducted from a paycheck dated on or before December 31. Update your HR portal 1–2 pay periods ahead so final paychecks capture your remaining","Los aportes al 401(k) deben descontarse en una nómina fechada el 31 de diciembre o antes. Actualiza tu portal de RR. HH. 1–2 ciclos antes para cubrir tu cupo restante de"],["Enter pre-tax contributions only. Roth contributions use the same employee limit; subtract them from the editable base limit. Do not include employer matching contributions here.","Ingresa solo aportes antes de impuestos. Los aportes Roth comparten el límite del empleado: réstalos del límite base editable. No incluyas aportes equivalentes del empleador aquí."],["Practical tools to file accurately, park your tax reserve in a high-yield account, and simplify 1099 bookkeeping.","Herramientas prácticas para declarar con precisión, rentabilizar tu reserva fiscal y ordenar tu contabilidad 1099."],["High-income QBI rules require a full tax return. No federal or total savings estimate is shown for this scenario.","Las reglas QBI para ingresos altos requieren una declaración completa. En este caso no se muestra el ahorro federal ni total."],["Key rules behind 2026 federal tax brackets, retirement deadlines, and 1099 self-employment deductions.","Reglas clave sobre tramos federales 2026, fechas límite de retiro y deducciones 1099."],["What is the deadline for 401(k), Traditional IRA, and HSA contributions for the 2026 tax year?","¿Cuál es la fecha límite para aportes al 401(k), IRA Tradicional y HSA del año fiscal 2026?"],["Different accounts have strict IRS cutoff dates. Check off each step as you complete it.","Cada cuenta tiene fechas límite estrictas del IRS. Marca cada paso al completarlo."],["How much can I save by maxing out my remaining pre-tax 401(k) room before year-end?","¿Cuánto puedo ahorrar al completar el cupo restante de mi 401(k) antes de fin de año?"],["Increase your remaining 401(k) or IRA/HSA contribution to unlock year-end savings.","Aumenta tu aporte restante a 401(k) o IRA/HSA para calcular tu ahorro fiscal."],["Do 1099 Solo 401(k) contributions reduce both income tax and self-employment tax?","¿Los aportes al Solo 401(k) 1099 reducen tanto el impuesto sobre la renta como el impuesto de trabajador independiente (SE)?"],["Guided W-2, 1099 Schedule C, and retirement deduction filing with audit support.","Declaración guiada para W-2, 1099 Schedule C y deducciones de retiro con soporte."],["Most payroll systems require deferral changes 1–2 pay cycles ahead of year-end.","La mayoría de los sistemas de nómina exigen cambios 1–2 ciclos de pago antes de fin de año."],["Low-fee USD international wires and client invoice payments for remote workers.","Transferencias internacionales en USD con bajas comisiones para trabajadores remotos."],["Auto-track business expenses, mileage, and quarterly Schedule C tax estimates.","Registra automáticamente gastos, millaje y estimaciones trimestrales Schedule C."],["Earn competitive APY on your quarterly 1099 tax reserve or emergency cash.","Genera un APY competitivo sobre tu reserva fiscal trimestral o fondo de emergencia."],["IRS Rev. Proc. 2025-32: brackets, standard deduction and QBI thresholds","IRS Rev. Proc. 2025-32: tramos, deducción estándar y umbrales QBI"],["Runs locally in your browser — no financial data leaves your device","Funciona localmente en tu navegador — ningún dato financiero sale de tu dispositivo"],["2026 US Year-End 401(k), IRA \u0026 1099 Tax Savings Calculator","Calculadora de Ahorro Fiscal EE. UU. 2026 (401(k), IRA y 1099)"],["© 2026 CalcBench · 100% Client-Side Financial Calculators","© 2026 CalcBench · Calculadoras financieras 100% en navegador"],["IRS Notice 2025-67: retirement limits and Roth catch-up","IRS Notice 2025-67: límites de retiro y adicional Roth"],["Could not copy automatically — please copy manually.","No se pudo copiar automáticamente — copia manualmente."],["401(k) \u0026 HSA payroll/year-end moves before Dec 31:","Ajustes de nómina 401(k) y HSA antes del 31 de diciembre:"],["Additional Traditional IRA / Solo 401(k) / HSA ($)","IRA Tradicional / Solo 401(k) / HSA adicional ($)"],["2026 US Year-End Tax Savings Estimate (CalcBench):","Estimación de Ahorro Fiscal EE. UU. 2026 (CalcBench):"],["1099 Freelancers: Solo 401(k) \u0026 Q4 Estimated Tax","Freelancers 1099: Solo 401(k) y pago estimado Q4"],["Maximize Remaining 401(k) Room Before Dec 31","Maximizar el cupo restante del 401(k) antes del 31 dic"],["Run your numbers (100% private in browser):","Calcula tus cifras (100% privado en tu navegador):"],["Reset to W-2 Tech Worker ($110k) defaults.","Restablecido a Empleado Tech W-2 ($110k)."],["Fund Traditional IRA \u0026 Verify MAGI Limits","Aporta a tu IRA Tradicional y verifica límites MAGI"],["IRS Publication 590-A: IRA deductibility","IRS Publication 590-A: deducibilidad IRA"],["Increase 401(k) Payroll Deferral Early","Sube tu aporte 401(k) por nómina con tiempo"],["Eligible Pre-Tax Catch-Up (One Person)","Aporte adicional deducible (una persona)"],["MFJ · $26k / $47k combined · 5% state","MFJ · $26k / $47k combinados · 5% estatal"],["IRS Publication 969: HSA eligibility","IRS Publication 969: elegibilidad HSA"],["Single · $12k 401(k) YTD · 5% state","Soltero · $12k 401(k) YTD · 5% estatal"],["Single · SE tax + QBI + Solo 401(k)","Soltero · Impuesto SE + QBI + Solo 401(k)"],["Net Annual 1099 Business Profit ($)","Ganancia neta anual 1099 ($)"],["Plan Setup: Dec 31 · Q4 Est: Jan 15","Apertura: 31 dic · Pago Q4: 15 ene"],["Result summary copied to clipboard!","¡Resumen copiado al portapapeles!"],["SSA: 2026 Social Security wage base","SSA: base salarial del Seguro Social 2026"],["Optional State Income Tax Rate (%)","Tasa de impuesto estatal opcional (%)"],["Additional IRA / Solo 401(k) / HSA","IRA / Solo 401(k) / HSA adicional"],["Recommended US Tax \u0026 Finance Tools","Herramientas recomendadas de impuestos y finanzas EE. UU."],["IRS Rev. Proc. 2025-19: HSA limits","IRS Rev. Proc. 2025-19: límites HSA"],["Dual-Income Household ($220k MFJ)","Hogar dos ingresos ($220k MFJ)"],["Actionable Year-End Tax Checklist","Lista de acciones fiscales de fin de año"],["Your 2026 Income \u0026 Contributions","Tus ingresos y aportes 2026"],["Payroll: Dec 31 · Direct: Apr 15","Nómina: 31 dic · Directo: 15 abr"],["Max Out Your HSA (HDHP Required)","Completa tu HSA (requiere plan HDHP)"],["Solo 401(k) employer (1099 only)","Solo 401(k) del empleador (solo 1099)"],["Estimated Tax Savings This Year","Ahorro fiscal estimado este año"],["Before vs. After Year-End Moves","Antes vs. después de ajustes de fin de año"],["Schedule C net profit + SE tax","Ganancia neta Schedule C + impuesto SE"],["Before: Federal Taxable Income","Antes: Ingreso gravable federal"],["Simplified QBI Deduction (20%)","Deducción QBI simplificada (20%)"],["1099 Self-Employed Freelancer","Freelancer / Independiente 1099"],["1099 Self-Employed Estimates:","Estimaciones para 1099 independiente:"],["Est. Solo 401(k) Employer Cap","Tope empleador Solo 401(k)"],["After: Federal Taxable Income","Después: Ingreso gravable federal"],["Estimated Self-Employment Tax","Impuesto de autoempleo estimado"],["None / Roth catch-up required","Ninguno / adicional Roth obligatorio"],["Drops a full federal bracket","Baja un tramo federal completo"],["Pre-Tax 401(k) Contributions","Aportes 401(k) antes de impuestos"],["Estimated Federal Income Tax","Impuesto federal estimado"],["Before: Total Estimated Tax","Antes: Impuesto total estimado"],["Deductible IRA / direct HSA","IRA deducible / HSA directa"],["QBI outside supported range","QBI fuera del rango admitido"],["Verified December 10, 2026.","Verificado el 10 de diciembre de 2026."],["Current Pre-Tax 401(k) ($)","401(k) antes de impuestos actual ($)"],["Deductible pre-tax add-ons","Aportes deducibles adicionales"],["After: Total Estimated Tax","Después: Impuesto total estimado"],["Estimated State Income Tax","Impuesto estatal estimado"],["Deadline: Dec 31 (Payroll)","Límite: 31 dic (Nómina)"],["Frequently Asked Questions","Preguntas frecuentes"],["Quick Presets — One Click","Perfiles rápidos — Un clic"],["Deductible Half of SE Tax","Mitad deducible del impuesto SE"],["Standard Deduction (2026)","Deducción estándar (2026)"],["FTC Affiliate Disclosure:","Divulgación de afiliados (FTC):"],["Age 50–59 or 64+: +$8,000","Edad 50–59 o 64+: +$8,000"],["Additional Deduction Type","Tipo de deducción adicional"],["Official 2026 tax sources","Fuentes fiscales oficiales de 2026"],["Est. Self-Employment Tax","Impuesto SE estimado"],["Federal Marginal Bracket","Tramo marginal federal"],["Federal + State combined","Federal + Estatal combinado"],["Deadline: April 15, 2027","Límite: 15 de abril de 2027"],["W-2 Tech Worker ($110k)","Empleado Tech W-2 ($110k)"],["Gross Annual Income ($)","Ingreso anual bruto ($)"],["Effective 401(k) limit:","Límite efectivo 401(k):"],[") to your year-end plan",") a tu plan de fin de año"],["Top federal tax bracket","Tramo fiscal federal máximo"],["Educational Disclaimer:","Aviso educativo:"],["1099 Freelancer ($95k)","Freelancer 1099 ($95k)"],["Married Filing Jointly","Casado/a conjunta (MFJ)"],["Federal Effective Rate","Tasa federal efectiva"],["Federal Taxable Income","Ingreso gravable federal"],["Check Wise Transfers →","Ver transferencias Wise →"],["2026 US Tax Calculator","Impuestos EE. UU. 2026"],["Official 2026 Sources:","Fuentes oficiales de 2026:"],["401(k) Base Limit ($)","Límite base 401(k) ($)"],["Adds remaining room (","Añade el cupo restante ("],["2026 Reference Rates","Tasas de referencia 2026"],["+$8,750 HSA (Family)","+$8,750 HSA (Familiar)"],["Current vs optimized","Actual vs optimizado"],["After year-end moves","Tras ajustes de fin de año"],["Federal + SE + State","Federal + SE + Estatal"],["Copy Result to Share","Copiar resultado para compartir"],["Explore Tax Filing →","Ver software fiscal →"],["Compare HYSA Rates →","Comparar tasas HYSA →"],["Japan vs Korea Trip","Viaje Japón vs Corea"],["Total Effective Tax","Impuesto efectivo total"],["Total Estimated Tax","Impuesto total estimado"],["Age 60–63: +$11,250","Edad 60–63: +$11,250"],["1099 Self-Employed","Independiente 1099"],["+$4,400 HSA (Self)","+$4,400 HSA (Individual)"],["Instant Tax Return","Retorno fiscal inmediato"],["Fed + State (+ SE)","Federal + Estatal (+ SE)"],["High-Yield Savings","Ahorro de alto rendimiento"],["AI Cost Calculator","Calculadora de IA"],["Head of Household","Cabeza de familia (HOH)"],["Payroll W-2 wages","Salario en nómina W-2"],["Try Bookkeeping →","Probar contabilidad →"],["Global Transfers","Transferencias globales"],["1099 Bookkeeping","Contabilidad 1099"],["Remaining room:","Cupo disponible:"],["Federal Savings","Ahorro federal"],["Reset Defaults","Restablecer valores"],["Dec 31 Cutoff","Límite 31 dic"],["Filing Status","Estado civil fiscal"],["State Savings","Ahorro estatal"],["Tax Line Item","Concepto fiscal"],["CalcBench Hub","Inicio CalcBench"],["AI Cost Calc","Costo IA"],["W-2 Employee","Empleado W-2"],["Current Path","Situación actual"],["Gross Income","Ingreso bruto"],["2026 US Tax","Impuestos EE. UU. 2026"],["Worker Type","Tipo de trabajador"],["After Moves","Tras aportes"],["Tax Filing","Declaración de impuestos"],["SaaS Audit","Auditoría SaaS"],["Single","Soltero/a"],["room.","."],["Hub","Inicio"]],"patterns":[["^Std\\. deduction: (\\$[0-9,]+)$","Deducción estándar: $1"],["^(\\$[0-9,]+) / yr$","$1 / año"],["^By adding (\\$[0-9,]+) in pre-tax contributions before deadlines\\.$","Al añadir $1 en aportes antes de impuestos antes del cierre."],["^Down from ([0-9.]+%)$","Bajó desde $1"],["- Profile: ([^|]+) \\| ([^|]+) \\| (\\$[0-9,]+) gross","- Perfil: $1 | $2 | $3 bruto"],["- Year-End Pre-Tax Moves: \\+(\\$[0-9,]+) -\u003e Est\\. Tax Savings: (\\$[0-9,]+) \\(Fed (\\$[0-9,]+) \\+ State (\\$[0-9,]+)\\)","- Aportes fin de año: +$1 -\u003e Ahorro est.: $2 (Fed $3 + Estatal $4)"],["- Federal Marginal Bracket: ([0-9]+%) \\| Effective Federal Rate: ([0-9.]+%)","- Tramo marginal federal: $1 | Tasa federal efectiva: $2"]]};
   window.__CALCBENCH_I18N__ = CFG;
   var compiledPatterns = (CFG.patterns || []).map(function(p){ return [new RegExp(p[0], p[2] || 'g'), p[1]]; });
   function translateString(str) {
